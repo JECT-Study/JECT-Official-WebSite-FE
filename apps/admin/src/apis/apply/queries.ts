@@ -12,6 +12,18 @@ export const applyQueries = {
       initialPageParam: undefined as number | undefined,
       getNextPageParam: (lastPage) => (lastPage.hasNext ? lastPage.nextCursor : undefined),
     }),
+  undecidedCount: (recruitId: number) =>
+    queryOptions({
+      queryKey: [...applyQueries.submittedAppliesLists(), "undecidedCount", recruitId],
+      queryFn: async () => {
+        const { totalCount } = await applyApi.getSubmittedApplies({
+          recruitId,
+          selectionResults: ["UNDECIDED"],
+          size: 1,
+        });
+        return totalCount;
+      },
+    }),
   details: () => [...applyQueries.all(), "detail"] as const,
   detail: (applyId: number | null) =>
     queryOptions({
