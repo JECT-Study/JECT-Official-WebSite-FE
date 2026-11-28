@@ -11,6 +11,8 @@ import { formatPhoneNumber } from "@/utils/phoneNumber";
 const columnHelper = createDataTableColumnHelper<WaitlistOrder>();
 
 const columns = columnHelper.columns([
+  // 저장 전에도 바뀐 순서가 보이도록 데이터가 아닌 행 위치로 번호를 매긴다.
+  columnHelper.display({ id: "order", header: "순서", cell: ({ row }) => row.index + 1 }),
   columnHelper.accessor("name", { header: "지원자 이름" }),
   columnHelper.accessor("phoneNumber", {
     header: "휴대폰 번호",
