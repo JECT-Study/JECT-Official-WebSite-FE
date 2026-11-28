@@ -392,6 +392,7 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
         onClose={() => setIsDrawerOpen(false)}
       />
       <WaitlistOrderModal
+        recruitId={recruitId}
         open={isWaitlistOrderModalOpen}
         onClose={() => setIsWaitlistOrderModalOpen(false)}
       />
