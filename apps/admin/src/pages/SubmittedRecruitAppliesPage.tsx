@@ -4,13 +4,20 @@ import { createPortal } from "react-dom";
 import { showDialog } from "@ject/ui/dialog";
 import { BlockButton, type BlockButtonProps, EmptyState, Tabs } from "@jects/jds";
 import { useMediaQueryFlags } from "@jects/jds/hooks";
-import { hashKey, keepPreviousData, useInfiniteQuery, useIsMutating } from "@tanstack/react-query";
+import {
+  hashKey,
+  keepPreviousData,
+  useInfiniteQuery,
+  useIsFetching,
+  useIsMutating,
+} from "@tanstack/react-query";
 import type { OnChangeFn, RowSelectionState } from "@tanstack/react-table";
 import { useParams, useSearchParams } from "react-router-dom";
 
 import type { SubmittedAppliesCondition } from "@/apis/apply/api";
 import { applyMutationKeys, applyQueries } from "@/apis/apply/queries";
 import type { SelectionResult, SubmittedApply } from "@/apis/apply/schemas";
+import { queryClient } from "@/apis/queryClient";
 import SubmittedAppliesTable from "@/components/apply/submitted-applies-table/SubmittedAppliesTable";
 import SubmittedApplyDrawer from "@/components/apply/submitted-apply-drawer/SubmittedApplyDrawer";
 import WaitlistOrderModal from "@/components/apply/waitlist-order-modal/WaitlistOrderModal";
@@ -28,6 +35,7 @@ import { DIALOG_CONTENT } from "@/constants/dialog";
 import { TOAST_CONTENT } from "@/constants/toast";
 import { useDeleteAppliesMutation } from "@/hooks/apply/useDeleteAppliesMutation";
 import { useUpdateSelectionResultsMutation } from "@/hooks/apply/useUpdateSelectionResultsMutation";
+import { useCompleteRecruitMutation } from "@/hooks/recruit/useCompleteRecruitMutation";
 import NotFoundPage from "@/pages/NotFoundPage";
 import { parseIdParam } from "@/utils/parseIdParam";
 import { showToast } from "@/utils/showToast";
@@ -280,6 +288,25 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
     }
   };
 
+  const { mutateAsync: completeRecruit } = useCompleteRecruitMutation();
+  const isCheckingUndecided =
+    useIsFetching({ queryKey: applyQueries.undecidedCount(recruitId).queryKey }) > 0;
+
+  // 불러오지 않은 페이지의 지원서까지 확인해야 하므로 누를 때마다 서버에 검토 중인 지원서 수를 묻는다.
+  const openCompleteRecruitDialog = async () => {
+    // 확인에 실패해도 확정 요청에서 서버가 다시 검사하므로 확정 다이얼로그로 진행한다.
+    const undecidedCount = await queryClient
+      .fetchQuery({ ...applyQueries.undecidedCount(recruitId), staleTime: 0 })
+      .catch(() => 0);
+    if (undecidedCount > 0) {
+      void showDialog(DIALOG_CONTENT.undecidedAppliesRemain);
+      return;
+    }
+    void showDialog(DIALOG_CONTENT.completeRecruit, {
+      onPrimaryClick: () => completeRecruit(recruitId),
+    });
+  };
+
   // TODO: 공고 정보를 받을 API가 정해지면 제목을 연결한다.
   const recruitTitle = "젝트 메이커스 팀 프론트엔드 개발자(FE) 모집";
 
@@ -288,7 +315,13 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
       <title>{recruitTitle}</title>
       {headerActionSlot &&
         createPortal(
-          <BlockButton feedback="positive" prefixIcon="save" className="max-desktop:hidden">
+          <BlockButton
+            feedback="positive"
+            prefixIcon="save"
+            className="max-desktop:hidden"
+            disabled={isCheckingUndecided}
+            onClick={() => void openCompleteRecruitDialog()}
+          >
             검토 확정
           </BlockButton>,
           headerActionSlot

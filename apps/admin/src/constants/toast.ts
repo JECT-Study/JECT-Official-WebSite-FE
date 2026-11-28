@@ -124,4 +124,18 @@ export const TOAST_CONTENT = {
     title: "예비번호 순서를 저장하지 못했어요",
     description: RETRY_DESCRIPTION,
   },
+  registerMembersFailed: {
+    variant: "destructive",
+    title: "구성원 등록에 실패해 검토 확정이 취소되었어요",
+    description: RETRY_DESCRIPTION,
+  },
+  recruitAlreadyCompleted: {
+    variant: "basic",
+    title: "이미 검토가 확정된 공고예요",
+  },
+  completeRecruitFailed: {
+    variant: "destructive",
+    title: "검토를 확정하지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
 } satisfies Record<string, ToastContent | ((...args: never[]) => ToastContent)>;
