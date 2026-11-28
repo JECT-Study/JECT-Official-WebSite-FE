@@ -33,6 +33,11 @@ export default function WaitlistOrderModal({ recruitId, open, onClose }: Waitlis
     onClose();
   };
 
+  const confirmClose = () => {
+    if (reorderedOrders === null) return close();
+    void showDialog(DIALOG_CONTENT.discardWaitlistOrderChanges, { onSecondaryClick: close });
+  };
+
   const openSaveDialog = () => {
     const applyIds = orders.map(({ applyId }) => applyId);
     void showDialog(DIALOG_CONTENT.saveWaitlistOrder, {
@@ -41,7 +46,7 @@ export default function WaitlistOrderModal({ recruitId, open, onClose }: Waitlis
   };
 
   return (
-    <Dialog.Root open={open} onOpenChange={(nextOpen) => !nextOpen && close()}>
+    <Dialog.Root open={open} onOpenChange={(nextOpen) => !nextOpen && confirmClose()}>
       <Dialog.Portal>
         <Dialog.Overlay className="sheet-curtain fixed inset-0 z-raised bg-curtain-static-dim" />
         <Dialog.Content
