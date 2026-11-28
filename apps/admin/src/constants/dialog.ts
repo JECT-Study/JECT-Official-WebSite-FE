@@ -40,4 +40,10 @@ export const DIALOG_CONTENT = {
     secondaryLabel: "취소",
     destructive: true,
   },
+  saveWaitlistOrder: {
+    header: "변경사항을 저장합니다",
+    body: "저장하면 변경한 예비번호 순서가 반영돼요.",
+    primaryLabel: "저장",
+    secondaryLabel: "취소",
+  },
 } satisfies Record<string, DialogContent | ((...args: never[]) => DialogContent)>;

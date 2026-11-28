@@ -1,11 +1,14 @@
 import { useState } from "react";
 
+import { showDialog } from "@ject/ui/dialog";
 import { BlockButton, IconButton } from "@jects/jds";
 import { useQuery } from "@tanstack/react-query";
 import { Dialog } from "radix-ui";
 
 import { applyQueries } from "@/apis/apply/queries";
 import type { WaitlistOrder } from "@/apis/apply/schemas";
+import { DIALOG_CONTENT } from "@/constants/dialog";
+import { useEditWaitlistOrderMutation } from "@/hooks/apply/useEditWaitlistOrderMutation";
 import { useDialogOpenerFocus } from "@/hooks/useDialogOpenerFocus";
 
 import WaitlistOrderTable from "./WaitlistOrderTable";
@@ -23,9 +26,18 @@ export default function WaitlistOrderModal({ recruitId, open, onClose }: Waitlis
   const [reorderedOrders, setReorderedOrders] = useState<WaitlistOrder[] | null>(null);
   const orders = reorderedOrders ?? data?.content ?? [];
 
+  const { mutateAsync: editWaitlistOrder, isPending: isSaving } = useEditWaitlistOrderMutation();
+
   const close = () => {
     setReorderedOrders(null);
     onClose();
+  };
+
+  const openSaveDialog = () => {
+    const applyIds = orders.map(({ applyId }) => applyId);
+    void showDialog(DIALOG_CONTENT.saveWaitlistOrder, {
+      onPrimaryClick: () => editWaitlistOrder({ recruitId, applyIds }, { onSuccess: close }),
+    });
   };
 
   return (
@@ -65,7 +77,13 @@ export default function WaitlistOrderModal({ recruitId, open, onClose }: Waitlis
                   취소
                 </BlockButton>
               </Dialog.Close>
-              <BlockButton size="md">변경사항 저장</BlockButton>
+              <BlockButton
+                size="md"
+                disabled={reorderedOrders === null || isSaving}
+                onClick={openSaveDialog}
+              >
+                변경사항 저장
+              </BlockButton>
             </div>
           </div>
         </Dialog.Content>

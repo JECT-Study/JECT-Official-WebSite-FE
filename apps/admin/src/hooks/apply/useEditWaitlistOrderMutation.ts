@@ -1,0 +1,32 @@
+import { hasErrorCode } from "@ject/api-client";
+import { useMutation } from "@tanstack/react-query";
+
+import { applyApi } from "@/apis/apply/api";
+import { applyQueries } from "@/apis/apply/queries";
+import { queryClient } from "@/apis/queryClient";
+import { TOAST_CONTENT } from "@/constants/toast";
+import { showToast } from "@/utils/showToast";
+
+export function useEditWaitlistOrderMutation() {
+  return useMutation({
+    mutationFn: applyApi.editWaitlistOrder,
+    // 목록의 예비 번호와 예비번호 조정 목록이 함께 바뀌므로 지원서 쿼리를 모두 무효화한다.
+    onSuccess: async () => {
+      const queryKey = applyQueries.all();
+      await queryClient.cancelQueries({ queryKey });
+      await queryClient.invalidateQueries({ queryKey });
+      showToast(TOAST_CONTENT.waitlistOrderEdited);
+    },
+    onError: (error) => {
+      if (hasErrorCode(error, "APPLY-17")) {
+        showToast(TOAST_CONTENT.waitlistOrderOutdated);
+        return;
+      }
+      if (hasErrorCode(error, "RECRUIT-12")) {
+        showToast(TOAST_CONTENT.updateConfirmedAppliesNotAllowed);
+        return;
+      }
+      showToast(TOAST_CONTENT.editWaitlistOrderFailed);
+    },
+  });
+}
