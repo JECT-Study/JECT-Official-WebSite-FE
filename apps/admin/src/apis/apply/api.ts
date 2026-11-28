@@ -3,7 +3,12 @@ import type { components } from "@ject/api-types/admin";
 
 import { httpClient } from "@/apis/httpClient";
 
-import { applyDetailSchema, deletedAppliesCountSchema, submittedAppliesSchema } from "./schemas";
+import {
+  applyDetailSchema,
+  deletedAppliesCountSchema,
+  submittedAppliesSchema,
+  waitlistOrdersSchema,
+} from "./schemas";
 
 // TODO: sizeOrDefault는 요청 파라미터가 아닌데 스펙에 포함돼 있다. 스펙에서 제거되면 Omit을 지운다.
 export type SubmittedAppliesCondition = Omit<
@@ -14,6 +19,7 @@ export type SubmittedAppliesCondition = Omit<
 type UpdateSelectionResultsRequest = components["schemas"]["UpdateSelectionResultsRequest"];
 export type EditApplyRequest = components["schemas"]["EditApplyRequest"];
 type DeleteAppliesRequest = components["schemas"]["SubmittedApplyBulkDeleteRequest"];
+type EditWaitlistOrderRequest = components["schemas"]["EditWaitlistOrderRequest"];
 
 export const applyApi = {
   getSubmittedApplies: async (condition: SubmittedAppliesCondition) => {
@@ -49,5 +55,17 @@ export const applyApi = {
     const { data } = await httpClient.DELETE("/admin/applies", { body });
 
     return deletedAppliesCountSchema.parse(data);
+  },
+
+  getWaitlistOrders: async (recruitId: number) => {
+    const { data } = await httpClient.GET("/admin/applies/waitlist-orders", {
+      params: { query: { recruitId } },
+    });
+
+    return waitlistOrdersSchema.parse(data);
+  },
+
+  editWaitlistOrder: async (body: EditWaitlistOrderRequest) => {
+    await httpClient.PATCH("/admin/applies/waitlist-orders", { body });
   },
 } as const;
