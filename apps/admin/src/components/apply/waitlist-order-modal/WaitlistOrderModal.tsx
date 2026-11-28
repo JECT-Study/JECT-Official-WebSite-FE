@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { showDialog } from "@ject/ui/dialog";
-import { BlockButton, IconButton } from "@jects/jds";
+import { BlockButton, EmptyState, IconButton } from "@jects/jds";
 import { useQuery } from "@tanstack/react-query";
 import { Dialog } from "radix-ui";
 
@@ -13,6 +13,41 @@ import { useDialogOpenerFocus } from "@/hooks/useDialogOpenerFocus";
 
 import WaitlistOrderTable from "./WaitlistOrderTable";
 
+interface FallbackStateProps {
+  isEmpty: boolean;
+  error: Error | null;
+  onRetry: () => void;
+}
+
+function FallbackState({ isEmpty, error, onRetry }: FallbackStateProps) {
+  if (isEmpty) {
+    return (
+      <EmptyState
+        className="w-full"
+        header="예비 합격자가 없어요"
+        body="지원자를 예비 합격으로 변경하면 이곳에 표시돼요."
+      />
+    );
+  }
+  if (error) {
+    return (
+      <EmptyState
+        className="w-full"
+        header="예비 합격자 목록을 불러오지 못했어요"
+        body="잠시 후 다시 시도해주세요."
+        primaryAction={{ children: "다시 시도", onClick: onRetry }}
+      />
+    );
+  }
+  return (
+    <EmptyState
+      className="w-full"
+      header="예비 합격자 목록을 불러오는 중이에요"
+      body="잠시만 기다려주세요."
+    />
+  );
+}
+
 interface WaitlistOrderModalProps {
   recruitId: number;
   open: boolean;
@@ -21,7 +56,10 @@ interface WaitlistOrderModalProps {
 
 export default function WaitlistOrderModal({ recruitId, open, onClose }: WaitlistOrderModalProps) {
   const openerFocus = useDialogOpenerFocus();
-  const { data } = useQuery({ ...applyQueries.waitlistOrders(recruitId), enabled: open });
+  const { data, error, refetch } = useQuery({
+    ...applyQueries.waitlistOrders(recruitId),
+    enabled: open,
+  });
   // 드래그하기 전에는 조회 결과를, 드래그한 뒤에는 바꾼 순서를 보여 준다.
   const [reorderedOrders, setReorderedOrders] = useState<WaitlistOrder[] | null>(null);
   const orders = reorderedOrders ?? data?.content ?? [];
@@ -71,25 +109,35 @@ export default function WaitlistOrderModal({ recruitId, open, onClose }: Waitlis
             드래그로 예비번호 순서를 변경할 수 있어요.
           </Dialog.Description>
           <div className="flex min-h-0 flex-1 flex-col items-center gap-16 px-margin-xl pt-8 pb-24">
-            <WaitlistOrderTable
-              className="min-h-0 w-full flex-1"
-              orders={orders}
-              onReorder={(updater) => setReorderedOrders(updater(orders))}
-            />
-            <div className="flex gap-16">
-              <Dialog.Close asChild>
-                <BlockButton hierarchy="secondary" variant="outlined" size="md">
-                  취소
-                </BlockButton>
-              </Dialog.Close>
-              <BlockButton
-                size="md"
-                disabled={reorderedOrders === null || isSaving}
-                onClick={openSaveDialog}
-              >
-                변경사항 저장
-              </BlockButton>
-            </div>
+            {orders.length > 0 ? (
+              <>
+                <WaitlistOrderTable
+                  className="min-h-0 w-full flex-1"
+                  orders={orders}
+                  onReorder={(updater) => setReorderedOrders(updater(orders))}
+                />
+                <div className="flex gap-16">
+                  <Dialog.Close asChild>
+                    <BlockButton hierarchy="secondary" variant="outlined" size="md">
+                      취소
+                    </BlockButton>
+                  </Dialog.Close>
+                  <BlockButton
+                    size="md"
+                    disabled={reorderedOrders === null || isSaving}
+                    onClick={openSaveDialog}
+                  >
+                    변경사항 저장
+                  </BlockButton>
+                </div>
+              </>
+            ) : (
+              <FallbackState
+                isEmpty={data !== undefined}
+                error={error}
+                onRetry={() => void refetch()}
+              />
+            )}
           </div>
         </Dialog.Content>
       </Dialog.Portal>
