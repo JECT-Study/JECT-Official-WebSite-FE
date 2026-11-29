@@ -5,7 +5,6 @@ import { Link } from "react-router-dom";
 
 import type { ApplyManagementRecruit } from "@/apis/recruit/schemas";
 import { JOB_FAMILY_BADGES } from "@/constants/jobFamily";
-import { routeTo } from "@/constants/routes";
 import { parseDate, parseKstDate } from "@/utils/date";
 
 interface RouterLinkProps extends Omit<ComponentPropsWithoutRef<"a">, "href"> {
@@ -18,6 +17,8 @@ function RouterLink({ href, ...props }: RouterLinkProps) {
 
 interface RecruitCardProps {
   recruit: ApplyManagementRecruit;
+  href: string;
+  showSelectionCounts: boolean;
 }
 
 function formatPeriod(startDate: string, endDate: string): string {
@@ -53,9 +54,8 @@ function getFallbackTitle({
   return `${prefix} ${JOB_FAMILY_BADGES[jobFamily].label} 모집`;
 }
 
-export default function RecruitCard({ recruit }: RecruitCardProps) {
+export default function RecruitCard({ recruit, href, showSelectionCounts }: RecruitCardProps) {
   const {
-    recruitId,
     title,
     jobFamily,
     startDate,
@@ -68,7 +68,9 @@ export default function RecruitCard({ recruit }: RecruitCardProps) {
   const metaItems = [
     { label: "모집 기간", value: formatPeriod(startDate, endDate) },
     { label: "지원서", value: submittedApplyCount },
-    { label: "합/불/예비", value: `${passedCount}/${failedCount}/${waitlistedCount}` },
+    ...(showSelectionCounts
+      ? [{ label: "합/불/예비", value: `${passedCount}/${failedCount}/${waitlistedCount}` }]
+      : []),
   ];
 
   return (
@@ -98,7 +100,7 @@ export default function RecruitCard({ recruit }: RecruitCardProps) {
           </div>
         ))}
       </div>
-      <Card.Overlay href={routeTo.submittedRecruitApplies(recruitId)} linkAs={RouterLink} />
+      <Card.Overlay href={href} linkAs={RouterLink} />
     </Card.Root>
   );
 }
