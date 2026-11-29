@@ -76,14 +76,20 @@ export const useDialogStore = create(
     };
 
     return {
-      show: (content: DialogContent, options: DialogOptions = {}) =>
-        new Promise<DialogAction | null>((resolve) => {
+      show: async (content: DialogContent, options: DialogOptions = {}) => {
+        // 열린 다이얼로그는 닫힘 애니메이션과 포커스 복원이 끝난 뒤 새 다이얼로그로 바꾼다.
+        if (get().open) {
+          settle(null);
+          await new Promise((resolve) => setTimeout(resolve, DIALOG_CLOSE_DELAY_MS));
+        }
+        return new Promise<DialogAction | null>((resolve) => {
           cancelClear();
           get().resolve?.(null);
           const opener =
             document.activeElement instanceof HTMLElement ? document.activeElement : null;
           set({ open: true, pending: false, content, options, resolve, opener });
-        }),
+        });
+      },
       selectAction: async (action: DialogAction) => {
         const { pending, options, resolve } = get();
         if (pending || !resolve) return;
