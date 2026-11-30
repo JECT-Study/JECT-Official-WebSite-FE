@@ -68,7 +68,7 @@ export default function SubmittedApplyDrawer({
     resetOptions: { keepDirtyValues: true },
   });
   const { mutateAsync: editApply, isPending: isSaving } = useEditApplyMutation();
-  const { mutateAsync: deleteApply } = useDeleteApplyMutation();
+  const { mutateAsync: deleteApply, isPending: isDeleting } = useDeleteApplyMutation();
   const { isDirty } = form.formState;
   // 확인 후 편집 모드가 끝나면 다이얼로그를 연 버튼이 사라지므로 편집 버튼으로 포커스를 돌려준다.
   const editButtonRef = useRef<HTMLButtonElement>(null);
@@ -144,7 +144,7 @@ export default function SubmittedApplyDrawer({
           />
         ) : (
           <ViewingActions
-            disabled={!data}
+            disabled={!data || isDeleting}
             editButtonRef={editButtonRef}
             onEdit={() => setIsEditing(true)}
             onDelete={openDeleteDialog}
