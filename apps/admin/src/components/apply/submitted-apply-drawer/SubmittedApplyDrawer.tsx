@@ -143,7 +143,7 @@ export default function SubmittedApplyDrawer({
           />
         ) : (
           <ViewingActions
-            disabled={!data || isDeleting}
+            disabled={!data || isDeleted || isDeleting}
             editButtonRef={editButtonRef}
             onEdit={() => setIsEditing(true)}
             onDelete={openDeleteDialog}
