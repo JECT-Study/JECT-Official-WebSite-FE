@@ -59,6 +59,7 @@ export default function SubmittedApplyDrawer({
 }: SubmittedApplyDrawerProps) {
   const [isEditing, setIsEditing] = useState(false);
   const { data, error, refetch } = useQuery({ ...applyQueries.detail(applyId), enabled: open });
+  const isDeleted = hasErrorCode(error, "APPLY-1");
   const form = useForm<SubmittedApplyFormValues>({
     resolver: zodResolver(submittedApplyFormSchema),
     values: data && toFormValues(data),
@@ -151,8 +152,8 @@ export default function SubmittedApplyDrawer({
         )
       }
     >
-      {/* 재조회만 실패했다면 이전 데이터를 계속 보여 준다. */}
-      {data ? (
+      {/* 재조회만 실패했다면 이전 데이터를 계속 보여 주되, 삭제된 지원서는 삭제 안내를 보여 준다. */}
+      {data && !isDeleted ? (
         <FormProvider {...form}>
           <form>
             <fieldset disabled={isSaving} className="min-w-0">
