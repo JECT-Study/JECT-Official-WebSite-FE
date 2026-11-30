@@ -89,6 +89,11 @@ export default function SubmittedApplyDrawer({
               setIsEditing(false);
               onClose();
             },
+            onError: (error) => {
+              if (!hasErrorCode(error, "APPLY-1")) return;
+              cancelEditing();
+              onClose();
+            },
           }
         ),
       fallbackFocusRef: editButtonRef,
@@ -98,7 +103,13 @@ export default function SubmittedApplyDrawer({
   const openDeleteDialog = () => {
     if (applyId === null) return;
     void showDialog(DIALOG_CONTENT.deleteApply, {
-      onPrimaryClick: () => deleteApply(applyId, { onSuccess: onClose }),
+      onPrimaryClick: () =>
+        deleteApply(applyId, {
+          onSuccess: onClose,
+          onError: (error) => {
+            if (hasErrorCode(error, "APPLY-1")) onClose();
+          },
+        }),
       fallbackFocusRef: editButtonRef,
     });
   };

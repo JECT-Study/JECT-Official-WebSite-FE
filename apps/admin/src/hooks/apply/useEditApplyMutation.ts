@@ -8,6 +8,8 @@ import { TOAST_CONTENT } from "@/constants/toast";
 import { hasErrorCode } from "@/errors/hasErrorCode";
 import { showToast } from "@/utils/showToast";
 
+import { invalidateDeletedApply } from "./invalidateDeletedApply";
+
 interface EditApplyVariables {
   applyId: number;
   body: EditApplyRequest;
@@ -25,8 +27,9 @@ export function useEditApplyMutation() {
       ]);
       showToast(TOAST_CONTENT.applyEdited);
     },
-    onError: (error) => {
+    onError: async (error, { applyId }) => {
       if (hasErrorCode(error, "APPLY-1")) {
+        await invalidateDeletedApply(applyId);
         showToast(TOAST_CONTENT.applyAlreadyDeleted);
         return;
       }
