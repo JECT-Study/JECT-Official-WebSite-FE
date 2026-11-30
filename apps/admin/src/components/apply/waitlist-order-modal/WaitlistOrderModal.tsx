@@ -72,6 +72,7 @@ export default function WaitlistOrderModal({ recruitId, open, onClose }: Waitlis
   };
 
   const confirmClose = () => {
+    if (isSaving) return;
     if (reorderedOrders === null) return close();
     void showDialog(DIALOG_CONTENT.discardWaitlistOrderChanges, { onSecondaryClick: close });
   };
@@ -102,7 +103,7 @@ export default function WaitlistOrderModal({ recruitId, open, onClose }: Waitlis
               </span>
             </div>
             <Dialog.Close asChild>
-              <IconButton hierarchy="tertiary" size="2xl" icon="x" />
+              <IconButton hierarchy="tertiary" size="2xl" icon="x" disabled={isSaving} />
             </Dialog.Close>
           </div>
           <Dialog.Description className="px-margin-xl pt-4 pb-16 text-label-md font-label-normal text-object-bold">
@@ -114,11 +115,16 @@ export default function WaitlistOrderModal({ recruitId, open, onClose }: Waitlis
                 <WaitlistOrderTable
                   className="min-h-0 w-full flex-1"
                   orders={orders}
-                  onReorder={(updater) => setReorderedOrders(updater(orders))}
+                  onReorder={(updater) => !isSaving && setReorderedOrders(updater(orders))}
                 />
                 <div className="flex gap-16">
                   <Dialog.Close asChild>
-                    <BlockButton hierarchy="secondary" variant="outlined" size="md">
+                    <BlockButton
+                      hierarchy="secondary"
+                      variant="outlined"
+                      size="md"
+                      disabled={isSaving}
+                    >
                       취소
                     </BlockButton>
                   </Dialog.Close>
