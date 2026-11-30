@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 import { File, Link, Textarea, TextField } from "@jects/jds";
 import { useFormContext, useWatch } from "react-hook-form";
@@ -57,6 +57,7 @@ function PortfolioFiles({ isEditing, portfolios }: PortfolioFilesProps) {
     defaultValue: [],
   });
   const listRef = useRef<HTMLDivElement>(null);
+  const [downloadingIds, setDownloadingIds] = useState<number[]>([]);
   const visiblePortfolios = portfolios.filter(
     ({ portfolioId }) => !deletePortfolioIds.includes(portfolioId)
   );
@@ -66,6 +67,12 @@ function PortfolioFiles({ isEditing, portfolios }: PortfolioFilesProps) {
     listRef.current?.focus();
   };
 
+  const downloadPortfolio = async (portfolioId: number, fileUrl: string, fileName: string) => {
+    setDownloadingIds((ids) => [...ids, portfolioId]);
+    await downloadFile(fileUrl, fileName);
+    setDownloadingIds((ids) => ids.filter((id) => id !== portfolioId));
+  };
+
   return (
     <div ref={listRef} tabIndex={-1} className="flex flex-col outline-none">
       {visiblePortfolios.length === 0 && <EmptyAnswer>제출한 포트폴리오가 없어요</EmptyAnswer>}
@@ -73,7 +80,9 @@ function PortfolioFiles({ isEditing, portfolios }: PortfolioFilesProps) {
         const fileProps = {
           fileName,
           fileSize: Number(fileSize),
-          onClick: () => void downloadFile(fileUrl, fileName),
+          // TODO: JDS File에 로딩 상태가 추가되면 disabled 대신 로딩 상태로 표시한다.
+          disabled: downloadingIds.includes(portfolioId),
+          onClick: () => void downloadPortfolio(portfolioId, fileUrl, fileName),
         };
         return isEditing ? (
           <File
