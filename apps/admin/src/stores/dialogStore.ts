@@ -58,6 +58,7 @@ const restoreFocus = (
 
 export const useDialogStore = create(
   combine(initialState, (set, get) => {
+    let latestShowId = 0;
     const settle = (action: DialogAction | null) => {
       if (!get().open) return;
 
@@ -76,14 +77,23 @@ export const useDialogStore = create(
     };
 
     return {
-      show: (content: DialogContent, options: DialogOptions = {}) =>
-        new Promise<DialogAction | null>((resolve) => {
+      show: async (content: DialogContent, options: DialogOptions = {}) => {
+        const requestId = ++latestShowId;
+        // 열려 있거나 닫히는 중인 다이얼로그는 닫힘 애니메이션과 포커스 복원이 끝난 뒤 새 다이얼로그로 바꾼다.
+        if (get().open || clearTimer) {
+          settle(null);
+          await new Promise((resolve) => setTimeout(resolve, DIALOG_CLOSE_DELAY_MS));
+          // 대기 중 다른 다이얼로그를 열었거나 닫기를 요청했으면 이 요청은 열지 않는다.
+          if (requestId !== latestShowId) return null;
+        }
+        return new Promise<DialogAction | null>((resolve) => {
           cancelClear();
           get().resolve?.(null);
           const opener =
             document.activeElement instanceof HTMLElement ? document.activeElement : null;
           set({ open: true, pending: false, content, options, resolve, opener });
-        }),
+        });
+      },
       selectAction: async (action: DialogAction) => {
         const { pending, options, resolve } = get();
         if (pending || !resolve) return;
@@ -104,7 +114,10 @@ export const useDialogStore = create(
         // 기다리는 동안 교체되거나 닫혔으면 새 다이얼로그를 건드리지 않는다.
         if (get().resolve === resolve) settle(action);
       },
-      dismiss: () => settle(null),
+      dismiss: () => {
+        latestShowId++;
+        settle(null);
+      },
     };
   })
 );
