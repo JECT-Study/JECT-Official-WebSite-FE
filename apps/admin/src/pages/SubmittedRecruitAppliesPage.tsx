@@ -15,9 +15,9 @@ import { deselectRows } from "@/components/common/data-table";
 import Filter from "@/components/common/filter/Filter";
 import { normalizeFilterValues } from "@/components/common/filter/normalizeFilterValues";
 import type {
-  FilterField,
   FilterOptionValue,
   FilterValues,
+  MultipleFilterField,
 } from "@/components/common/filter/types";
 import { useHeaderActionSlot } from "@/components/layout/HeaderActionSlotContext";
 import { CAREER_DETAILS_LABELS, SELECTION_RESULT_LABELS } from "@/constants/apply";
@@ -47,7 +47,7 @@ const SELECTION_RESULT_BUTTONS: SelectionResultButton[] = [
 const toOptions = (labels: Record<string, string>) =>
   Object.entries(labels).map(([value, label]) => ({ value, label }));
 
-const FILTER_FIELDS: FilterField[] = [
+const FILTER_FIELDS: MultipleFilterField[] = [
   { id: "careerDetails", label: "지원자 신분", options: toOptions(CAREER_DETAILS_LABELS) },
   { id: "selectionResults", label: "합격 여부", options: toOptions(SELECTION_RESULT_LABELS) },
 ];

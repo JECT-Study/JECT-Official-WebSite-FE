@@ -9,12 +9,22 @@ export interface FilterOption {
   label: string;
 }
 
-export interface FilterField {
+interface FilterFieldBase {
   /** 칩 순서가 `FilterValues`의 키 순서를 따르므로 `"1"`처럼 정수 형태의 문자열을 쓰지 않는다. */
   id: string;
   label: string;
-  options: FilterOption[];
+  options: readonly FilterOption[];
 }
+
+export interface MultipleFilterField extends FilterFieldBase {
+  selectionMode?: "multiple";
+}
+
+export interface SingleFilterField extends FilterFieldBase {
+  selectionMode: "single";
+}
+
+export type FilterField = MultipleFilterField | SingleFilterField;
 
 /**
  * 필터별로 선택한 옵션 값. 키가 있으면 칩을 표시하고, 빈 배열은 선택 없이 추가만 한 칩이다.

@@ -23,9 +23,9 @@ import {
 } from "@/components/common/data-table";
 import Filter from "@/components/common/filter/Filter";
 import type {
-  FilterField,
   FilterOptionValue,
   FilterValues,
+  MultipleFilterField,
 } from "@/components/common/filter/types";
 import {
   ACCOUNT_ROLE_LABELS,
@@ -40,7 +40,7 @@ import { useDeactivateAccountsMutation } from "@/hooks/account/useDeactivateAcco
 import { useAuthStore } from "@/stores/authStore";
 import { showDialog } from "@/stores/dialogStore";
 
-const ACCOUNT_FILTER_FIELDS: FilterField[] = [
+const ACCOUNT_FILTER_FIELDS: MultipleFilterField[] = [
   {
     id: "role",
     label: "계정 유형",
