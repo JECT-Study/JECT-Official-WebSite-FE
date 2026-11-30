@@ -8,7 +8,7 @@ import type { FilterField } from "./types";
 
 interface FilterAddButtonProps {
   ref?: Ref<HTMLButtonElement>;
-  fields: FilterField[];
+  fields: readonly FilterField[];
   onAdd: (fieldId: string) => void;
   onCloseAutoFocus?: (event: Event) => void;
 }
