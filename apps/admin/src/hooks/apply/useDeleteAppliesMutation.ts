@@ -13,7 +13,7 @@ export function useDeleteAppliesMutation() {
     mutationKey: applyMutationKeys.deleteApplies(),
     mutationFn: applyApi.deleteApplies,
     onSuccess: async (deletedCount) => {
-      const queryKey = applyQueries.submittedAppliesLists();
+      const queryKey = applyQueries.all();
       await queryClient.cancelQueries({ queryKey });
       await Promise.all([
         queryClient.invalidateQueries({ queryKey }),

@@ -14,7 +14,7 @@ export function useUpdateSelectionResultsMutation() {
     mutationKey: applyMutationKeys.updateSelectionResults(),
     mutationFn: applyApi.updateSelectionResults,
     onSuccess: async (_, { applyIds, selectionResult }) => {
-      const queryKey = applyQueries.submittedAppliesLists();
+      const queryKey = applyQueries.all();
       await queryClient.cancelQueries({ queryKey });
       await Promise.all([
         queryClient.invalidateQueries({ queryKey }),

@@ -12,9 +12,10 @@ export const applyQueries = {
       initialPageParam: undefined as number | undefined,
       getNextPageParam: (lastPage) => (lastPage.hasNext ? lastPage.nextCursor : undefined),
     }),
+  details: () => [...applyQueries.all(), "detail"] as const,
   detail: (applyId: number | null) =>
     queryOptions({
-      queryKey: [...applyQueries.all(), "detail", applyId],
+      queryKey: [...applyQueries.details(), applyId],
       queryFn: applyId === null ? skipToken : () => applyApi.getApply(applyId),
     }),
 };

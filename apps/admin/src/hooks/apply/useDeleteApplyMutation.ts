@@ -1,4 +1,4 @@
-import { useMutation } from "@tanstack/react-query";
+import { hashKey, useMutation } from "@tanstack/react-query";
 
 import { applyApi } from "@/apis/apply/api";
 import { applyQueries } from "@/apis/apply/queries";
@@ -11,12 +11,16 @@ import { showToast } from "@/utils/showToast";
 export function useDeleteApplyMutation() {
   return useMutation({
     mutationFn: applyApi.deleteApply,
-    // 삭제한 지원서의 상세는 다시 조회하면 APPLY-1이 나므로 목록만 무효화한다.
-    onSuccess: async () => {
-      const queryKey = applyQueries.submittedAppliesLists();
+    onSuccess: async (_, applyId) => {
+      const queryKey = applyQueries.all();
+      const deletedDetailHash = hashKey(applyQueries.detail(applyId).queryKey);
       await queryClient.cancelQueries({ queryKey });
       await Promise.all([
-        queryClient.invalidateQueries({ queryKey }),
+        queryClient.invalidateQueries({
+          queryKey,
+          // 드로어가 닫히기 전이라 삭제한 지원서의 상세가 활성 상태이므로, 재조회해 APPLY-1이 나지 않게 제외한다.
+          predicate: (query) => query.queryHash !== deletedDetailHash,
+        }),
         queryClient.invalidateQueries({ queryKey: recruitQueries.all() }),
       ]);
       showToast(TOAST_CONTENT.applyDeleted);
