@@ -1,8 +1,8 @@
+import { hasErrorCode } from "@ject/api-client";
 import { useMutation } from "@tanstack/react-query";
 
 import { applyApi } from "@/apis/apply/api";
 import { TOAST_CONTENT } from "@/constants/toast";
-import { hasErrorCode } from "@/errors/hasErrorCode";
 import { showToast } from "@/utils/showToast";
 
 import { invalidateDeletedApply } from "./invalidateDeletedApply";

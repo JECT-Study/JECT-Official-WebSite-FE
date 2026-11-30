@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { hasErrorCode } from "@ject/api-client";
 import { EmptyState } from "@jects/jds";
 import { useQuery } from "@tanstack/react-query";
 import { FormProvider, useForm } from "react-hook-form";
@@ -8,7 +9,6 @@ import { FormProvider, useForm } from "react-hook-form";
 import { applyQueries } from "@/apis/apply/queries";
 import { Drawer } from "@/components/common/drawer/Drawer";
 import { DIALOG_CONTENT } from "@/constants/dialog";
-import { hasErrorCode } from "@/errors/hasErrorCode";
 import { useDeleteApplyMutation } from "@/hooks/apply/useDeleteApplyMutation";
 import { useEditApplyMutation } from "@/hooks/apply/useEditApplyMutation";
 import { showDialog } from "@/stores/dialogStore";

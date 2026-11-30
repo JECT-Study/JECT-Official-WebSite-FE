@@ -1,7 +1,8 @@
+import { localDateTimeSchema } from "@ject/api-client/schemas";
 import type { components } from "@ject/api-types/admin";
 import { z } from "zod";
 
-import { jobFamilySchema, localDateTimeSchema, recruitTypeSchema } from "@/apis/schemas";
+import { jobFamilySchema, recruitTypeSchema } from "@/apis/schemas";
 
 type Schemas = components["schemas"];
 
