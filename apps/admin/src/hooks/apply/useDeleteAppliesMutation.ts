@@ -8,12 +8,12 @@ import { recruitQueries } from "@/apis/recruit/queries";
 import { TOAST_CONTENT } from "@/constants/toast";
 import { showToast } from "@/utils/showToast";
 
-export function useDeleteSubmittedAppliesMutation() {
+export function useDeleteAppliesMutation() {
   return useMutation({
-    mutationKey: applyMutationKeys.deleteSubmittedApplies(),
-    mutationFn: applyApi.deleteSubmittedApplies,
+    mutationKey: applyMutationKeys.deleteApplies(),
+    mutationFn: applyApi.deleteApplies,
     onSuccess: async (deletedCount) => {
-      const queryKey = applyQueries.submittedAppliesLists();
+      const queryKey = applyQueries.all();
       await queryClient.cancelQueries({ queryKey });
       await Promise.all([
         queryClient.invalidateQueries({ queryKey }),
