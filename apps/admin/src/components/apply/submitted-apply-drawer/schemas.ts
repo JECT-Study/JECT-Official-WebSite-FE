@@ -12,7 +12,6 @@ import { jobFamilySchema, recruitTypeSchema } from "@/apis/schemas";
 
 export const MAX_INTERESTED_DOMAINS = 3;
 export const MAX_NOTE_LENGTH = 100;
-export const MAX_ANSWER_LENGTH = 500;
 
 export const submittedApplyFormSchema = z.object({
   jobFamily: jobFamilySchema,
@@ -40,7 +39,7 @@ export const submittedApplyFormSchema = z.object({
   selectionResult: selectionResultSchema,
   note: z.string().max(MAX_NOTE_LENGTH),
   // 질문 ID를 키로 쓰면 react-hook-form이 숫자 경로를 배열 인덱스로 해석하므로 배열로 둔다.
-  answers: z.array(z.object({ questionId: z.number(), answer: z.string().max(MAX_ANSWER_LENGTH) })),
+  answers: z.array(z.object({ questionId: z.number(), answer: z.string() })),
   deletePortfolioIds: z.array(z.number()),
 });
 

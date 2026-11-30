@@ -7,7 +7,7 @@ import type { ApplyDetail } from "@/apis/apply/schemas";
 import { TOAST_CONTENT } from "@/constants/toast";
 import { showToast } from "@/utils/showToast";
 
-import { MAX_ANSWER_LENGTH, type SubmittedApplyFormValues } from "./schemas";
+import type { SubmittedApplyFormValues } from "./schemas";
 
 type QuestionInputType = "TEXT" | "URL" | "FILE";
 
@@ -105,13 +105,7 @@ function AnswerField({ isEditing, inputType, index, answer, portfolios }: Answer
     case "TEXT":
       return (
         <Textarea readonly={!isEditing}>
-          <Textarea.Control
-            maxLength={MAX_ANSWER_LENGTH}
-            {...register(`answers.${index}.answer`)}
-          />
-          <Textarea.Footer>
-            <Textarea.Counter />
-          </Textarea.Footer>
+          <Textarea.Control {...register(`answers.${index}.answer`)} />
         </Textarea>
       );
     case "URL":
