@@ -127,8 +127,7 @@ export default function SubmittedApplyDrawer({
     <Drawer
       open={open}
       onOpenChange={(open) => {
-        if (open) return;
-        if (isSaving) return onClose();
+        if (open || isSaving) return;
         confirmCancel(() => {
           cancelEditing();
           onClose();
