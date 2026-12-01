@@ -41,8 +41,7 @@
     "react-hook-form": "^7.85.0",
     "server-only": "^0.0.1",
     "tailwind-merge": "^3.6.0",
-    "zod": "^4.4.3",
-    "zustand": "^5.0.15"
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@ject/config": "workspace:*",
