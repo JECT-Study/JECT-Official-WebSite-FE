@@ -7,6 +7,7 @@ export interface DialogContent {
   body: ReactNode;
   primaryLabel: string;
   secondaryLabel?: string;
+  destructive?: boolean;
 }
 
 export type DialogAction = "primary" | "secondary";

@@ -28,7 +28,11 @@ export function GlobalDialog({ width }: GlobalDialogProps) {
               {content.secondaryLabel}
             </AlertDialog.Action>
           )}
-          <AlertDialog.Action disabled={pending} onClick={() => void selectAction("primary")}>
+          <AlertDialog.Action
+            {...(content.destructive && { feedback: "destructive" as const })}
+            disabled={pending}
+            onClick={() => void selectAction("primary")}
+          >
             {content.primaryLabel}
           </AlertDialog.Action>
         </AlertDialog.Footer>
