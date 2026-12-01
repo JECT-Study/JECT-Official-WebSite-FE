@@ -23,7 +23,8 @@ packages/
 ├── config/         ESLint, tsconfig 베이스
 ├── api-client/     openapi-fetch 기반 API 클라이언트
 ├── api-types/      OpenAPI 스펙에서 생성한 타입
-└── styles/         JDS 스타일 진입점과 Tailwind 테마 매핑
+├── styles/         JDS 스타일 진입점과 Tailwind 테마 매핑
+└── ui/             JDS 기반 두 앱의 공용 UI
 ```
 
 디자인 시스템은 `@jects/jds` npm 패키지로 설치해 사용합니다. 컴포넌트는 앱에서 직접
