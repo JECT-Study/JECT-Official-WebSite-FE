@@ -2,11 +2,13 @@ import { AlertDialog } from "@jects/jds";
 
 import { useDialogStore } from "./dialogStore";
 
+const DEFAULT_DIALOG_WIDTH = 500;
+
 interface GlobalDialogProps {
   width?: number;
 }
 
-export function GlobalDialog({ width }: GlobalDialogProps) {
+export function GlobalDialog({ width = DEFAULT_DIALOG_WIDTH }: GlobalDialogProps) {
   const { open, pending, content, options, selectAction, dismiss } = useDialogStore();
 
   if (content === null) {
