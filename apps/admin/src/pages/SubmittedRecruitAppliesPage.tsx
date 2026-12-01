@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
+import { showDialog } from "@ject/ui/dialog";
 import { BlockButton, type BlockButtonProps, EmptyState, Tabs } from "@jects/jds";
 import { useMediaQueryFlags } from "@jects/jds/hooks";
 import { hashKey, keepPreviousData, useInfiniteQuery, useIsMutating } from "@tanstack/react-query";
@@ -27,7 +28,6 @@ import { TOAST_CONTENT } from "@/constants/toast";
 import { useDeleteAppliesMutation } from "@/hooks/apply/useDeleteAppliesMutation";
 import { useUpdateSelectionResultsMutation } from "@/hooks/apply/useUpdateSelectionResultsMutation";
 import NotFoundPage from "@/pages/NotFoundPage";
-import { showDialog } from "@/stores/dialogStore";
 import { parseIdParam } from "@/utils/parseIdParam";
 import { showToast } from "@/utils/showToast";
 

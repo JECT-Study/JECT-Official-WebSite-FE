@@ -1,23 +1,11 @@
 import type { RefObject } from "react";
 
-import type { DialogProps } from "@jects/jds";
 import { create } from "zustand";
 import { combine } from "zustand/middleware";
 
-import type { DialogContent } from "@/constants/dialog";
+import type { DialogAction, DialogContent, DialogOptions } from "./types";
 
 const DIALOG_CLOSE_DELAY_MS = 200;
-
-export type DialogAction = "primary" | "secondary";
-
-type DialogHandler = () => void | PromiseLike<unknown>;
-
-export interface DialogOptions extends Pick<DialogProps, "closeOnInteractOutside"> {
-  onPrimaryClick?: DialogHandler;
-  onSecondaryClick?: DialogHandler;
-  /** 다이얼로그를 연 요소가 사라지거나 비활성화되어 포커스를 돌려줄 수 없을 때 대신 포커스한다. */
-  fallbackFocusRef?: RefObject<HTMLElement | null>;
-}
 
 interface DialogState {
   open: boolean;
@@ -47,7 +35,7 @@ const cancelClear = () => {
 const isPromiseLike = (value: unknown): value is PromiseLike<unknown> =>
   typeof (value as { then?: unknown } | null | undefined)?.then === "function";
 
-// JDS Dialog는 트리거 없이 열면 닫힐 때 포커스를 돌려주지 않아 직접 복원한다.
+// JDS AlertDialog는 트리거 없이 열면 닫힐 때 포커스를 돌려주지 않아 직접 복원한다.
 const restoreFocus = (
   opener: HTMLElement | null,
   fallbackFocusRef?: RefObject<HTMLElement | null>

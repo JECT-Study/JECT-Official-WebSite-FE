@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 
+import { showDialog } from "@ject/ui/dialog";
+
 import { DIALOG_CONTENT } from "@/constants/dialog";
-import { showDialog } from "@/stores/dialogStore";
 
 let isEnabled = false;
 

@@ -1,9 +1,4 @@
-import type { DialogProps } from "@jects/jds";
-
-export interface DialogContent extends Pick<DialogProps, "header" | "body" | "width"> {
-  primaryLabel: string;
-  secondaryLabel?: string;
-}
+import type { DialogContent } from "@ject/ui/dialog";
 
 export const DIALOG_CONTENT = {
   deactivateAccounts: (count: number) => ({

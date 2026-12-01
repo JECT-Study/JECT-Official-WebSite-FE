@@ -1,0 +1,38 @@
+import { AlertDialog } from "@jects/jds";
+
+import { useDialogStore } from "./dialogStore";
+
+interface GlobalDialogProps {
+  width?: number;
+}
+
+export function GlobalDialog({ width }: GlobalDialogProps) {
+  const { open, pending, content, options, selectAction, dismiss } = useDialogStore();
+
+  if (content === null) {
+    return null;
+  }
+
+  return (
+    <AlertDialog.Root open={open} onOpenChange={(nextOpen) => !nextOpen && dismiss()}>
+      <AlertDialog.Content width={width} closeOnInteractOutside={options.closeOnInteractOutside}>
+        <AlertDialog.Title>{content.header}</AlertDialog.Title>
+        <AlertDialog.Description>{content.body}</AlertDialog.Description>
+        <AlertDialog.Footer>
+          {content.secondaryLabel && (
+            <AlertDialog.Action
+              hierarchy="secondary"
+              disabled={pending}
+              onClick={() => void selectAction("secondary")}
+            >
+              {content.secondaryLabel}
+            </AlertDialog.Action>
+          )}
+          <AlertDialog.Action disabled={pending} onClick={() => void selectAction("primary")}>
+            {content.primaryLabel}
+          </AlertDialog.Action>
+        </AlertDialog.Footer>
+      </AlertDialog.Content>
+    </AlertDialog.Root>
+  );
+}

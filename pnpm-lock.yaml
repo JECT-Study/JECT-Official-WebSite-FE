@@ -47,6 +47,9 @@ importers:
       '@ject/styles':
         specifier: workspace:*
         version: link:../../packages/styles
+      '@ject/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@jects/jds':
         specifier: ^0.10.0
         version: 0.10.0(radix-ui@1.8.1(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -156,6 +159,9 @@ importers:
       '@ject/styles':
         specifier: workspace:*
         version: link:../../packages/styles
+      '@ject/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       '@jects/jds':
         specifier: ^0.10.0
         version: 0.10.0(radix-ui@1.8.1(@types/react-dom@19.2.4(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -207,9 +213,6 @@ importers:
       zod:
         specifier: ^4.4.3
         version: 4.4.3
-      zustand:
-        specifier: ^5.0.15
-        version: 5.0.15(@types/react@19.2.18)(react@19.2.8)(use-sync-external-store@1.7.0(react@19.2.8))
     devDependencies:
       '@ject/config':
         specifier: workspace:*
