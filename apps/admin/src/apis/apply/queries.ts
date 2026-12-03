@@ -1,6 +1,6 @@
 import { infiniteQueryOptions, queryOptions, skipToken } from "@tanstack/react-query";
 
-import { applyApi, type SubmittedAppliesCondition } from "./api";
+import { applyApi, type DraftAppliesCondition, type SubmittedAppliesCondition } from "./api";
 
 export const applyQueries = {
   all: () => ["apply"] as const,
@@ -9,6 +9,13 @@ export const applyQueries = {
     infiniteQueryOptions({
       queryKey: [...applyQueries.submittedAppliesLists(), condition],
       queryFn: ({ pageParam }) => applyApi.getSubmittedApplies({ ...condition, cursor: pageParam }),
+      initialPageParam: undefined as number | undefined,
+      getNextPageParam: (lastPage) => (lastPage.hasNext ? lastPage.nextCursor : undefined),
+    }),
+  draftApplies: (condition: Omit<DraftAppliesCondition, "cursor">) =>
+    infiniteQueryOptions({
+      queryKey: [...applyQueries.all(), "draft", condition],
+      queryFn: ({ pageParam }) => applyApi.getDraftApplies({ ...condition, cursor: pageParam }),
       initialPageParam: undefined as number | undefined,
       getNextPageParam: (lastPage) => (lastPage.hasNext ? lastPage.nextCursor : undefined),
     }),

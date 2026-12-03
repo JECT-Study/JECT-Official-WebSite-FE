@@ -3,11 +3,21 @@ import type { components } from "@ject/api-types/admin";
 
 import { httpClient } from "@/apis/httpClient";
 
-import { applyDetailSchema, deletedAppliesCountSchema, submittedAppliesSchema } from "./schemas";
+import {
+  applyDetailSchema,
+  deletedAppliesCountSchema,
+  draftAppliesSchema,
+  submittedAppliesSchema,
+} from "./schemas";
 
 // TODO: sizeOrDefault는 요청 파라미터가 아닌데 스펙에 포함돼 있다. 스펙에서 제거되면 Omit을 지운다.
 export type SubmittedAppliesCondition = Omit<
   components["schemas"]["SubmittedApplySearchCondition"],
+  "sizeOrDefault"
+>;
+
+export type DraftAppliesCondition = Omit<
+  components["schemas"]["TempSavedApplySearchCondition"],
   "sizeOrDefault"
 >;
 
@@ -23,6 +33,15 @@ export const applyApi = {
     });
 
     return submittedAppliesSchema.parse(data);
+  },
+
+  getDraftApplies: async (condition: DraftAppliesCondition) => {
+    const { data } = await httpClient.GET("/admin/applies/temp-saved", {
+      params: { query: { condition } },
+      querySerializer: conditionQuerySerializer,
+    });
+
+    return draftAppliesSchema.parse(data);
   },
 
   getApply: async (applyId: number) => {
