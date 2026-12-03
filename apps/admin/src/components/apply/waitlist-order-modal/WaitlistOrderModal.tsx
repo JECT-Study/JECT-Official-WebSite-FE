@@ -63,6 +63,9 @@ export default function WaitlistOrderModal({ recruitId, open, onClose }: Waitlis
   // 드래그하기 전에는 조회 결과를, 드래그한 뒤에는 바꾼 순서를 보여 준다.
   const [reorderedOrders, setReorderedOrders] = useState<WaitlistOrder[] | null>(null);
   const orders = reorderedOrders ?? data?.content ?? [];
+  const isOrderChanged = orders.some(
+    ({ applyId }, index) => applyId !== data?.content[index]?.applyId
+  );
 
   const { mutateAsync: editWaitlistOrder, isPending: isSaving } = useEditWaitlistOrderMutation();
 
@@ -73,7 +76,7 @@ export default function WaitlistOrderModal({ recruitId, open, onClose }: Waitlis
 
   const confirmClose = () => {
     if (isSaving) return;
-    if (reorderedOrders === null) return close();
+    if (!isOrderChanged) return close();
     void showDialog(DIALOG_CONTENT.discardWaitlistOrderChanges, { onSecondaryClick: close });
   };
 
@@ -130,7 +133,7 @@ export default function WaitlistOrderModal({ recruitId, open, onClose }: Waitlis
                   </Dialog.Close>
                   <BlockButton
                     size="md"
-                    disabled={reorderedOrders === null || isSaving}
+                    disabled={!isOrderChanged || isSaving}
                     onClick={openSaveDialog}
                   >
                     변경사항 저장
