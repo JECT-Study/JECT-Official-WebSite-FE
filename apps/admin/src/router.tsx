@@ -6,6 +6,7 @@ import RootLayout from "@/components/layout/RootLayout";
 import { ROUTES } from "@/constants/routes";
 import AccountsPage from "@/pages/AccountsPage";
 import DraftAppliesPage from "@/pages/DraftAppliesPage";
+import DraftRecruitAppliesPage from "@/pages/DraftRecruitAppliesPage";
 import ErrorPage from "@/pages/ErrorPage";
 import HomePage from "@/pages/HomePage";
 import LoginPage from "@/pages/LoginPage";
@@ -35,6 +36,7 @@ export const router = createBrowserRouter([
           { path: ROUTES.home, element: <HomePage /> },
           { path: ROUTES.submittedApplies, element: <SubmittedAppliesPage /> },
           { path: ROUTES.draftApplies, element: <DraftAppliesPage /> },
+          { path: ROUTES.draftRecruitApplies, element: <DraftRecruitAppliesPage /> },
           { path: ROUTES.accounts, element: <AccountsPage /> },
           { path: ROUTES.submittedRecruitApplies, element: <SubmittedRecruitAppliesPage /> },
           { path: "*", element: <NotFoundPage /> },
