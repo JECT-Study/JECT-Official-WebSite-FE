@@ -10,6 +10,17 @@ import { DIALOG_CONTENT } from "@/constants/dialog";
 import { TOAST_CONTENT } from "@/constants/toast";
 import { showToast } from "@/utils/showToast";
 
+async function invalidateAppliesAndRecruits() {
+  await Promise.all([
+    queryClient.cancelQueries({ queryKey: applyQueries.all() }),
+    queryClient.cancelQueries({ queryKey: recruitQueries.all() }),
+  ]);
+  await Promise.all([
+    queryClient.invalidateQueries({ queryKey: applyQueries.all() }),
+    queryClient.invalidateQueries({ queryKey: recruitQueries.all() }),
+  ]);
+}
+
 export function useCompleteRecruitMutation() {
   return useMutation({
     mutationFn: recruitApi.completeRecruit,
@@ -17,19 +28,13 @@ export function useCompleteRecruitMutation() {
     onSuccess: async () => {
       // 확정 다이얼로그를 그대로 교체하도록 무효화를 기다리기 전에 띄운다.
       void showDialog(DIALOG_CONTENT.recruitCompleted);
-      await Promise.all([
-        queryClient.cancelQueries({ queryKey: applyQueries.all() }),
-        queryClient.cancelQueries({ queryKey: recruitQueries.all() }),
-      ]);
-      await Promise.all([
-        queryClient.invalidateQueries({ queryKey: applyQueries.all() }),
-        queryClient.invalidateQueries({ queryKey: recruitQueries.all() }),
-      ]);
+      await invalidateAppliesAndRecruits();
     },
-    onError: (error) => {
+    onError: async (error) => {
       // 확정 다이얼로그를 띄운 뒤 다른 관리자가 지원서를 검토 중으로 바꾼 경우다.
       if (hasErrorCode(error, "RECRUIT-10")) {
         void showDialog(DIALOG_CONTENT.undecidedAppliesRemain);
+        await invalidateAppliesAndRecruits();
         return;
       }
       if (hasErrorCode(error, "RECRUIT-11")) {
@@ -37,6 +42,7 @@ export function useCompleteRecruitMutation() {
         return;
       }
       if (hasErrorCode(error, "RECRUIT-12")) {
+        await invalidateAppliesAndRecruits();
         showToast(TOAST_CONTENT.recruitAlreadyCompleted);
         return;
       }
