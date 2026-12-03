@@ -48,10 +48,10 @@ const SELECTION_RESULT_BUTTONS: SelectionResultButton[] = [
 const toOptions = (labels: Record<string, string>) =>
   Object.entries(labels).map(([value, label]) => ({ value, label }));
 
-const FILTER_FIELDS: FilterField[] = [
+const FILTER_FIELDS = [
   { id: "careerDetails", label: "지원자 신분", options: toOptions(CAREER_DETAILS_LABELS) },
   { id: "selectionResults", label: "합격 여부", options: toOptions(SELECTION_RESULT_LABELS) },
-];
+] as const satisfies readonly FilterField[];
 
 // 옵션 값이 FILTER_FIELDS에서 오므로 각 필드의 타입으로 좁힌다.
 type SubmittedAppliesFilterValues = Pick<
@@ -62,7 +62,7 @@ type SubmittedAppliesFilterValues = Pick<
 const toParam = (value: FilterOptionValue) => String(value).toLowerCase();
 
 // 칩만 추가하고 고르지 않은 필터는 빈 값(`?careerDetails=`)으로 남겨 칩을 유지한다.
-function parseFilterValues(searchParams: URLSearchParams): FilterValues {
+function parseFilterValues(searchParams: URLSearchParams): FilterValues<typeof FILTER_FIELDS> {
   const values = Object.fromEntries(
     [...new Set(searchParams.keys())].map((fieldId) => [
       fieldId,
@@ -73,7 +73,10 @@ function parseFilterValues(searchParams: URLSearchParams): FilterValues {
   return normalizeFilterValues(FILTER_FIELDS, values);
 }
 
-function toSearchParams(searchParams: URLSearchParams, filterValues: FilterValues) {
+function toSearchParams(
+  searchParams: URLSearchParams,
+  filterValues: FilterValues<typeof FILTER_FIELDS>
+) {
   const nextParams = new URLSearchParams(searchParams);
   FILTER_FIELDS.forEach(({ id }) => nextParams.delete(id));
 
@@ -89,7 +92,7 @@ function toSearchParams(searchParams: URLSearchParams, filterValues: FilterValue
 }
 
 // 칩만 추가하고 고르지 않은 필터는 조건에서 빼야 같은 쿼리 키로 유지된다.
-function toFilterCondition(filterValues: FilterValues) {
+function toFilterCondition(filterValues: FilterValues<typeof FILTER_FIELDS>) {
   const { careerDetails, selectionResults } = filterValues as SubmittedAppliesFilterValues;
 
   return {
@@ -214,7 +217,7 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
   const totalCount = data?.pages.at(-1)?.totalCount;
 
   // 결과에서 빠진 행이 선택된 채 작업 대상이 되지 않도록 조회 조건이 바뀌면 선택을 비운다.
-  const handleFilterChange = (nextValues: FilterValues) => {
+  const handleFilterChange = (nextValues: FilterValues<typeof FILTER_FIELDS>) => {
     const isConditionChanged =
       hashKey([toFilterCondition(nextValues)]) !== hashKey([toFilterCondition(filterValues)]);
     if (isConditionChanged) setRowSelection({});

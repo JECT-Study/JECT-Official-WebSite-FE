@@ -40,7 +40,7 @@ import { PAGE_TITLE } from "@/constants/pageTitle";
 import { useDeactivateAccountsMutation } from "@/hooks/account/useDeactivateAccountsMutation";
 import { useAuthStore } from "@/stores/authStore";
 
-const ACCOUNT_FILTER_FIELDS: FilterField[] = [
+const ACCOUNT_FILTER_FIELDS = [
   {
     id: "role",
     label: "계정 유형",
@@ -54,13 +54,17 @@ const ACCOUNT_FILTER_FIELDS: FilterField[] = [
       label: ACCOUNT_STATUS_LABELS[status],
     })),
   },
-];
+] as const satisfies readonly FilterField[];
+
+type AccountFilterValues = FilterValues<typeof ACCOUNT_FILTER_FIELDS>;
 
 function pickAllowed<T extends string>(allowed: readonly T[], selected: FilterOptionValue[] = []) {
   return allowed.filter((value) => selected.includes(value));
 }
 
-function toAccountListFilter(values: FilterValues): Pick<AccountListParams, "roles" | "statuses"> {
+function toAccountListFilter(
+  values: AccountFilterValues
+): Pick<AccountListParams, "roles" | "statuses"> {
   return {
     roles: pickAllowed(ACCOUNT_ROLES, values.role),
     statuses: pickAllowed(ACCOUNT_STATUSES, values.status),
@@ -108,7 +112,7 @@ const getAccountRowId = (account: Account) => String(account.id);
 
 export default function AccountsPage() {
   const isAdmin = useAuthStore((state) => state.isAdmin);
-  const [filterValues, setFilterValues] = useState<FilterValues>({});
+  const [filterValues, setFilterValues] = useState<AccountFilterValues>({});
   const [page, setPage] = useState(0);
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
   const { data, error, isPending, isError, isPlaceholderData, refetch } = useQuery({
@@ -132,7 +136,7 @@ export default function AccountsPage() {
     setPage(data.totalPages - 1);
   }
 
-  const handleFilterChange = (values: FilterValues) => {
+  const handleFilterChange = (values: AccountFilterValues) => {
     setFilterValues(values);
     setPage(0);
     setRowSelection({});

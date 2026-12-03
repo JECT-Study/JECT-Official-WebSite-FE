@@ -9,15 +9,39 @@ export interface FilterOption {
   label: string;
 }
 
-export interface FilterField {
+interface FilterFieldBase {
   /** 칩 순서가 `FilterValues`의 키 순서를 따르므로 `"1"`처럼 정수 형태의 문자열을 쓰지 않는다. */
   id: string;
   label: string;
-  options: FilterOption[];
+  options: readonly FilterOption[];
 }
 
+export interface MultipleFilterField extends FilterFieldBase {
+  selectionMode?: "multiple";
+}
+
+export interface SingleFilterField extends FilterFieldBase {
+  selectionMode: "single";
+}
+
+export type FilterField = MultipleFilterField | SingleFilterField;
+
+type FilterFieldValue<TField extends FilterField> = TField extends SingleFilterField
+  ? TField["options"][number]["value"] | null
+  : TField["options"][number]["value"][];
+
 /**
- * 필터별로 선택한 옵션 값. 키가 있으면 칩을 표시하고, 빈 배열은 선택 없이 추가만 한 칩이다.
- * 서버 요청과 쿼리 키는 `normalizeFilterValues`로 정리한 뒤 빈 배열을 제외한 값으로 만든다.
+ * 필터별로 선택한 옵션 값. 키가 존재하면 칩을 표시하고, `null`과 빈 배열은 선택한 값이 없는 상태를 의미한다.
+ * 서버 요청과 쿼리 키를 만들 때는 `null`과 빈 배열을 제외한다.
+ * 필드 배열을 `as const`로 선언해야 필드 ID에 따라 값 타입이 구분된다. 그렇지 않으면 모든 필드가 같은 타입으로 처리된다.
  */
-export type FilterValues = Record<string, FilterOptionValue[]>;
+export type FilterValues<TFields extends readonly FilterField[] = MultipleFilterField[]> =
+  string extends TFields[number]["id"]
+    ? Record<string, FilterFieldValue<TFields[number]>>
+    : { [TField in TFields[number] as TField["id"]]?: FilterFieldValue<TField> };
+
+/** `normalizeFilterValues`를 적용하기 전의 값. 옵션 값은 문자열일 수 있고, 단일 선택 필드에도 배열이 전달될 수 있다. */
+export type RawFilterValues = Record<
+  string,
+  FilterOptionValue | FilterOptionValue[] | null | undefined
+>;
