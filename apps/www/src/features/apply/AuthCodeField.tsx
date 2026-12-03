@@ -42,7 +42,8 @@ export function AuthCodeField({
 
   const error = authCode ? errors.authCode : undefined;
   const isVerified = status === "verified";
-  const canVerify = status === "idle" || status === "mismatch";
+  const isVerifying = status === "pending";
+  const canVerify = status === "idle" || status === "mismatch" || isVerifying;
   const isVerifyDisabled = !authCodeSchema.safeParse(authCode).success || !canVerify;
 
   const feedback: AuthCodeFeedback =
@@ -61,6 +62,7 @@ export function AuthCodeField({
           hierarchy="primary"
           size="md"
           disabled={isVerifyDisabled}
+          loading={isVerifying}
           onClick={onVerify}
         >
           인증하기

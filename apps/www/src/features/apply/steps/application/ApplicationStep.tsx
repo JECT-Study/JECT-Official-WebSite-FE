@@ -57,7 +57,6 @@ export function ApplicationStep({ recruitId, onNext }: ApplicationStepProps) {
       applyApi.submitApplication(recruitId, request),
   });
   const isUploading = useIsMutating({ mutationKey: applyMutationKeys.uploadPortfolio() }) > 0;
-  const isPending = saveTempMutation.isPending || submitMutation.isPending || isUploading;
 
   const moveToGuide = () => router.replace(routeTo.applyGuide(recruitId));
 
@@ -162,7 +161,8 @@ export function ApplicationStep({ recruitId, onNext }: ApplicationStepProps) {
               hierarchy="secondary"
               variant="outlined"
               size="md"
-              disabled={isPending}
+              disabled={submitMutation.isPending || isUploading}
+              loading={saveTempMutation.isPending}
               onClick={handleSaveTemp}
             >
               임시 저장하기
@@ -171,7 +171,8 @@ export function ApplicationStep({ recruitId, onNext }: ApplicationStepProps) {
               type="submit"
               hierarchy="accent"
               size="md"
-              disabled={isPending || !isValid}
+              disabled={saveTempMutation.isPending || isUploading || !isValid}
+              loading={submitMutation.isPending}
             >
               지원서 제출하기
             </BlockButton>
