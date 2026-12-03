@@ -1,12 +1,16 @@
-import { useMemo } from "react";
+import { useMemo, useRef, useState } from "react";
 
+import { showDialog } from "@ject/ui/dialog";
 import { BlockButton, EmptyState, Tabs } from "@jects/jds";
-import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query";
+import { useMediaQueryFlags } from "@jects/jds/hooks";
+import { hashKey, keepPreviousData, useInfiniteQuery, useIsMutating } from "@tanstack/react-query";
+import type { OnChangeFn, RowSelectionState } from "@tanstack/react-table";
 import { useParams, useSearchParams } from "react-router-dom";
 
-import { applyQueries } from "@/apis/apply/queries";
+import { applyMutationKeys, applyQueries } from "@/apis/apply/queries";
 import { careerDetailsSchema, type DraftApply } from "@/apis/apply/schemas";
 import DraftAppliesTable from "@/components/apply/draft-applies-table/DraftAppliesTable";
+import { deselectRows } from "@/components/common/data-table";
 import Filter from "@/components/common/filter/Filter";
 import {
   parseFilterSearchParams,
@@ -14,8 +18,10 @@ import {
 } from "@/components/common/filter/parseFilterSearchParams";
 import type { FilterField, FilterValues } from "@/components/common/filter/types";
 import { CAREER_DETAILS_LABELS } from "@/constants/apply";
+import { DIALOG_CONTENT } from "@/constants/dialog";
 import { PAGE_TITLE } from "@/constants/pageTitle";
 import { TOAST_CONTENT } from "@/constants/toast";
+import { useDeleteAppliesMutation } from "@/hooks/apply/useDeleteAppliesMutation";
 import NotFoundPage from "@/pages/NotFoundPage";
 import { parseIdParam } from "@/utils/parseIdParam";
 import { showToast } from "@/utils/showToast";
@@ -48,6 +54,8 @@ interface DraftApplyListProps {
   isFetching: boolean;
   isFetchingNextPage: boolean;
   onLoadMore: () => void;
+  rowSelection: RowSelectionState;
+  onRowSelectionChange: OnChangeFn<RowSelectionState>;
 }
 
 function DraftApplyList({
@@ -60,6 +68,8 @@ function DraftApplyList({
   isFetching,
   isFetchingNextPage,
   onLoadMore,
+  rowSelection,
+  onRowSelectionChange,
 }: DraftApplyListProps) {
   if (isLoading) {
     return <EmptyState header="지원서 목록을 불러오는 중입니다" body="잠시만 기다려주세요." />;
@@ -91,7 +101,11 @@ function DraftApplyList({
 
   return (
     <>
-      <DraftAppliesTable applies={applies} />
+      <DraftAppliesTable
+        applies={applies}
+        rowSelection={rowSelection}
+        onRowSelectionChange={onRowSelectionChange}
+      />
       {hasNextPage && (
         <BlockButton
           hierarchy="primary"
@@ -115,6 +129,8 @@ interface DraftRecruitAppliesProps {
 
 function DraftRecruitApplies({ recruitId }: DraftRecruitAppliesProps) {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { isDesktop } = useMediaQueryFlags();
+  const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
 
   const filterValues = parseFilterSearchParams(FILTER_FIELDS, searchParams);
   const filterCondition = toFilterCondition(filterValues);
@@ -138,9 +154,35 @@ function DraftRecruitApplies({ recruitId }: DraftRecruitAppliesProps) {
   const totalCount = data?.pages.at(-1)?.totalCount;
   const recruitTitle = data?.pages[0].recruitTitle ?? PAGE_TITLE.draftApplies;
 
+  // 결과에서 빠진 행이 선택된 채 작업 대상이 되지 않도록 조회 조건이 바뀌면 선택을 비운다.
   const handleFilterChange = (nextValues: FilterValues<typeof FILTER_FIELDS>) => {
+    const isConditionChanged =
+      hashKey([toFilterCondition(nextValues)]) !== hashKey([filterCondition]);
+    if (isConditionChanged) setRowSelection({});
+
     setSearchParams(toFilterSearchParams(FILTER_FIELDS, searchParams, nextValues), {
       replace: true,
+    });
+  };
+
+  const selectedApplyIds = applies
+    .filter((apply) => rowSelection[apply.applyId])
+    .map((apply) => apply.applyId);
+
+  const { mutateAsync: deleteApplies } = useDeleteAppliesMutation();
+  const isActionPending = useIsMutating({ mutationKey: applyMutationKeys.selectionActions() }) > 0;
+  const listRef = useRef<HTMLDivElement>(null);
+
+  const openDeleteDialog = () => {
+    const applyIds = selectedApplyIds;
+    void showDialog(DIALOG_CONTENT.deleteApplies(applyIds.length), {
+      onPrimaryClick: () =>
+        deleteApplies(
+          { applyIds },
+          // 요청 중에 새로 선택한 행은 남기도록 요청한 행만 선택에서 뺀다.
+          { onSuccess: () => setRowSelection((prev) => deselectRows(prev, applyIds)) }
+        ),
+      fallbackFocusRef: listRef,
     });
   };
 
@@ -171,7 +213,7 @@ function DraftRecruitApplies({ recruitId }: DraftRecruitAppliesProps) {
       </div>
       <div className="flex flex-col gap-12 px-margin-lg py-16 desktop:px-margin-xl">
         <div className="rounded-10 border border-stroke-subtle">
-          <div className="border-b border-stroke-subtle px-16 py-12">
+          <div className="flex items-center gap-16 border-b border-stroke-subtle px-16 py-12">
             <Tabs.Root variant="content" value="all">
               <Tabs.List>
                 <Tabs.Trigger value="all" badge={totalCount}>
@@ -179,6 +221,24 @@ function DraftRecruitApplies({ recruitId }: DraftRecruitAppliesProps) {
                 </Tabs.Trigger>
               </Tabs.List>
             </Tabs.Root>
+            {/* 좁은 화면에서는 선택을 유지한 채 체크박스만 숨기므로 선택 작업 버튼도 데스크톱에서만 보인다. */}
+            {isDesktop && selectedApplyIds.length > 0 && (
+              <>
+                <p className="text-label-md font-label-normal text-accent-neutral">
+                  {selectedApplyIds.length}개 선택됨
+                </p>
+                <BlockButton
+                  feedback="destructive"
+                  size="sm"
+                  prefixIcon="trash"
+                  className="ml-auto"
+                  disabled={isActionPending}
+                  onClick={openDeleteDialog}
+                >
+                  삭제
+                </BlockButton>
+              </>
+            )}
           </div>
           <div className="min-h-48 px-16 py-10">
             <Filter
@@ -188,7 +248,7 @@ function DraftRecruitApplies({ recruitId }: DraftRecruitAppliesProps) {
             />
           </div>
         </div>
-        <div className="flex flex-col items-center gap-10">
+        <div ref={listRef} tabIndex={-1} className="flex flex-col items-center gap-10 outline-none">
           <DraftApplyList
             applies={applies}
             isLoading={isPending || isPlaceholderData}
@@ -199,6 +259,8 @@ function DraftRecruitApplies({ recruitId }: DraftRecruitAppliesProps) {
             isFetching={isFetching}
             isFetchingNextPage={isFetchingNextPage}
             onLoadMore={handleLoadMore}
+            rowSelection={rowSelection}
+            onRowSelectionChange={setRowSelection}
           />
         </div>
       </div>

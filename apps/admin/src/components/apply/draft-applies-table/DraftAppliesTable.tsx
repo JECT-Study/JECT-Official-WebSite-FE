@@ -1,3 +1,6 @@
+import { useMediaQueryFlags } from "@jects/jds/hooks";
+import type { OnChangeFn, RowSelectionState } from "@tanstack/react-table";
+
 import type { DraftApply } from "@/apis/apply/schemas";
 import {
   createDataTableColumnHelper,
@@ -35,10 +38,24 @@ const getApplyRowId = (apply: DraftApply) => String(apply.applyId);
 
 interface DraftAppliesTableProps {
   applies: DraftApply[];
+  rowSelection: RowSelectionState;
+  onRowSelectionChange: OnChangeFn<RowSelectionState>;
 }
 
-export default function DraftAppliesTable({ applies }: DraftAppliesTableProps) {
-  const table = useDataTable({ data: applies, columns, getRowId: getApplyRowId });
+export default function DraftAppliesTable({
+  applies,
+  rowSelection,
+  onRowSelectionChange,
+}: DraftAppliesTableProps) {
+  const { isDesktop } = useMediaQueryFlags();
+
+  const table = useDataTable({
+    data: applies,
+    columns,
+    getRowId: getApplyRowId,
+    // 좁은 화면에서는 선택을 유지한 채 체크박스 열만 숨긴다.
+    selection: isDesktop ? { rowSelection, onRowSelectionChange } : undefined,
+  });
 
   return <DataTable table={table} />;
 }
