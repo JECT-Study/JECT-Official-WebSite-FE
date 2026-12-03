@@ -10,6 +10,7 @@ interface GlobalDialogProps {
 
 export function GlobalDialog({ width = DEFAULT_DIALOG_WIDTH }: GlobalDialogProps) {
   const { open, pendingAction, content, options, selectAction, dismiss } = useDialogStore();
+  const isPending = pendingAction !== null;
 
   if (content === null) {
     return null;
@@ -17,7 +18,11 @@ export function GlobalDialog({ width = DEFAULT_DIALOG_WIDTH }: GlobalDialogProps
 
   return (
     <AlertDialog.Root open={open} onOpenChange={(nextOpen) => !nextOpen && dismiss()}>
-      <AlertDialog.Content width={width} closeOnInteractOutside={options.closeOnInteractOutside}>
+      <AlertDialog.Content
+        width={width}
+        closeOnInteractOutside={!isPending && options.closeOnInteractOutside}
+        closeOnEscapeKeyDown={!isPending}
+      >
         <AlertDialog.Title>{content.header}</AlertDialog.Title>
         <AlertDialog.Description>{content.body}</AlertDialog.Description>
         <AlertDialog.Footer>

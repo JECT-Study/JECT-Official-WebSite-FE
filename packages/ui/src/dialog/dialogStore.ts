@@ -112,8 +112,9 @@ export const useDialogStore = create(
 
 /**
  * 다이얼로그를 열고, 닫힐 때 사용자가 누른 버튼(`"primary"`, `"secondary"`)으로 resolve되는 Promise를 반환한다.
- * 버튼 핸들러가 Promise를 반환하면 끝날 때까지 누른 버튼은 로딩, 다른 버튼은 비활성화하고, 성공하면 그 버튼으로, 실패하면 `null`로 resolve하며 닫는다.
- * 기다리는 동안 닫혀도 핸들러는 계속 진행된다.
+ * 버튼 핸들러가 Promise를 반환하면 끝날 때까지 누른 버튼은 로딩, 다른 버튼은 비활성화하고 Esc 키와 바깥 영역 클릭으로 닫히지 않게 한다.
+ * 성공하면 그 버튼으로, 실패하면 `null`로 resolve하며 닫는다.
+ * 기다리는 동안 다른 다이얼로그를 열거나 `dismissDialog`로 닫아도 핸들러는 계속 진행된다.
  * 버튼을 누르지 않고 닫히면 `null`로 resolve된다. 바깥 영역 클릭, Esc 키 입력, 다른 다이얼로그 열기, `dismissDialog` 호출이 해당한다.
  */
 export const showDialog = (content: DialogContent, options?: DialogOptions) =>
