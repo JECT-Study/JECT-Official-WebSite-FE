@@ -24,7 +24,8 @@
     "@ject/api-client": "workspace:*",
     "@ject/api-types": "workspace:*",
     "@ject/styles": "workspace:*",
-    "@jects/jds": "^0.9.0",
+    "@ject/ui": "workspace:*",
+    "@jects/jds": "^0.10.0",
     "@sentry/nextjs": "^11.14.0",
     "@tanstack/react-query": "^5.101.4",
     "@use-funnel/browser": "^0.0.17",
@@ -40,8 +41,7 @@
     "react-hook-form": "^7.85.0",
     "server-only": "^0.0.1",
     "tailwind-merge": "^3.6.0",
-    "zod": "^4.4.3",
-    "zustand": "^5.0.15"
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@ject/config": "workspace:*",

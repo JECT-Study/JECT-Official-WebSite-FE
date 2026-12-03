@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { hasErrorCode } from "@ject/api-client";
+import { showDialog } from "@ject/ui/dialog";
 import { useMutation } from "@tanstack/react-query";
 import { FormProvider, useForm } from "react-hook-form";
 
@@ -16,7 +17,6 @@ import { isRecruitClosedError } from "@/errors/isRecruitClosedError";
 import { ApplyStepLayout } from "@/features/apply/ApplyStepLayout";
 import { StepSubmitButton } from "@/features/apply/StepSubmitButton";
 import { useLeaveConfirm } from "@/hooks/apply/useLeaveConfirm";
-import { showDialog } from "@/stores/dialogStore";
 import { showToast } from "@/utils/showToast";
 
 import { InterestedDomainsField } from "./InterestedDomainsField";
@@ -63,13 +63,11 @@ export function ProfileStep({ recruitId, jobFamily, jobFamilyName, onNext }: Pro
         onSuccess: onNext,
         onError: (error) => {
           if (isRecruitClosedError(error)) {
-            void showDialog(DIALOG_CONTENT.recruitClosed, { closeOnInteractOutside: false }).then(
-              (action) => {
-                if (action === "primary") {
-                  moveToGuide();
-                }
+            void showDialog(DIALOG_CONTENT.recruitClosed).then((action) => {
+              if (action === "primary") {
+                moveToGuide();
               }
-            );
+            });
             return;
           }
 

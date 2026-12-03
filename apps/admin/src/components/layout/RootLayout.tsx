@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 
+import { dismissDialog } from "@ject/ui/dialog";
 import { useMediaQueryFlags } from "@jects/jds/hooks";
 import { Outlet, useLocation } from "react-router-dom";
-
-import { dismissDialog } from "@/stores/dialogStore";
 
 import { Header } from "./Header";
 import { HeaderActionSlotContext } from "./HeaderActionSlotContext";

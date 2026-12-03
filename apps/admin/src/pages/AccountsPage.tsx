@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 
 import { hasErrorCode } from "@ject/api-client";
+import { showDialog } from "@ject/ui/dialog";
 import {
   BlockButton,
   ContentBadge,
@@ -38,7 +39,6 @@ import { DIALOG_CONTENT } from "@/constants/dialog";
 import { PAGE_TITLE } from "@/constants/pageTitle";
 import { useDeactivateAccountsMutation } from "@/hooks/account/useDeactivateAccountsMutation";
 import { useAuthStore } from "@/stores/authStore";
-import { showDialog } from "@/stores/dialogStore";
 
 const ACCOUNT_FILTER_FIELDS: FilterField[] = [
   {

@@ -23,7 +23,6 @@ src/
 ├── features/         # 퍼널 단위 기능 (apply. 스텝 컴포넌트 포함)
 ├── apis/             # httpClient, queryClient, 도메인별 api/schemas/queries
 ├── hooks/            # 폼, 쿼리, UI 공용 훅
-├── stores/           # Zustand 스토어
 ├── errors/           # 에러 코드 판별 함수
 ├── constants/        # 경로, 외부 링크, 정적 페이지 데이터
 ├── assets/           # 이미지, SVG

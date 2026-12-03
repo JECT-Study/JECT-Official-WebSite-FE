@@ -1,9 +1,4 @@
-import type { DialogProps } from "@jects/jds";
-
-export interface DialogContent extends Pick<DialogProps, "header" | "body" | "width"> {
-  primaryLabel: string;
-  secondaryLabel?: string;
-}
+import type { DialogContent } from "@ject/ui/dialog";
 
 export const DIALOG_CONTENT = {
   deactivateAccounts: (count: number) => ({
@@ -11,6 +6,7 @@ export const DIALOG_CONTENT = {
     body: "비활성화한 계정은 백오피스에 로그인할 수 없습니다.",
     primaryLabel: "비활성화",
     secondaryLabel: "취소",
+    destructive: true,
   }),
   updateSelectionResults: (count: number, label: string) => ({
     header: `선택한 ${count}개 항목을 ${label} 상태로 변경합니다`,
@@ -23,6 +19,7 @@ export const DIALOG_CONTENT = {
     body: "삭제 후에는 되돌릴 수 없으니 유의해주세요.",
     primaryLabel: "삭제",
     secondaryLabel: "취소",
+    destructive: true,
   }),
   saveApply: {
     header: "변경사항을 저장합니다",
@@ -41,5 +38,6 @@ export const DIALOG_CONTENT = {
     body: "삭제 후에는 되돌릴 수 없으니 유의해주세요.",
     primaryLabel: "삭제",
     secondaryLabel: "취소",
+    destructive: true,
   },
 } satisfies Record<string, DialogContent | ((...args: never[]) => DialogContent)>;

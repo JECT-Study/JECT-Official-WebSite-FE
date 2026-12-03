@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { hasErrorCode } from "@ject/api-client";
+import { showDialog } from "@ject/ui/dialog";
 import { BlockButton } from "@jects/jds";
 import { useIsMutating, useMutation, useSuspenseQueries } from "@tanstack/react-query";
 import { FormProvider, useForm } from "react-hook-form";
@@ -17,7 +18,6 @@ import { isRecruitClosedError } from "@/errors/isRecruitClosedError";
 import { ApplyStepLayout } from "@/features/apply/ApplyStepLayout";
 import { useLeaveConfirm } from "@/hooks/apply/useLeaveConfirm";
 import { useSaveTempApplicationMutation } from "@/hooks/apply/useSaveTempApplicationMutation";
-import { showDialog } from "@/stores/dialogStore";
 import { showToast } from "@/utils/showToast";
 
 import { ApplicationField } from "./ApplicationField";
@@ -73,13 +73,11 @@ export function ApplicationStep({ recruitId, onNext }: ApplicationStepProps) {
         },
         onError: (error) => {
           if (isRecruitClosedError(error)) {
-            void showDialog(DIALOG_CONTENT.recruitClosed, { closeOnInteractOutside: false }).then(
-              (action) => {
-                if (action === "primary") {
-                  moveToGuide();
-                }
+            void showDialog(DIALOG_CONTENT.recruitClosed).then((action) => {
+              if (action === "primary") {
+                moveToGuide();
               }
-            );
+            });
             return;
           }
 
@@ -104,24 +102,20 @@ export function ApplicationStep({ recruitId, onNext }: ApplicationStepProps) {
       onSuccess: onNext,
       onError: (error) => {
         if (hasErrorCode(error, "APPLY-2")) {
-          void showDialog(DIALOG_CONTENT.alreadySubmitted, { closeOnInteractOutside: false }).then(
-            (action) => {
-              if (action === "primary") {
-                moveToGuide();
-              }
+          void showDialog(DIALOG_CONTENT.alreadySubmitted).then((action) => {
+            if (action === "primary") {
+              moveToGuide();
             }
-          );
+          });
           return;
         }
 
         if (isRecruitClosedError(error)) {
-          void showDialog(DIALOG_CONTENT.recruitClosed, { closeOnInteractOutside: false }).then(
-            (action) => {
-              if (action === "primary") {
-                moveToGuide();
-              }
+          void showDialog(DIALOG_CONTENT.recruitClosed).then((action) => {
+            if (action === "primary") {
+              moveToGuide();
             }
-          );
+          });
           return;
         }
 

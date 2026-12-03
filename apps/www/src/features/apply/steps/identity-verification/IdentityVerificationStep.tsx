@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { hasErrorCode } from "@ject/api-client";
+import { showDialog } from "@ject/ui/dialog";
 import { LabelButton } from "@jects/jds";
 import { useMutation } from "@tanstack/react-query";
 import { FormProvider, useForm } from "react-hook-form";
@@ -20,7 +21,6 @@ import { ApplyStepLayout } from "@/features/apply/ApplyStepLayout";
 import { PinField } from "@/features/apply/PinField";
 import { StepSubmitButton } from "@/features/apply/StepSubmitButton";
 import { useLoginWithPinMutation } from "@/hooks/auth/useLoginWithPinMutation";
-import { showDialog } from "@/stores/dialogStore";
 import { showToast } from "@/utils/showToast";
 
 import { EmailField } from "./EmailField";
@@ -83,13 +83,11 @@ export function IdentityVerificationStep({ recruitId, onNext }: IdentityVerifica
         }
 
         if (isRecruitClosedError(error)) {
-          void showDialog(DIALOG_CONTENT.recruitClosed, { closeOnInteractOutside: false }).then(
-            (action) => {
-              if (action === "primary") {
-                moveToGuide();
-              }
+          void showDialog(DIALOG_CONTENT.recruitClosed).then((action) => {
+            if (action === "primary") {
+              moveToGuide();
             }
-          );
+          });
           return;
         }
 
