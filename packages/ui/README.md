@@ -30,7 +30,7 @@ if ((await showDialog(DIALOG_CONTENT.leaveApplication)) === "primary") {
 
 ### 버튼 핸들러
 
-`onPrimaryClick` 또는 `onSecondaryClick`이 Promise를 반환하면 작업이 끝날 때까지 두 버튼을 비활성화합니다. 작업이 성공하면 누른 버튼의 값으로, 실패하면 `null`로 resolve하며 다이얼로그를 닫습니다. 실패 안내는 핸들러에서 처리합니다.
+`onPrimaryClick` 또는 `onSecondaryClick`이 Promise를 반환하면 작업이 끝날 때까지 누른 버튼에 로딩 상태를 표시하고 다른 버튼은 비활성화합니다. 작업이 성공하면 누른 버튼의 값으로, 실패하면 `null`로 resolve하며 다이얼로그를 닫습니다. 실패 안내는 핸들러에서 처리합니다.
 
 ```ts
 void showDialog(DIALOG_CONTENT.deleteApply, {

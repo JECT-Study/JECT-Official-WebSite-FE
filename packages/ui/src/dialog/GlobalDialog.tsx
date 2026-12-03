@@ -24,7 +24,8 @@ export function GlobalDialog({ width = DEFAULT_DIALOG_WIDTH }: GlobalDialogProps
           {content.secondaryLabel && (
             <AlertDialog.Action
               hierarchy="secondary"
-              disabled={pendingAction !== null}
+              disabled={pendingAction === "primary"}
+              loading={pendingAction === "secondary"}
               onClick={() => void selectAction("secondary")}
             >
               {content.secondaryLabel}
@@ -32,7 +33,8 @@ export function GlobalDialog({ width = DEFAULT_DIALOG_WIDTH }: GlobalDialogProps
           )}
           <AlertDialog.Action
             {...(content.destructive && { feedback: "destructive" as const })}
-            disabled={pendingAction !== null}
+            disabled={pendingAction === "secondary"}
+            loading={pendingAction === "primary"}
             onClick={() => void selectAction("primary")}
           >
             {content.primaryLabel}
