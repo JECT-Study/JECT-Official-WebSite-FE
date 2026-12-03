@@ -9,7 +9,7 @@ const DIALOG_CLOSE_DELAY_MS = 200;
 
 interface DialogState {
   open: boolean;
-  pending: boolean;
+  pendingAction: DialogAction | null;
   content: DialogContent | null;
   options: DialogOptions;
   resolve: ((action: DialogAction | null) => void) | null;
@@ -18,7 +18,7 @@ interface DialogState {
 
 const initialState: DialogState = {
   open: false,
-  pending: false,
+  pendingAction: null,
   content: null,
   options: {},
   resolve: null,
@@ -51,7 +51,7 @@ export const useDialogStore = create(
       if (!get().open) return;
 
       get().resolve?.(action);
-      // 닫힘 애니메이션 동안 버튼이 다시 활성화되어 보이지 않도록 pending은 내용과 함께 비운다.
+      // 닫힘 애니메이션 동안 버튼이 다시 활성화되어 보이지 않도록 pendingAction은 내용과 함께 비운다.
       set({ open: false, resolve: null });
 
       cancelClear();
@@ -59,7 +59,7 @@ export const useDialogStore = create(
         clearTimer = null;
         if (!get().open) {
           restoreFocus(get().opener, get().options.fallbackFocusRef);
-          set({ content: null, options: {}, opener: null, pending: false });
+          set({ content: null, options: {}, opener: null, pendingAction: null });
         }
       }, DIALOG_CLOSE_DELAY_MS);
     };
@@ -79,18 +79,18 @@ export const useDialogStore = create(
           get().resolve?.(null);
           const opener =
             document.activeElement instanceof HTMLElement ? document.activeElement : null;
-          set({ open: true, pending: false, content, options, resolve, opener });
+          set({ open: true, pendingAction: null, content, options, resolve, opener });
         });
       },
       selectAction: async (action: DialogAction) => {
-        const { pending, options, resolve } = get();
-        if (pending || !resolve) return;
+        const { pendingAction, options, resolve } = get();
+        if (pendingAction || !resolve) return;
 
         const handler = action === "primary" ? options.onPrimaryClick : options.onSecondaryClick;
         try {
           const result = handler?.();
           if (isPromiseLike(result)) {
-            if (get().resolve === resolve) set({ pending: true });
+            if (get().resolve === resolve) set({ pendingAction: action });
             await result;
           }
         } catch {

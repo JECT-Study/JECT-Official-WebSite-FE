@@ -9,7 +9,7 @@ interface GlobalDialogProps {
 }
 
 export function GlobalDialog({ width = DEFAULT_DIALOG_WIDTH }: GlobalDialogProps) {
-  const { open, pending, content, options, selectAction, dismiss } = useDialogStore();
+  const { open, pendingAction, content, options, selectAction, dismiss } = useDialogStore();
 
   if (content === null) {
     return null;
@@ -24,7 +24,7 @@ export function GlobalDialog({ width = DEFAULT_DIALOG_WIDTH }: GlobalDialogProps
           {content.secondaryLabel && (
             <AlertDialog.Action
               hierarchy="secondary"
-              disabled={pending}
+              disabled={pendingAction !== null}
               onClick={() => void selectAction("secondary")}
             >
               {content.secondaryLabel}
@@ -32,7 +32,7 @@ export function GlobalDialog({ width = DEFAULT_DIALOG_WIDTH }: GlobalDialogProps
           )}
           <AlertDialog.Action
             {...(content.destructive && { feedback: "destructive" as const })}
-            disabled={pending}
+            disabled={pendingAction !== null}
             onClick={() => void selectAction("primary")}
           >
             {content.primaryLabel}
