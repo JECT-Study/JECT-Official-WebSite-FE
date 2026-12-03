@@ -99,7 +99,7 @@ export default function WaitlistOrderModal({ recruitId, open, onClose }: Waitlis
                 예비번호 리스트 조정
               </Dialog.Title>
               <span className="text-label-sm font-label-normal text-object-bold">
-                {data?.totalCount ?? 0}개의 항목
+                {data ? `${data.totalCount}개의 항목` : null}
               </span>
             </div>
             <Dialog.Close asChild>
