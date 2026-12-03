@@ -117,7 +117,7 @@ export const TOAST_CONTENT = {
   waitlistOrderOutdated: {
     variant: "destructive",
     title: "예비 합격자 목록이 변경되었어요",
-    description: "새로고침 후 다시 시도해주세요.",
+    description: "순서를 다시 조정해주세요.",
   },
   editWaitlistOrderFailed: {
     variant: "destructive",

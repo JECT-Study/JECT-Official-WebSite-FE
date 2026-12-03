@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { hasErrorCode } from "@ject/api-client";
 import { showDialog } from "@ject/ui/dialog";
 import { BlockButton, EmptyState, IconButton } from "@jects/jds";
 import { useQuery } from "@tanstack/react-query";
@@ -83,7 +84,16 @@ export default function WaitlistOrderModal({ recruitId, open, onClose }: Waitlis
   const openSaveDialog = () => {
     const applyIds = orders.map(({ applyId }) => applyId);
     void showDialog(DIALOG_CONTENT.saveWaitlistOrder, {
-      onPrimaryClick: () => editWaitlistOrder({ recruitId, applyIds }, { onSuccess: close }),
+      onPrimaryClick: () =>
+        editWaitlistOrder(
+          { recruitId, applyIds },
+          {
+            onSuccess: close,
+            onError: (error) => {
+              if (hasErrorCode(error, "APPLY-17")) setReorderedOrders(null);
+            },
+          }
+        ),
     });
   };
 
