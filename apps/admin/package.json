@@ -22,7 +22,7 @@
     "@ject/api-types": "workspace:*",
     "@ject/styles": "workspace:*",
     "@ject/ui": "workspace:*",
-    "@jects/jds": "^0.10.0",
+    "@jects/jds": "^0.11.0",
     "@tanstack/react-query": "^5.101.4",
     "@tanstack/react-table": "^9.2.4",
     "class-variance-authority": "^0.7.1",
