@@ -30,6 +30,7 @@ import type {
   FilterOptionValue,
   FilterValues,
 } from "@/components/common/filter/types";
+import { LoadMoreButton } from "@/components/common/load-more-button/LoadMoreButton";
 import { useHeaderActionSlot } from "@/components/layout/HeaderActionSlotContext";
 import { CAREER_DETAILS_LABELS, SELECTION_RESULT_LABELS } from "@/constants/apply";
 import { DIALOG_CONTENT } from "@/constants/dialog";
@@ -59,8 +60,16 @@ const toOptions = (labels: Record<string, string>) =>
   Object.entries(labels).map(([value, label]) => ({ value, label }));
 
 const FILTER_FIELDS = [
-  { id: "careerDetails", label: "지원자 신분", options: toOptions(CAREER_DETAILS_LABELS) },
-  { id: "selectionResults", label: "합격 여부", options: toOptions(SELECTION_RESULT_LABELS) },
+  {
+    id: "careerDetails",
+    label: "지원자 신분",
+    options: toOptions(CAREER_DETAILS_LABELS),
+  },
+  {
+    id: "selectionResults",
+    label: "합격 여부",
+    options: toOptions(SELECTION_RESULT_LABELS),
+  },
 ] as const satisfies readonly FilterField[];
 
 // 옵션 값이 FILTER_FIELDS에서 오므로 각 필드의 타입으로 좁힌다.
@@ -177,17 +186,11 @@ function ApplyList({
         onRowClick={onRowClick}
       />
       {hasNextPage && (
-        <BlockButton
-          hierarchy="primary"
-          variant="hollow"
-          size="md"
-          suffixIcon="chevron-down"
-          disabled={isFetching && !isFetchingNextPage}
-          loading={isFetchingNextPage}
-          onClick={onLoadMore}
-        >
-          목록 더보기
-        </BlockButton>
+        <LoadMoreButton
+          isFetching={isFetching}
+          isFetchingNextPage={isFetchingNextPage}
+          onLoadMore={onLoadMore}
+        />
       )}
     </>
   );
@@ -233,7 +236,9 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
       hashKey([toFilterCondition(nextValues)]) !== hashKey([toFilterCondition(filterValues)]);
     if (isConditionChanged) setRowSelection({});
 
-    setSearchParams(toSearchParams(searchParams, nextValues), { replace: true });
+    setSearchParams(toSearchParams(searchParams, nextValues), {
+      replace: true,
+    });
   };
 
   const selectedApplies = applies.filter((apply) => rowSelection[apply.applyId]);
@@ -291,7 +296,9 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
 
   const { mutateAsync: completeRecruit } = useCompleteRecruitMutation();
   const isCheckingUndecided =
-    useIsFetching({ queryKey: applyQueries.undecidedCount(recruitId).queryKey }) > 0;
+    useIsFetching({
+      queryKey: applyQueries.undecidedCount(recruitId).queryKey,
+    }) > 0;
 
   // 불러오지 않은 페이지의 지원서까지 확인해야 하므로 누를 때마다 서버에 검토 중인 지원서 수를 묻는다.
   const openCompleteRecruitDialog = async () => {
