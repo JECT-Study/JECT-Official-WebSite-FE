@@ -7,6 +7,7 @@ import type { ApplyManagementRecruit } from "@/apis/recruit/schemas";
 import type { JobFamily, RecruitType } from "@/apis/schemas";
 import { JobFamilyFilterButton } from "@/components/apply/job-family-filter/JobFamilyFilterButton";
 import { RecruitCard } from "@/components/apply/recruit-card/RecruitCard";
+import { LoadErrorState } from "@/components/common/load-error-state/LoadErrorState";
 import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
 import { PAGE_TITLE } from "@/constants/pageTitle";
 
@@ -48,15 +49,16 @@ interface RecruitListProps {
   recruits: ApplyManagementRecruit[];
   isLoading: boolean;
   isError: boolean;
+  onRetry: () => void;
 }
 
-function RecruitList({ recruits, isLoading, isError }: RecruitListProps) {
+function RecruitList({ recruits, isLoading, isError, onRetry }: RecruitListProps) {
   if (isLoading) {
     return <EmptyState header="공고 목록을 불러오는 중입니다" body="잠시만 기다려주세요." />;
   }
 
   if (isError) {
-    return <EmptyState {...EMPTY_STATE_CONTENT.recruitsLoadFailed} />;
+    return <LoadErrorState {...EMPTY_STATE_CONTENT.recruitsLoadFailed} onRetry={onRetry} />;
   }
 
   if (recruits.length === 0) {
@@ -83,7 +85,7 @@ export default function SubmittedAppliesPage() {
     jobFamilies,
     size: PAGE_SIZE,
   } as const;
-  const { data, isError, isPending, isPlaceholderData } = useQuery({
+  const { data, isError, isPending, isPlaceholderData, refetch } = useQuery({
     ...recruitQueries.applyManagementRecruits(query),
     placeholderData: keepPreviousData,
   });
@@ -137,6 +139,7 @@ export default function SubmittedAppliesPage() {
             recruits={data?.recruits.content ?? []}
             isLoading={isPending || isPlaceholderData}
             isError={isError}
+            onRetry={() => void refetch()}
           />
         </div>
       </Tabs.Root>
