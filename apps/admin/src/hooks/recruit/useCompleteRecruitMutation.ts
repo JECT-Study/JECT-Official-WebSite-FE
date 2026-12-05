@@ -26,7 +26,6 @@ export function useCompleteRecruitMutation() {
     mutationFn: recruitApi.completeRecruit,
     // 예비 합격자가 불합격으로 바뀌고 공고 상태도 바뀌므로 지원서와 공고 쿼리를 모두 무효화한다.
     onSuccess: async () => {
-      // 확정 다이얼로그를 그대로 교체하도록 무효화를 기다리기 전에 띄운다.
       void showDialog(DIALOG_CONTENT.recruitCompleted);
       await invalidateAppliesAndRecruits();
     },
