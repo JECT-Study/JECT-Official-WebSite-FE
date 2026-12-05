@@ -2,14 +2,7 @@ import { useRef, useState } from "react";
 
 import { hasErrorCode } from "@ject/api-client";
 import { showDialog } from "@ject/ui/dialog";
-import {
-  BlockButton,
-  ContentBadge,
-  EmptyState,
-  Pagination,
-  Tabs,
-  type ThemeVariant,
-} from "@jects/jds";
+import { BlockButton, ContentBadge, EmptyState, Pagination, type ThemeVariant } from "@jects/jds";
 import { keepPreviousData, useIsMutating, useQuery } from "@tanstack/react-query";
 import type { RowSelectionState } from "@tanstack/react-table";
 
@@ -28,6 +21,9 @@ import type {
   FilterOptionValue,
   FilterValues,
 } from "@/components/common/filter/types";
+import { ListToolbar } from "@/components/common/list-toolbar/ListToolbar";
+import { SelectionCount } from "@/components/common/list-toolbar/SelectionCount";
+import { PageSection } from "@/components/layout/PageSection";
 import {
   ACCOUNT_ROLE_LABELS,
   ACCOUNT_ROLES,
@@ -44,7 +40,10 @@ const ACCOUNT_FILTER_FIELDS = [
   {
     id: "role",
     label: "계정 유형",
-    options: ACCOUNT_ROLES.map((role) => ({ value: role, label: ACCOUNT_ROLE_LABELS[role] })),
+    options: ACCOUNT_ROLES.map((role) => ({
+      value: role,
+      label: ACCOUNT_ROLE_LABELS[role],
+    })),
   },
   {
     id: "status",
@@ -166,24 +165,29 @@ export default function AccountsPage() {
     data: data?.content ?? EMPTY_ACCOUNTS,
     columns: accountColumns,
     getRowId: getAccountRowId,
-    selection: { rowSelection, onRowSelectionChange: setRowSelection, canSelect: canSelectAccount },
+    selection: {
+      rowSelection,
+      onRowSelectionChange: setRowSelection,
+      canSelect: canSelectAccount,
+    },
     rowClick: { onRowClick: handleRowClick },
   });
 
   return (
-    <div className="flex flex-col gap-16 px-margin-lg pb-margin-xl desktop:px-margin-xl">
+    <>
       <title>{PAGE_TITLE.accounts}</title>
-      <h2 className="py-12 text-title-2 font-title-subtle text-object-boldest">관리자 계정 목록</h2>
-      <div className="rounded-10 border border-stroke-subtle bg-surface-standard">
-        <div className="flex items-center gap-16 px-16 py-12">
-          <Tabs.Root variant="content" value="all">
-            <Tabs.List>
-              {/* TODO: 백엔드가 필터와 무관한 전체 수 필드를 추가하면 교체한다. */}
-              <Tabs.Trigger value="all" badge={data?.totalElements}>
-                전체
-              </Tabs.Trigger>
-            </Tabs.List>
-          </Tabs.Root>
+      <PageSection title="관리자 계정 목록">
+        <ListToolbar
+          // TODO: 백엔드가 필터와 무관한 전체 수 필드를 추가하면 교체한다.
+          totalCount={data?.totalElements}
+          filter={
+            <Filter
+              fields={ACCOUNT_FILTER_FIELDS}
+              values={filterValues}
+              onValuesChange={handleFilterChange}
+            />
+          }
+        >
           <div className="flex items-center gap-12">
             {isAdmin && (
               <BlockButton
@@ -196,11 +200,7 @@ export default function AccountsPage() {
                 계정 추가
               </BlockButton>
             )}
-            {hasSelection && (
-              <span className="text-label-md text-accent-neutral">
-                {selectedIds.length}개 선택됨
-              </span>
-            )}
+            {hasSelection && <SelectionCount count={selectedIds.length} />}
           </div>
           {hasSelection && (
             <BlockButton
@@ -214,40 +214,38 @@ export default function AccountsPage() {
               비활성화
             </BlockButton>
           )}
-        </div>
-        <div className="border-t border-stroke-subtle px-16 py-12">
-          <Filter
-            fields={ACCOUNT_FILTER_FIELDS}
-            values={filterValues}
-            onValuesChange={handleFilterChange}
-          />
-        </div>
-      </div>
-      <div ref={listRef} tabIndex={-1} className="flex flex-col gap-16 outline-none">
-        {isForbidden ? (
-          <EmptyState body="계정 목록을 조회할 권한이 없습니다." />
-        ) : isError ? (
-          <EmptyState
-            body="목록을 불러오지 못했습니다."
-            primaryAction={{ children: "다시 시도", onClick: () => void refetch() }}
-            secondaryAction={
-              isFirstPage ? undefined : { children: "첫 페이지로 이동", onClick: () => setPage(0) }
-            }
-          />
-        ) : isPending ? null : isEmpty ? (
-          <EmptyState body="조건에 맞는 계정이 없습니다." />
-        ) : (
-          <>
-            <DataTable table={table} />
-            <Pagination
-              className="self-center"
-              page={page + 1}
-              totalPages={data.totalPages}
-              onPageChange={(next) => setPage(next - 1)}
+        </ListToolbar>
+        <div ref={listRef} tabIndex={-1} className="flex flex-col gap-16 outline-none">
+          {isForbidden ? (
+            <EmptyState body="계정 목록을 조회할 권한이 없습니다." />
+          ) : isError ? (
+            <EmptyState
+              body="목록을 불러오지 못했습니다."
+              primaryAction={{
+                children: "다시 시도",
+                onClick: () => void refetch(),
+              }}
+              secondaryAction={
+                isFirstPage
+                  ? undefined
+                  : { children: "첫 페이지로 이동", onClick: () => setPage(0) }
+              }
             />
-          </>
-        )}
-      </div>
-    </div>
+          ) : isPending ? null : isEmpty ? (
+            <EmptyState body="조건에 맞는 계정이 없습니다." />
+          ) : (
+            <>
+              <DataTable table={table} />
+              <Pagination
+                className="self-center"
+                page={page + 1}
+                totalPages={data.totalPages}
+                onPageChange={(next) => setPage(next - 1)}
+              />
+            </>
+          )}
+        </div>
+      </PageSection>
+    </>
   );
 }
