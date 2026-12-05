@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 import { showDialog } from "@ject/ui/dialog";
-import { BlockButton, type BlockButtonProps, EmptyState, Tabs } from "@jects/jds";
+import { BlockButton, type BlockButtonProps, EmptyState } from "@jects/jds";
 import { useMediaQueryFlags } from "@jects/jds/hooks";
 import {
   hashKey,
@@ -26,8 +26,11 @@ import { deselectRows } from "@/components/common/data-table";
 import { Filter } from "@/components/common/filter/Filter";
 import type { FilterField, FilterValues } from "@/components/common/filter/types";
 import { useFilterSearchParams } from "@/components/common/filter/useFilterSearchParams";
+import { ListToolbar } from "@/components/common/list-toolbar/ListToolbar";
+import { SelectionCount } from "@/components/common/list-toolbar/SelectionCount";
 import { LoadMoreButton } from "@/components/common/load-more-button/LoadMoreButton";
 import { useHeaderActionSlot } from "@/components/layout/HeaderActionSlotContext";
+import { PageSection } from "@/components/layout/PageSection";
 import { CAREER_DETAILS_LABELS, SELECTION_RESULT_LABELS } from "@/constants/apply";
 import { DIALOG_CONTENT } from "@/constants/dialog";
 import { TOAST_CONTENT } from "@/constants/toast";
@@ -282,7 +285,7 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
   const recruitTitle = "젝트 메이커스 팀 프론트엔드 개발자(FE) 모집";
 
   return (
-    <section className="flex flex-col">
+    <>
       <title>{recruitTitle}</title>
       {headerActionSlot &&
         createPortal(
@@ -297,78 +300,68 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
           </BlockButton>,
           headerActionSlot
         )}
-      <div className="flex items-center gap-28 px-margin-lg py-12 desktop:px-margin-xl">
-        <h2 className="min-w-0 flex-1 text-title-2 font-title-subtle break-keep text-object-boldest">
-          {recruitTitle}
-        </h2>
-        <div className="flex shrink-0 items-center gap-16 max-desktop:hidden">
-          <BlockButton hierarchy="primary" variant="outlined" size="sm" prefixIcon="clock-3">
-            변경 이력
-          </BlockButton>
-          <BlockButton
-            hierarchy="accent"
-            variant="outlined"
-            size="sm"
-            prefixIcon="table-of-contents"
-            onClick={() => setIsWaitlistOrderModalOpen(true)}
-          >
-            예비번호 조정
-          </BlockButton>
-        </div>
-      </div>
-      <div className="flex flex-col gap-12 px-margin-lg py-16 desktop:px-margin-xl">
-        <div className="rounded-10 border border-stroke-subtle">
-          <div className="flex items-center gap-16 border-b border-stroke-subtle px-16 py-12">
-            <Tabs.Root variant="content" value="all">
-              <Tabs.List>
-                <Tabs.Trigger value="all" badge={totalCount}>
-                  전체
-                </Tabs.Trigger>
-              </Tabs.List>
-            </Tabs.Root>
-            {/* 좁은 화면에서는 선택을 유지한 채 체크박스만 숨기므로 선택 작업 버튼도 데스크톱에서만 보인다. */}
-            {isDesktop && hasSelectedApplies && (
-              <>
-                <div className="flex items-center gap-12">
-                  <p className="text-label-md font-label-normal text-accent-neutral">
-                    {selectedApplyIds.length}개 선택됨
-                  </p>
-                  <div className="flex items-center gap-10">
-                    {SELECTION_RESULT_BUTTONS.map(({ selectionResult, hierarchy, variant }) => (
-                      <BlockButton
-                        key={selectionResult}
-                        hierarchy={hierarchy}
-                        variant={variant}
-                        size="sm"
-                        disabled={isActionPending || !canUpdateSelectionResults}
-                        onClick={() => openUpdateSelectionResultsDialog(selectionResult)}
-                      >
-                        {SELECTION_RESULT_LABELS[selectionResult]}
-                      </BlockButton>
-                    ))}
-                  </div>
-                </div>
-                <BlockButton
-                  feedback="destructive"
-                  size="sm"
-                  prefixIcon="trash"
-                  className="ml-auto"
-                  disabled={isActionPending}
-                  onClick={openDeleteDialog}
-                >
-                  삭제
-                </BlockButton>
-              </>
-            )}
-          </div>
-          <div className="min-h-48 px-16 py-10">
+      <PageSection
+        title={recruitTitle}
+        actions={
+          <>
+            <BlockButton hierarchy="primary" variant="outlined" size="sm" prefixIcon="clock-3">
+              변경 이력
+            </BlockButton>
+            <BlockButton
+              hierarchy="accent"
+              variant="outlined"
+              size="sm"
+              prefixIcon="table-of-contents"
+              onClick={() => setIsWaitlistOrderModalOpen(true)}
+            >
+              예비번호 조정
+            </BlockButton>
+          </>
+        }
+      >
+        <ListToolbar
+          totalCount={totalCount}
+          filter={
             <Filter
               fields={FILTER_FIELDS}
               values={filterValues}
               onValuesChange={handleFilterChange}
             />
-          </div>
-        </div>
+          }
+        >
+          {/* 좁은 화면에서는 선택을 유지한 채 체크박스만 숨기므로 선택 작업 버튼도 데스크톱에서만 보인다. */}
+          {isDesktop && hasSelectedApplies && (
+            <>
+              <div className="flex items-center gap-12">
+                <SelectionCount count={selectedApplyIds.length} />
+                <div className="flex items-center gap-10">
+                  {SELECTION_RESULT_BUTTONS.map(({ selectionResult, hierarchy, variant }) => (
+                    <BlockButton
+                      key={selectionResult}
+                      hierarchy={hierarchy}
+                      variant={variant}
+                      size="sm"
+                      disabled={isActionPending || !canUpdateSelectionResults}
+                      onClick={() => openUpdateSelectionResultsDialog(selectionResult)}
+                    >
+                      {SELECTION_RESULT_LABELS[selectionResult]}
+                    </BlockButton>
+                  ))}
+                </div>
+              </div>
+              <BlockButton
+                feedback="destructive"
+                size="sm"
+                prefixIcon="trash"
+                className="ml-auto"
+                disabled={isActionPending}
+                onClick={openDeleteDialog}
+              >
+                삭제
+              </BlockButton>
+            </>
+          )}
+        </ListToolbar>
         <div ref={listRef} tabIndex={-1} className="flex flex-col items-center gap-10 outline-none">
           <ApplyList
             applies={applies}
@@ -388,7 +381,7 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
             }}
           />
         </div>
-      </div>
+      </PageSection>
       <SubmittedApplyDrawer
         key={openedApplyId}
         applyId={openedApplyId}
@@ -400,7 +393,7 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
         open={isWaitlistOrderModalOpen}
         onClose={() => setIsWaitlistOrderModalOpen(false)}
       />
-    </section>
+    </>
   );
 }
 
