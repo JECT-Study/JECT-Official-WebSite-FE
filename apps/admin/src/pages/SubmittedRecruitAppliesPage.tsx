@@ -12,7 +12,7 @@ import {
   useIsMutating,
 } from "@tanstack/react-query";
 import type { OnChangeFn, RowSelectionState } from "@tanstack/react-table";
-import { useParams, useSearchParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
 import type { SubmittedAppliesCondition } from "@/apis/apply/api";
 import { applyMutationKeys, applyQueries } from "@/apis/apply/queries";
@@ -24,12 +24,8 @@ import { SubmittedApplyDrawer } from "@/components/apply/submitted-apply-drawer/
 import { WaitlistOrderModal } from "@/components/apply/waitlist-order-modal/WaitlistOrderModal";
 import { deselectRows } from "@/components/common/data-table";
 import { Filter } from "@/components/common/filter/Filter";
-import { normalizeFilterValues } from "@/components/common/filter/normalizeFilterValues";
-import type {
-  FilterField,
-  FilterOptionValue,
-  FilterValues,
-} from "@/components/common/filter/types";
+import type { FilterField, FilterValues } from "@/components/common/filter/types";
+import { useFilterSearchParams } from "@/components/common/filter/useFilterSearchParams";
 import { LoadMoreButton } from "@/components/common/load-more-button/LoadMoreButton";
 import { useHeaderActionSlot } from "@/components/layout/HeaderActionSlotContext";
 import { CAREER_DETAILS_LABELS, SELECTION_RESULT_LABELS } from "@/constants/apply";
@@ -77,38 +73,6 @@ type SubmittedAppliesFilterValues = Pick<
   SubmittedAppliesCondition,
   "careerDetails" | "selectionResults"
 >;
-
-const toParam = (value: FilterOptionValue) => String(value).toLowerCase();
-
-// 칩만 추가하고 고르지 않은 필터는 빈 값(`?careerDetails=`)으로 남겨 칩을 유지한다.
-function parseFilterValues(searchParams: URLSearchParams): FilterValues<typeof FILTER_FIELDS> {
-  const values = Object.fromEntries(
-    [...new Set(searchParams.keys())].map((fieldId) => [
-      fieldId,
-      searchParams.getAll(fieldId).map((param) => param.toUpperCase()),
-    ])
-  );
-
-  return normalizeFilterValues(FILTER_FIELDS, values);
-}
-
-function toSearchParams(
-  searchParams: URLSearchParams,
-  filterValues: FilterValues<typeof FILTER_FIELDS>
-) {
-  const nextParams = new URLSearchParams(searchParams);
-  FILTER_FIELDS.forEach(({ id }) => nextParams.delete(id));
-
-  Object.entries(filterValues).forEach(([fieldId, selected]) => {
-    if (selected.length === 0) {
-      nextParams.append(fieldId, "");
-      return;
-    }
-    selected.forEach((value) => nextParams.append(fieldId, toParam(value)));
-  });
-
-  return nextParams;
-}
 
 // 칩만 추가하고 고르지 않은 필터는 조건에서 빼야 같은 쿼리 키로 유지된다.
 function toFilterCondition(filterValues: FilterValues<typeof FILTER_FIELDS>) {
@@ -202,12 +166,11 @@ interface SubmittedRecruitAppliesProps {
 
 function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
   const headerActionSlot = useHeaderActionSlot();
-  const [searchParams, setSearchParams] = useSearchParams();
   const { isDesktop } = useMediaQueryFlags();
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
   const [isWaitlistOrderModalOpen, setIsWaitlistOrderModalOpen] = useState(false);
 
-  const filterValues = parseFilterValues(searchParams);
+  const [filterValues, setFilterValues] = useFilterSearchParams(FILTER_FIELDS);
   const filterCondition = toFilterCondition(filterValues);
   const isFiltered = Object.values(filterCondition).some(Boolean);
   const condition = { recruitId, size: PAGE_SIZE, ...filterCondition };
@@ -236,9 +199,7 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
       hashKey([toFilterCondition(nextValues)]) !== hashKey([toFilterCondition(filterValues)]);
     if (isConditionChanged) setRowSelection({});
 
-    setSearchParams(toSearchParams(searchParams, nextValues), {
-      replace: true,
-    });
+    setFilterValues(nextValues);
   };
 
   const selectedApplies = applies.filter((apply) => rowSelection[apply.applyId]);
