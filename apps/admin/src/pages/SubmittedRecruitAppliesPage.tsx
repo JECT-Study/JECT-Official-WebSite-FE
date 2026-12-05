@@ -42,7 +42,6 @@ import { useUpdateSelectionResultsMutation } from "@/hooks/apply/useUpdateSelect
 import { useCompleteRecruitMutation } from "@/hooks/recruit/useCompleteRecruitMutation";
 import NotFoundPage from "@/pages/NotFoundPage";
 import { parseIdParam } from "@/utils/parseIdParam";
-import { showToast } from "@/utils/showToast";
 
 const PAGE_SIZE = 30;
 
@@ -178,6 +177,7 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
     ...applyQueries.submittedApplies(condition),
     // 필터를 바꾸는 동안 전체 개수를 유지하려고 이전 결과를 남긴다. 목록은 로딩 화면을 표시한다.
     placeholderData: keepPreviousData,
+    meta: { refetchErrorToast: TOAST_CONTENT.loadSubmittedAppliesFailed },
   });
 
   const applies = useMemo(() => data?.pages.flatMap((page) => page.content) ?? [], [data]);
@@ -240,11 +240,8 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
   const [openedApplyId, setOpenedApplyId] = useState<number | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
-  const handleLoadMore = async () => {
-    const result = await fetchNextPage({ cancelRefetch: false });
-    if (result.isFetchNextPageError) {
-      showToast(TOAST_CONTENT.loadSubmittedAppliesFailed);
-    }
+  const handleLoadMore = () => {
+    void fetchNextPage({ cancelRefetch: false });
   };
 
   const { mutateAsync: completeRecruit } = useCompleteRecruitMutation();

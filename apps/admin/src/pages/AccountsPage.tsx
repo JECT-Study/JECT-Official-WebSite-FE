@@ -38,6 +38,7 @@ import {
 import { DIALOG_CONTENT } from "@/constants/dialog";
 import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
 import { PAGE_TITLE } from "@/constants/pageTitle";
+import { TOAST_CONTENT } from "@/constants/toast";
 import { useDeactivateAccountsMutation } from "@/hooks/account/useDeactivateAccountsMutation";
 import { useAuthStore } from "@/stores/authStore";
 
@@ -138,6 +139,7 @@ export default function AccountsPage() {
   const { data, error, isError, isPlaceholderData, refetch } = useQuery({
     ...accountQueries.list({ ...toAccountListFilter(filterValues), page }),
     placeholderData: keepPreviousData,
+    meta: { refetchErrorToast: TOAST_CONTENT.loadAccountsFailed },
   });
   const { mutateAsync: deactivateAccounts } = useDeactivateAccountsMutation();
   const isDeactivating = useIsMutating({ mutationKey: accountMutationKeys.deactivate() }) > 0;
