@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
+import { hasErrorCode } from "@ject/api-client";
 import { showDialog } from "@ject/ui/dialog";
 import { BlockButton, type BlockButtonProps, EmptyState } from "@jects/jds";
 import { useMediaQueryFlags } from "@jects/jds/hooks";
@@ -28,18 +29,19 @@ import type { FilterField, FilterValues } from "@/components/common/filter/types
 import { useFilterSearchParams } from "@/components/common/filter/useFilterSearchParams";
 import { ListToolbar } from "@/components/common/list-toolbar/ListToolbar";
 import { SelectionCount } from "@/components/common/list-toolbar/SelectionCount";
+import { LoadErrorState } from "@/components/common/load-error-state/LoadErrorState";
 import { LoadMoreButton } from "@/components/common/load-more-button/LoadMoreButton";
 import { useHeaderActionSlot } from "@/components/layout/HeaderActionSlotContext";
 import { PageSection } from "@/components/layout/PageSection";
 import { CAREER_DETAILS_LABELS, SELECTION_RESULT_LABELS } from "@/constants/apply";
 import { DIALOG_CONTENT } from "@/constants/dialog";
+import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
 import { TOAST_CONTENT } from "@/constants/toast";
 import { useDeleteAppliesMutation } from "@/hooks/apply/useDeleteAppliesMutation";
 import { useUpdateSelectionResultsMutation } from "@/hooks/apply/useUpdateSelectionResultsMutation";
 import { useCompleteRecruitMutation } from "@/hooks/recruit/useCompleteRecruitMutation";
 import NotFoundPage from "@/pages/NotFoundPage";
 import { parseIdParam } from "@/utils/parseIdParam";
-import { showToast } from "@/utils/showToast";
 
 const PAGE_SIZE = 30;
 
@@ -89,6 +91,7 @@ interface ApplyListProps {
   isFetching: boolean;
   isFetchingNextPage: boolean;
   onLoadMore: () => void;
+  onRetry: () => void;
   rowSelection: RowSelectionState;
   onRowSelectionChange: OnChangeFn<RowSelectionState>;
   onRowClick: (apply: SubmittedApply) => void;
@@ -104,6 +107,7 @@ function ApplyList({
   isFetching,
   isFetchingNextPage,
   onLoadMore,
+  onRetry,
   rowSelection,
   onRowSelectionChange,
   onRowClick,
@@ -113,27 +117,15 @@ function ApplyList({
   }
 
   if (isError) {
-    return (
-      <EmptyState header="지원서 목록을 불러오지 못했습니다" body="잠시 후 다시 시도해주세요." />
-    );
+    return <LoadErrorState {...EMPTY_STATE_CONTENT.appliesLoadFailed} onRetry={onRetry} />;
   }
 
   if (isEmpty && isFiltered) {
-    return (
-      <EmptyState
-        header="선택한 조건에 맞는 지원서가 없습니다"
-        body="필터 조건을 바꾸거나 해제해 보세요."
-      />
-    );
+    return <EmptyState {...EMPTY_STATE_CONTENT.appliesFilteredEmpty} />;
   }
 
   if (isEmpty) {
-    return (
-      <EmptyState
-        header="제출 완료된 지원서가 없습니다"
-        body="지원서가 제출되면 확인할 수 있어요."
-      />
-    );
+    return <EmptyState {...EMPTY_STATE_CONTENT.appliesEmpty} />;
   }
 
   return (
@@ -175,14 +167,17 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
     hasNextPage,
     isPending,
     isPlaceholderData,
+    error,
     isError,
     isFetching,
     isFetchingNextPage,
     fetchNextPage,
+    refetch,
   } = useInfiniteQuery({
     ...applyQueries.submittedApplies(condition),
     // 필터를 바꾸는 동안 전체 개수를 유지하려고 이전 결과를 남긴다. 목록은 로딩 화면을 표시한다.
     placeholderData: keepPreviousData,
+    meta: { refetchErrorToast: TOAST_CONTENT.loadSubmittedAppliesFailed },
   });
 
   const applies = useMemo(() => data?.pages.flatMap((page) => page.content) ?? [], [data]);
@@ -245,11 +240,8 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
   const [openedApplyId, setOpenedApplyId] = useState<number | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
-  const handleLoadMore = async () => {
-    const result = await fetchNextPage({ cancelRefetch: false });
-    if (result.isFetchNextPageError) {
-      showToast(TOAST_CONTENT.loadSubmittedAppliesFailed);
-    }
+  const handleLoadMore = () => {
+    void fetchNextPage({ cancelRefetch: false });
   };
 
   const { mutateAsync: completeRecruit } = useCompleteRecruitMutation();
@@ -275,6 +267,8 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
 
   // TODO: 공고 정보를 받을 API가 정해지면 제목을 연결하고, 검토 확정된 공고는 검토 확정 버튼을 비활성화한다.
   const recruitTitle = "젝트 메이커스 팀 프론트엔드 개발자(FE) 모집";
+
+  if (hasErrorCode(error, "RECRUIT-1")) return <NotFoundPage />;
 
   return (
     <>
@@ -365,6 +359,10 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
             isFetching={isFetching}
             isFetchingNextPage={isFetchingNextPage}
             onLoadMore={handleLoadMore}
+            onRetry={() => {
+              listRef.current?.focus();
+              void refetch();
+            }}
             rowSelection={rowSelection}
             onRowSelectionChange={setRowSelection}
             onRowClick={(apply) => {
