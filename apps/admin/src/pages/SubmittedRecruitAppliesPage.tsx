@@ -358,7 +358,10 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
             isFetching={isFetching}
             isFetchingNextPage={isFetchingNextPage}
             onLoadMore={handleLoadMore}
-            onRetry={() => void refetch()}
+            onRetry={() => {
+              listRef.current?.focus();
+              void refetch();
+            }}
             rowSelection={rowSelection}
             onRowSelectionChange={setRowSelection}
             onRowClick={(apply) => {
