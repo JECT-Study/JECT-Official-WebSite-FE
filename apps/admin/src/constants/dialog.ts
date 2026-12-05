@@ -52,4 +52,21 @@ export const DIALOG_CONTENT = {
     primaryLabel: "계속 수정",
     secondaryLabel: "저장 안함",
   },
+  undecidedAppliesRemain: {
+    header: "검토를 확정할 수 없습니다",
+    body: "아직 상태가 지정되지 않은 지원자가 있습니다. 모든 지원자를 합격, 불합격, 예비 합격 중 하나로 설정해주세요.",
+    primaryLabel: "확인",
+  },
+  completeRecruit: {
+    header: "해당 공고의 검토를 확정합니다",
+    body: "확정 후에는 되돌릴 수 없으니 유의해주세요.",
+    primaryLabel: "확정",
+    secondaryLabel: "취소",
+  },
+  // TODO: @ject/ui 다이얼로그에 buttonLayout 옵션이 추가되면 버튼을 세로로 배치한다.
+  recruitCompleted: {
+    header: "공고 검토를 확정했습니다",
+    body: "검토가 확정되어 해당 공고의 지원서 내용을 더 이상 수정할 수 없어요.",
+    primaryLabel: "확인",
+  },
 } satisfies Record<string, DialogContent | ((...args: never[]) => DialogContent)>;
