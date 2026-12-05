@@ -150,7 +150,8 @@ export function IdentityVerificationStep({ recruitId, onNext }: IdentityVerifica
           </div>
 
           <StepSubmitButton
-            disabled={isMismatch || loginMutation.isPending || checkStatusMutation.isPending}
+            disabled={isMismatch}
+            loading={loginMutation.isPending || checkStatusMutation.isPending}
           />
         </form>
       </FormProvider>

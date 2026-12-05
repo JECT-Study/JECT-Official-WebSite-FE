@@ -88,7 +88,7 @@ export function LoginForm() {
         </TextField>
       </div>
 
-      <BlockButton type="submit" size="lg" disabled={isPending}>
+      <BlockButton type="submit" size="lg" loading={isPending}>
         로그인
       </BlockButton>
     </form>

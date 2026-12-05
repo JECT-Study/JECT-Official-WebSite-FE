@@ -158,7 +158,10 @@ export function EmailVerificationStep({ recruitId, onNext }: EmailVerificationSt
             )}
           </div>
 
-          <StepSubmitButton disabled={!verification.isVerified || registerMutation.isPending} />
+          <StepSubmitButton
+            disabled={!verification.isVerified}
+            loading={registerMutation.isPending}
+          />
         </form>
       </FormProvider>
     </ApplyStepLayout>

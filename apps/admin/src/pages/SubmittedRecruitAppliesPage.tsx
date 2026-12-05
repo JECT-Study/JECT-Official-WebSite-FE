@@ -181,9 +181,9 @@ function ApplyList({
           hierarchy="primary"
           variant="hollow"
           size="md"
-          suffixIcon={isFetchingNextPage ? "loader-circle" : "chevron-down"}
-          className={isFetchingNextPage ? "[&_svg]:animate-spin" : undefined}
-          disabled={isFetching}
+          suffixIcon="chevron-down"
+          disabled={isFetching && !isFetchingNextPage}
+          loading={isFetchingNextPage}
           onClick={onLoadMore}
         >
           목록 더보기
@@ -322,7 +322,7 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
             feedback="positive"
             prefixIcon="save"
             className="max-desktop:hidden"
-            disabled={isCheckingUndecided}
+            loading={isCheckingUndecided}
             onClick={() => void openCompleteRecruitDialog()}
           >
             검토 확정

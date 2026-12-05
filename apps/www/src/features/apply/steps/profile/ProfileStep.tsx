@@ -125,7 +125,7 @@ export function ProfileStep({ recruitId, jobFamily, jobFamilyName, onNext }: Pro
             />
             <InterestedDomainsField />
           </div>
-          <StepSubmitButton disabled={saveMutation.isPending} />
+          <StepSubmitButton loading={saveMutation.isPending} />
         </form>
       </FormProvider>
     </ApplyStepLayout>
