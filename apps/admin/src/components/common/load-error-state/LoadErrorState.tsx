@@ -1,6 +1,7 @@
 import { EmptyState, type EmptyStateProps } from "@jects/jds";
 
 import type { EmptyStateContent } from "@/constants/emptyState";
+import { cn } from "@/utils/cn";
 
 interface LoadErrorStateProps extends EmptyStateContent {
   onRetry: () => void;
@@ -17,7 +18,7 @@ export function LoadErrorState({
 }: LoadErrorStateProps) {
   return (
     <EmptyState
-      className={className}
+      className={cn("[&_p]:whitespace-pre-line", className)}
       header={header}
       body={body}
       primaryAction={{ children: "다시 시도", onClick: onRetry }}
