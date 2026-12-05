@@ -59,16 +59,8 @@ const toOptions = (labels: Record<string, string>) =>
   Object.entries(labels).map(([value, label]) => ({ value, label }));
 
 const FILTER_FIELDS = [
-  {
-    id: "careerDetails",
-    label: "지원자 신분",
-    options: toOptions(CAREER_DETAILS_LABELS),
-  },
-  {
-    id: "selectionResults",
-    label: "합격 여부",
-    options: toOptions(SELECTION_RESULT_LABELS),
-  },
+  { id: "careerDetails", label: "지원자 신분", options: toOptions(CAREER_DETAILS_LABELS) },
+  { id: "selectionResults", label: "합격 여부", options: toOptions(SELECTION_RESULT_LABELS) },
 ] as const satisfies readonly FilterField[];
 
 // 옵션 값이 FILTER_FIELDS에서 오므로 각 필드의 타입으로 좁힌다.
@@ -208,6 +200,8 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
   const selectedApplies = applies.filter((apply) => rowSelection[apply.applyId]);
   const selectedApplyIds = selectedApplies.map((apply) => apply.applyId);
   const hasSelectedApplies = selectedApplyIds.length > 0;
+  // 좁은 화면에서는 선택을 유지한 채 체크박스만 숨기므로 선택 작업 버튼도 데스크톱에서만 보인다.
+  const showsSelectionActions = isDesktop && hasSelectedApplies;
   // 결과가 이미 지정된 지원서는 상세에서만 바꿀 수 있어 목록 일괄 변경은 검토 중끼리만 허용한다.
   const canUpdateSelectionResults = selectedApplies.every(
     (apply) => apply.selectionResult === "UNDECIDED"
@@ -260,9 +254,7 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
 
   const { mutateAsync: completeRecruit } = useCompleteRecruitMutation();
   const isCheckingUndecided =
-    useIsFetching({
-      queryKey: applyQueries.undecidedCount(recruitId).queryKey,
-    }) > 0;
+    useIsFetching({ queryKey: applyQueries.undecidedCount(recruitId).queryKey }) > 0;
 
   // 불러오지 않은 페이지의 지원서까지 확인해야 하므로 누를 때마다 서버에 검토 중인 지원서 수를 묻는다.
   const openCompleteRecruitDialog = async () => {
@@ -328,38 +320,38 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
               onValuesChange={handleFilterChange}
             />
           }
-        >
-          {/* 좁은 화면에서는 선택을 유지한 채 체크박스만 숨기므로 선택 작업 버튼도 데스크톱에서만 보인다. */}
-          {isDesktop && hasSelectedApplies && (
-            <>
-              <div className="flex items-center gap-12">
-                <SelectionCount count={selectedApplyIds.length} />
-                <div className="flex items-center gap-10">
-                  {SELECTION_RESULT_BUTTONS.map(({ selectionResult, hierarchy, variant }) => (
-                    <BlockButton
-                      key={selectionResult}
-                      hierarchy={hierarchy}
-                      variant={variant}
-                      size="sm"
-                      disabled={isActionPending || !canUpdateSelectionResults}
-                      onClick={() => openUpdateSelectionResultsDialog(selectionResult)}
-                    >
-                      {SELECTION_RESULT_LABELS[selectionResult]}
-                    </BlockButton>
-                  ))}
-                </div>
-              </div>
+          actions={
+            showsSelectionActions && (
               <BlockButton
                 feedback="destructive"
                 size="sm"
                 prefixIcon="trash"
-                className="ml-auto"
                 disabled={isActionPending}
                 onClick={openDeleteDialog}
               >
                 삭제
               </BlockButton>
-            </>
+            )
+          }
+        >
+          {showsSelectionActions && (
+            <div className="flex items-center gap-12">
+              <SelectionCount count={selectedApplyIds.length} />
+              <div className="flex items-center gap-10">
+                {SELECTION_RESULT_BUTTONS.map(({ selectionResult, hierarchy, variant }) => (
+                  <BlockButton
+                    key={selectionResult}
+                    hierarchy={hierarchy}
+                    variant={variant}
+                    size="sm"
+                    disabled={isActionPending || !canUpdateSelectionResults}
+                    onClick={() => openUpdateSelectionResultsDialog(selectionResult)}
+                  >
+                    {SELECTION_RESULT_LABELS[selectionResult]}
+                  </BlockButton>
+                ))}
+              </div>
+            </div>
           )}
         </ListToolbar>
         <div ref={listRef} tabIndex={-1} className="flex flex-col items-center gap-10 outline-none">

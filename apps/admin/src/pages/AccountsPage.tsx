@@ -188,6 +188,19 @@ export default function AccountsPage() {
               onValuesChange={handleFilterChange}
             />
           }
+          actions={
+            hasSelection && (
+              <BlockButton
+                hierarchy="secondary"
+                variant="outlined"
+                size="sm"
+                disabled={isDeactivating}
+                onClick={handleOpenDeactivateDialog}
+              >
+                비활성화
+              </BlockButton>
+            )
+          }
         >
           <div className="flex items-center gap-12">
             {isAdmin && (
@@ -203,18 +216,6 @@ export default function AccountsPage() {
             )}
             {hasSelection && <SelectionCount count={selectedIds.length} />}
           </div>
-          {hasSelection && (
-            <BlockButton
-              hierarchy="secondary"
-              variant="outlined"
-              size="sm"
-              className="ml-auto"
-              disabled={isDeactivating}
-              onClick={handleOpenDeactivateDialog}
-            >
-              비활성화
-            </BlockButton>
-          )}
         </ListToolbar>
         <div ref={listRef} tabIndex={-1} className="flex flex-col gap-16 outline-none">
           {isForbidden ? (
