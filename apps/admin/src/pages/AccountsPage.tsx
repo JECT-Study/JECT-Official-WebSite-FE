@@ -35,6 +35,7 @@ import {
   type AccountRole,
 } from "@/constants/account";
 import { DIALOG_CONTENT } from "@/constants/dialog";
+import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
 import { PAGE_TITLE } from "@/constants/pageTitle";
 import { useDeactivateAccountsMutation } from "@/hooks/account/useDeactivateAccountsMutation";
 import { useAuthStore } from "@/stores/authStore";
@@ -240,10 +241,10 @@ export default function AccountsPage() {
         </ListToolbar>
         <div ref={listRef} tabIndex={-1} className="flex flex-col gap-16 outline-none">
           {isForbidden ? (
-            <EmptyState body="계정 목록을 조회할 권한이 없습니다." />
+            <EmptyState {...EMPTY_STATE_CONTENT.accountsForbidden} />
           ) : isError ? (
             <EmptyState
-              body="목록을 불러오지 못했습니다."
+              {...EMPTY_STATE_CONTENT.accountsLoadFailed}
               primaryAction={{ children: "다시 시도", onClick: () => void refetch() }}
               secondaryAction={
                 isFirstPage
@@ -252,7 +253,7 @@ export default function AccountsPage() {
               }
             />
           ) : isPending ? null : isEmpty ? (
-            <EmptyState body="조건에 맞는 계정이 없습니다." />
+            <EmptyState {...EMPTY_STATE_CONTENT.accountsEmpty} />
           ) : (
             <>
               <DataTable table={table} />

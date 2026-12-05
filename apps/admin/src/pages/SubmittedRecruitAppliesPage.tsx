@@ -33,6 +33,7 @@ import { useHeaderActionSlot } from "@/components/layout/HeaderActionSlotContext
 import { PageSection } from "@/components/layout/PageSection";
 import { CAREER_DETAILS_LABELS, SELECTION_RESULT_LABELS } from "@/constants/apply";
 import { DIALOG_CONTENT } from "@/constants/dialog";
+import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
 import { TOAST_CONTENT } from "@/constants/toast";
 import { useDeleteAppliesMutation } from "@/hooks/apply/useDeleteAppliesMutation";
 import { useUpdateSelectionResultsMutation } from "@/hooks/apply/useUpdateSelectionResultsMutation";
@@ -113,27 +114,15 @@ function ApplyList({
   }
 
   if (isError) {
-    return (
-      <EmptyState header="지원서 목록을 불러오지 못했습니다" body="잠시 후 다시 시도해주세요." />
-    );
+    return <EmptyState {...EMPTY_STATE_CONTENT.appliesLoadFailed} />;
   }
 
   if (isEmpty && isFiltered) {
-    return (
-      <EmptyState
-        header="선택한 조건에 맞는 지원서가 없습니다"
-        body="필터 조건을 바꾸거나 해제해 보세요."
-      />
-    );
+    return <EmptyState {...EMPTY_STATE_CONTENT.appliesFilteredEmpty} />;
   }
 
   if (isEmpty) {
-    return (
-      <EmptyState
-        header="제출 완료된 지원서가 없습니다"
-        body="지원서가 제출되면 확인할 수 있어요."
-      />
-    );
+    return <EmptyState {...EMPTY_STATE_CONTENT.appliesEmpty} />;
   }
 
   return (
