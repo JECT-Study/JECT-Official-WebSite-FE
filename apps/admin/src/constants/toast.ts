@@ -110,4 +110,18 @@ export const TOAST_CONTENT = {
     title: "파일을 다운로드하지 못했어요",
     description: RETRY_DESCRIPTION,
   },
+  waitlistOrderEdited: {
+    variant: "positive",
+    title: "예비번호 순서를 저장했어요",
+  },
+  waitlistOrderOutdated: {
+    variant: "destructive",
+    title: "예비 합격자 목록이 변경되었어요",
+    description: "순서를 다시 조정해주세요.",
+  },
+  editWaitlistOrderFailed: {
+    variant: "destructive",
+    title: "예비번호 순서를 저장하지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
 } satisfies Record<string, ToastContent | ((...args: never[]) => ToastContent)>;

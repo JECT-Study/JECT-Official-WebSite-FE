@@ -13,6 +13,7 @@ import { applyMutationKeys, applyQueries } from "@/apis/apply/queries";
 import type { SelectionResult, SubmittedApply } from "@/apis/apply/schemas";
 import SubmittedAppliesTable from "@/components/apply/submitted-applies-table/SubmittedAppliesTable";
 import SubmittedApplyDrawer from "@/components/apply/submitted-apply-drawer/SubmittedApplyDrawer";
+import WaitlistOrderModal from "@/components/apply/waitlist-order-modal/WaitlistOrderModal";
 import { deselectRows } from "@/components/common/data-table";
 import Filter from "@/components/common/filter/Filter";
 import { normalizeFilterValues } from "@/components/common/filter/normalizeFilterValues";
@@ -192,6 +193,7 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
   const [searchParams, setSearchParams] = useSearchParams();
   const { isDesktop } = useMediaQueryFlags();
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
+  const [isWaitlistOrderModalOpen, setIsWaitlistOrderModalOpen] = useState(false);
 
   const filterValues = parseFilterValues(searchParams);
   const filterCondition = toFilterCondition(filterValues);
@@ -304,6 +306,7 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
             variant="outlined"
             size="sm"
             prefixIcon="table-of-contents"
+            onClick={() => setIsWaitlistOrderModalOpen(true)}
           >
             예비번호 조정
           </BlockButton>
@@ -387,6 +390,11 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
         applyId={openedApplyId}
         open={isDrawerOpen}
         onClose={() => setIsDrawerOpen(false)}
+      />
+      <WaitlistOrderModal
+        recruitId={recruitId}
+        open={isWaitlistOrderModalOpen}
+        onClose={() => setIsWaitlistOrderModalOpen(false)}
       />
     </section>
   );

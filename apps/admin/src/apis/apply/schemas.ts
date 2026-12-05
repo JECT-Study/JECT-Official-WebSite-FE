@@ -99,6 +99,19 @@ export const applyDetailSchema = z.object({
   ),
 }) satisfies z.ZodType<Schemas["AdminApplyDetailResponse"]>;
 
+const waitlistOrderSchema = z.object({
+  applyId: z.number(),
+  name: z.string(),
+  phoneNumber: z.string(),
+  careerDetails: careerDetailsSchema,
+  waitlistNumber: z.number(),
+}) satisfies z.ZodType<Schemas["WaitlistOrderResponse"]>;
+
+export const waitlistOrdersSchema = z.object({
+  totalCount: z.number(),
+  content: z.array(waitlistOrderSchema),
+}) satisfies z.ZodType<Schemas["WaitlistOrdersResponse"]>;
+
 type DeletedAppliesCount =
   operations["deleteSubmittedApplies"]["responses"][200]["content"]["*/*"]["data"];
 
@@ -111,3 +124,4 @@ export type SubmittedApply = z.infer<typeof submittedApplySchema>;
 export type Region = z.infer<typeof regionSchema>;
 export type ExperiencePeriod = z.infer<typeof experiencePeriodSchema>;
 export type ApplyDetail = z.infer<typeof applyDetailSchema>;
+export type WaitlistOrder = z.infer<typeof waitlistOrderSchema>;

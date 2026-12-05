@@ -18,6 +18,11 @@ export const applyQueries = {
       queryKey: [...applyQueries.details(), applyId],
       queryFn: applyId === null ? skipToken : () => applyApi.getApply(applyId),
     }),
+  waitlistOrders: (recruitId: number) =>
+    queryOptions({
+      queryKey: [...applyQueries.all(), "waitlistOrders", recruitId],
+      queryFn: () => applyApi.getWaitlistOrders(recruitId),
+    }),
 };
 
 export const applyMutationKeys = {
