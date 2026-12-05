@@ -9,6 +9,7 @@ import { FormProvider, useForm } from "react-hook-form";
 
 import { applyQueries } from "@/apis/apply/queries";
 import { Drawer } from "@/components/common/drawer/Drawer";
+import { LoadErrorState } from "@/components/common/load-error-state/LoadErrorState";
 import { DIALOG_CONTENT } from "@/constants/dialog";
 import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
 import { useDeleteApplyMutation } from "@/hooks/apply/useDeleteApplyMutation";
@@ -36,12 +37,7 @@ function FallbackState({ error, onRetry }: FallbackStateProps) {
   if (hasErrorCode(error, "APPLY-1")) {
     return <EmptyState {...EMPTY_STATE_CONTENT.applyDeleted} />;
   }
-  return (
-    <EmptyState
-      {...EMPTY_STATE_CONTENT.applyLoadFailed}
-      primaryAction={{ children: "다시 시도", onClick: onRetry }}
-    />
-  );
+  return <LoadErrorState {...EMPTY_STATE_CONTENT.applyLoadFailed} onRetry={onRetry} />;
 }
 
 interface SubmittedApplyDrawerProps {

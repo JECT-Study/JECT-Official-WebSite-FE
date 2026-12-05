@@ -26,6 +26,7 @@ import type {
 import { useFilterSearchParams } from "@/components/common/filter/useFilterSearchParams";
 import { ListToolbar } from "@/components/common/list-toolbar/ListToolbar";
 import { SelectionCount } from "@/components/common/list-toolbar/SelectionCount";
+import { LoadErrorState } from "@/components/common/load-error-state/LoadErrorState";
 import { PageSection } from "@/components/layout/PageSection";
 import {
   ACCOUNT_ROLE_LABELS,
@@ -243,9 +244,9 @@ export default function AccountsPage() {
           {isForbidden ? (
             <EmptyState {...EMPTY_STATE_CONTENT.accountsForbidden} />
           ) : isError ? (
-            <EmptyState
+            <LoadErrorState
               {...EMPTY_STATE_CONTENT.accountsLoadFailed}
-              primaryAction={{ children: "다시 시도", onClick: () => void refetch() }}
+              onRetry={() => void refetch()}
               secondaryAction={
                 isFirstPage
                   ? undefined
