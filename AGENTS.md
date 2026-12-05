@@ -71,6 +71,9 @@ pnpm e2e --filter=@ject/www
   정의하는 파일은 PascalCase로 작성합니다. 특정 컴포넌트에 속한 부수 파일은 대표 export
   이름을 파일 이름으로 사용합니다. 타입이나 zod 스키마만 모은 파일은 `types.ts`, `schemas.ts`로
   작성합니다.
+- **export 방식**: named export를 사용합니다. default export는 페이지 컴포넌트와 앱의 루트
+  컴포넌트(`App`), 그리고 Next 라우트 파일이나 설정 파일처럼 프레임워크나 도구가 요구하는
+  경우에만 사용합니다.
 - **라우트 경로**: 각 앱 `src/constants/routes.ts`의 `ROUTES`와 `routeTo`가 단일 출처입니다.
   경로 문자열을 컴포넌트에 하드코딩하지 않습니다.
 - **폼과 검증**: React Hook Form과 Zod를 사용합니다. Zod 스키마를 단일 출처로 두고

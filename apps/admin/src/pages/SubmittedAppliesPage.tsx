@@ -5,8 +5,8 @@ import { useSearchParams } from "react-router-dom";
 import { recruitQueries } from "@/apis/recruit/queries";
 import type { ApplyManagementRecruit } from "@/apis/recruit/schemas";
 import type { JobFamily, RecruitType } from "@/apis/schemas";
-import JobFamilyFilterButton from "@/components/apply/job-family-filter/JobFamilyFilterButton";
-import RecruitCard from "@/components/apply/recruit-card/RecruitCard";
+import { JobFamilyFilterButton } from "@/components/apply/job-family-filter/JobFamilyFilterButton";
+import { RecruitCard } from "@/components/apply/recruit-card/RecruitCard";
 import { PAGE_TITLE } from "@/constants/pageTitle";
 
 interface RecruitTab {

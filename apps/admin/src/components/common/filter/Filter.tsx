@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 
-import FilterAddButton from "./FilterAddButton";
-import FilterChip from "./FilterChip";
+import { FilterAddButton } from "./FilterAddButton";
+import { FilterChip } from "./FilterChip";
 import { normalizeFilterValues, normalizeRawFilterValues } from "./normalizeFilterValues";
 import type { FilterField, FilterValues, RawFilterValues } from "./types";
 
@@ -11,7 +11,7 @@ interface FilterProps<TFields extends readonly FilterField[]> {
   onValuesChange: (values: FilterValues<TFields>) => void;
 }
 
-export default function Filter<const TFields extends readonly FilterField[]>({
+export function Filter<const TFields extends readonly FilterField[]>({
   fields,
   values,
   onValuesChange,

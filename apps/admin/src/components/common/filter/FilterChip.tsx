@@ -15,7 +15,7 @@ interface FilterChipProps {
   onRemove: () => void;
 }
 
-export default function FilterChip({ ref, field, value, onChange, onRemove }: FilterChipProps) {
+export function FilterChip({ ref, field, value, onChange, onRemove }: FilterChipProps) {
   const [isOpen, setIsOpen] = useState(false);
   const selected = toFilterValueArray(value);
   const options = field.options.map((option) => ({

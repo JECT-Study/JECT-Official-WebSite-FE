@@ -52,11 +52,7 @@ interface SubmittedApplyDrawerProps {
   onClose: () => void;
 }
 
-export default function SubmittedApplyDrawer({
-  applyId,
-  open,
-  onClose,
-}: SubmittedApplyDrawerProps) {
+export function SubmittedApplyDrawer({ applyId, open, onClose }: SubmittedApplyDrawerProps) {
   const [isEditing, setIsEditing] = useState(false);
   const { data, error, refetch } = useQuery({ ...applyQueries.detail(applyId), enabled: open });
   const isDeleted = hasErrorCode(error, "APPLY-1");

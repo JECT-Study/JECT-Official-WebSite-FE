@@ -8,7 +8,7 @@ import { Header } from "./Header";
 import { HeaderActionSlotContext } from "./HeaderActionSlotContext";
 import { Sidebar } from "./Sidebar";
 
-export default function RootLayout() {
+export function RootLayout() {
   const { key: locationKey, pathname } = useLocation();
   const { isDesktop } = useMediaQueryFlags();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);

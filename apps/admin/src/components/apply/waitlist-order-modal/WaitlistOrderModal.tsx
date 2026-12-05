@@ -12,7 +12,7 @@ import { DIALOG_CONTENT } from "@/constants/dialog";
 import { useEditWaitlistOrderMutation } from "@/hooks/apply/useEditWaitlistOrderMutation";
 import { useDialogOpenerFocus } from "@/hooks/useDialogOpenerFocus";
 
-import WaitlistOrderTable from "./WaitlistOrderTable";
+import { WaitlistOrderTable } from "./WaitlistOrderTable";
 
 interface FallbackStateProps {
   isEmpty: boolean;
@@ -55,7 +55,7 @@ interface WaitlistOrderModalProps {
   onClose: () => void;
 }
 
-export default function WaitlistOrderModal({ recruitId, open, onClose }: WaitlistOrderModalProps) {
+export function WaitlistOrderModal({ recruitId, open, onClose }: WaitlistOrderModalProps) {
   const openerFocus = useDialogOpenerFocus();
   const { data, error, refetch } = useQuery({
     ...applyQueries.waitlistOrders(recruitId),

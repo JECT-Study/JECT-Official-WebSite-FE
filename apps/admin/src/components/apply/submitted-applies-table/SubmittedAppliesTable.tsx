@@ -79,7 +79,7 @@ interface SubmittedAppliesTableProps {
   onRowClick: (apply: SubmittedApply) => void;
 }
 
-export default function SubmittedAppliesTable({
+export function SubmittedAppliesTable({
   applies,
   rowSelection,
   onRowSelectionChange,
