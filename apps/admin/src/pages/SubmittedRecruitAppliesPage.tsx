@@ -322,7 +322,7 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
             feedback="positive"
             prefixIcon="save"
             className="max-desktop:hidden"
-            disabled={isCheckingUndecided}
+            loading={isCheckingUndecided}
             onClick={() => void openCompleteRecruitDialog()}
           >
             검토 확정
