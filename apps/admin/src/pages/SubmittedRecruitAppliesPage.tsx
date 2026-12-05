@@ -28,6 +28,7 @@ import type { FilterField, FilterValues } from "@/components/common/filter/types
 import { useFilterSearchParams } from "@/components/common/filter/useFilterSearchParams";
 import { ListToolbar } from "@/components/common/list-toolbar/ListToolbar";
 import { SelectionCount } from "@/components/common/list-toolbar/SelectionCount";
+import { LoadErrorState } from "@/components/common/load-error-state/LoadErrorState";
 import { LoadMoreButton } from "@/components/common/load-more-button/LoadMoreButton";
 import { useHeaderActionSlot } from "@/components/layout/HeaderActionSlotContext";
 import { PageSection } from "@/components/layout/PageSection";
@@ -90,6 +91,7 @@ interface ApplyListProps {
   isFetching: boolean;
   isFetchingNextPage: boolean;
   onLoadMore: () => void;
+  onRetry: () => void;
   rowSelection: RowSelectionState;
   onRowSelectionChange: OnChangeFn<RowSelectionState>;
   onRowClick: (apply: SubmittedApply) => void;
@@ -105,6 +107,7 @@ function ApplyList({
   isFetching,
   isFetchingNextPage,
   onLoadMore,
+  onRetry,
   rowSelection,
   onRowSelectionChange,
   onRowClick,
@@ -114,7 +117,7 @@ function ApplyList({
   }
 
   if (isError) {
-    return <EmptyState {...EMPTY_STATE_CONTENT.appliesLoadFailed} />;
+    return <LoadErrorState {...EMPTY_STATE_CONTENT.appliesLoadFailed} onRetry={onRetry} />;
   }
 
   if (isEmpty && isFiltered) {
@@ -168,6 +171,7 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
     isFetching,
     isFetchingNextPage,
     fetchNextPage,
+    refetch,
   } = useInfiniteQuery({
     ...applyQueries.submittedApplies(condition),
     // 필터를 바꾸는 동안 전체 개수를 유지하려고 이전 결과를 남긴다. 목록은 로딩 화면을 표시한다.
@@ -354,6 +358,7 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
             isFetching={isFetching}
             isFetchingNextPage={isFetchingNextPage}
             onLoadMore={handleLoadMore}
+            onRetry={() => void refetch()}
             rowSelection={rowSelection}
             onRowSelectionChange={setRowSelection}
             onRowClick={(apply) => {
