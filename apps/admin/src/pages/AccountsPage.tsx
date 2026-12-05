@@ -22,6 +22,7 @@ import type {
   FilterOptionValue,
   FilterValues,
 } from "@/components/common/filter/types";
+import { useFilterSearchParams } from "@/components/common/filter/useFilterSearchParams";
 import { ListToolbar } from "@/components/common/list-toolbar/ListToolbar";
 import { SelectionCount } from "@/components/common/list-toolbar/SelectionCount";
 import { PageSection } from "@/components/layout/PageSection";
@@ -41,10 +42,7 @@ const ACCOUNT_FILTER_FIELDS = [
   {
     id: "role",
     label: "계정 유형",
-    options: ACCOUNT_ROLES.map((role) => ({
-      value: role,
-      label: ACCOUNT_ROLE_LABELS[role],
-    })),
+    options: ACCOUNT_ROLES.map((role) => ({ value: role, label: ACCOUNT_ROLE_LABELS[role] })),
   },
   {
     id: "status",
@@ -112,7 +110,7 @@ const getAccountRowId = (account: Account) => String(account.id);
 
 export default function AccountsPage() {
   const isAdmin = useAuthStore((state) => state.isAdmin);
-  const [filterValues, setFilterValues] = useState<AccountFilterValues>({});
+  const [filterValues, setFilterValues] = useFilterSearchParams(ACCOUNT_FILTER_FIELDS);
   const [page, setPage] = useState(0);
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
   const { data, error, isPending, isError, isPlaceholderData, refetch } = useQuery({
@@ -166,11 +164,7 @@ export default function AccountsPage() {
     data: data?.content ?? EMPTY_ACCOUNTS,
     columns: accountColumns,
     getRowId: getAccountRowId,
-    selection: {
-      rowSelection,
-      onRowSelectionChange: setRowSelection,
-      canSelect: canSelectAccount,
-    },
+    selection: { rowSelection, onRowSelectionChange: setRowSelection, canSelect: canSelectAccount },
     rowClick: { onRowClick: handleRowClick },
   });
 
@@ -223,10 +217,7 @@ export default function AccountsPage() {
           ) : isError ? (
             <EmptyState
               body="목록을 불러오지 못했습니다."
-              primaryAction={{
-                children: "다시 시도",
-                onClick: () => void refetch(),
-              }}
+              primaryAction={{ children: "다시 시도", onClick: () => void refetch() }}
               secondaryAction={
                 isFirstPage
                   ? undefined
