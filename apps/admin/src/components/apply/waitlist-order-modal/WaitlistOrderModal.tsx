@@ -8,6 +8,7 @@ import { Dialog } from "radix-ui";
 
 import { applyQueries } from "@/apis/apply/queries";
 import type { WaitlistOrder } from "@/apis/apply/schemas";
+import { LoadErrorState } from "@/components/common/load-error-state/LoadErrorState";
 import { DIALOG_CONTENT } from "@/constants/dialog";
 import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
 import { useEditWaitlistOrderMutation } from "@/hooks/apply/useEditWaitlistOrderMutation";
@@ -27,10 +28,10 @@ function FallbackState({ isEmpty, error, onRetry }: FallbackStateProps) {
   }
   if (error) {
     return (
-      <EmptyState
+      <LoadErrorState
         className="w-full"
         {...EMPTY_STATE_CONTENT.waitlistOrdersLoadFailed}
-        primaryAction={{ children: "다시 시도", onClick: onRetry }}
+        onRetry={onRetry}
       />
     );
   }
