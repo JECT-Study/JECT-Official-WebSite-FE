@@ -7,6 +7,7 @@ import type { ApplyManagementRecruit } from "@/apis/recruit/schemas";
 import type { JobFamily, RecruitType } from "@/apis/schemas";
 import { JobFamilyFilterButton } from "@/components/apply/job-family-filter/JobFamilyFilterButton";
 import { RecruitCard } from "@/components/apply/recruit-card/RecruitCard";
+import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
 import { PAGE_TITLE } from "@/constants/pageTitle";
 
 interface RecruitTab {
@@ -55,18 +56,11 @@ function RecruitList({ recruits, isLoading, isError }: RecruitListProps) {
   }
 
   if (isError) {
-    return (
-      <EmptyState header="공고 목록을 불러오지 못했습니다" body="잠시 후 다시 시도해주세요." />
-    );
+    return <EmptyState {...EMPTY_STATE_CONTENT.recruitsLoadFailed} />;
   }
 
   if (recruits.length === 0) {
-    return (
-      <EmptyState
-        header="현재 등록된 공고가 없습니다"
-        body="새로운 공고가 등록되면 확인할 수 있어요."
-      />
-    );
+    return <EmptyState {...EMPTY_STATE_CONTENT.recruitsEmpty} />;
   }
 
   return recruits.map((recruit) => <RecruitCard key={recruit.recruitId} recruit={recruit} />);
