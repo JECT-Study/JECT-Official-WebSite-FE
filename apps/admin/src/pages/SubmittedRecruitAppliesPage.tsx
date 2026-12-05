@@ -18,6 +18,7 @@ import type { SubmittedAppliesCondition } from "@/apis/apply/api";
 import { applyMutationKeys, applyQueries } from "@/apis/apply/queries";
 import type { SelectionResult, SubmittedApply } from "@/apis/apply/schemas";
 import { queryClient } from "@/apis/queryClient";
+import { recruitQueries } from "@/apis/recruit/queries";
 import SubmittedAppliesTable from "@/components/apply/submitted-applies-table/SubmittedAppliesTable";
 import SubmittedApplyDrawer from "@/components/apply/submitted-apply-drawer/SubmittedApplyDrawer";
 import WaitlistOrderModal from "@/components/apply/waitlist-order-modal/WaitlistOrderModal";
@@ -300,6 +301,8 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
       .catch(() => 0);
     if (undecidedCount > 0) {
       void showDialog(DIALOG_CONTENT.undecidedAppliesRemain);
+      void queryClient.invalidateQueries({ queryKey: applyQueries.all() });
+      void queryClient.invalidateQueries({ queryKey: recruitQueries.all() });
       return;
     }
     void showDialog(DIALOG_CONTENT.completeRecruit, {
