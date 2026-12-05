@@ -40,7 +40,7 @@ export function useCompleteRecruitMutation() {
         showToast(TOAST_CONTENT.registerMembersFailed);
         return;
       }
-      if (hasErrorCode(error, "RECRUIT-12")) {
+      if (hasErrorCode(error, "RECRUIT-7")) {
         await invalidateAppliesAndRecruits();
         showToast(TOAST_CONTENT.recruitAlreadyCompleted);
         return;
