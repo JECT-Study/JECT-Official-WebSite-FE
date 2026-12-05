@@ -80,8 +80,7 @@ function PortfolioFiles({ isEditing, portfolios }: PortfolioFilesProps) {
         const fileProps = {
           fileName,
           fileSize: Number(fileSize),
-          // TODO: JDS File에 로딩 상태가 추가되면 disabled 대신 로딩 상태로 표시한다.
-          disabled: downloadingIds.includes(portfolioId),
+          loading: downloadingIds.includes(portfolioId),
           onClick: () => void downloadPortfolio(portfolioId, fileUrl, fileName),
         };
         return isEditing ? (
