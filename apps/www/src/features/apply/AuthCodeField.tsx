@@ -88,7 +88,7 @@ export function AuthCodeField({
 
           event.preventDefault();
 
-          if (!isVerifyDisabled) {
+          if (!isVerifyDisabled && !isVerifying) {
             onVerify();
           }
         }}

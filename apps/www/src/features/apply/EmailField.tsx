@@ -59,7 +59,7 @@ export function EmailField({
 
           event.preventDefault();
 
-          if (!isSendDisabled) {
+          if (!isSendDisabled && !isPending) {
             onSend();
           }
         }}
