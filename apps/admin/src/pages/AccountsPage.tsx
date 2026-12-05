@@ -86,7 +86,7 @@ const accountColumns = columnHelper.columns([
   columnHelper.accessor("role", {
     header: "관리자 계정 유형",
     cell: (info) => (
-      <ContentBadge variant={ROLE_VARIANTS[info.getValue()]} badgeStyle="alpha">
+      <ContentBadge size="sm" variant={ROLE_VARIANTS[info.getValue()]} badgeStyle="alpha">
         {ACCOUNT_ROLE_LABELS[info.getValue()]}
       </ContentBadge>
     ),
@@ -95,6 +95,7 @@ const accountColumns = columnHelper.columns([
     header: "상태",
     cell: (info) => (
       <ContentBadge
+        size="sm"
         hierarchy={info.getValue() === "ACTIVE" ? "primary" : "secondary"}
         badgeStyle="solid"
       >
