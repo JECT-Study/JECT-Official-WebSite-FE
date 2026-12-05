@@ -1,3 +1,5 @@
+import { useRef } from "react";
+
 import { EmptyState, Tabs } from "@jects/jds";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "react-router-dom";
@@ -89,6 +91,7 @@ export default function SubmittedAppliesPage() {
     ...recruitQueries.applyManagementRecruits(query),
     placeholderData: keepPreviousData,
   });
+  const listRef = useRef<HTMLDivElement>(null);
 
   const handleTabChange = (value: string) => {
     setSearchParams({ [SEARCH_PARAM.tab]: toParam(value) }, { replace: true });
@@ -134,12 +137,15 @@ export default function SubmittedAppliesPage() {
             onChange={handleFilterChange}
           />
         </div>
-        <div className="flex flex-col gap-12">
+        <div ref={listRef} tabIndex={-1} className="flex flex-col gap-12 outline-none">
           <RecruitList
             recruits={data?.recruits.content ?? []}
             isLoading={isPending || isPlaceholderData}
             isError={isError}
-            onRetry={() => void refetch()}
+            onRetry={() => {
+              listRef.current?.focus();
+              void refetch();
+            }}
           />
         </div>
       </Tabs.Root>
