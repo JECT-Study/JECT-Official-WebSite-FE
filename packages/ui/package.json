@@ -14,13 +14,13 @@
   },
   "devDependencies": {
     "@ject/config": "workspace:*",
-    "@jects/jds": "^0.11.0",
+    "@jects/jds": "^0.12.0",
     "@types/react": "^19.2.17",
     "react": "^19.2.8",
     "typescript": "^6.0.3"
   },
   "peerDependencies": {
-    "@jects/jds": "^0.11.0",
+    "@jects/jds": "^0.12.0",
     "react": "^19.2.8"
   }
 }
