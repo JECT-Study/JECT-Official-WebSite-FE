@@ -30,7 +30,7 @@ if ((await showDialog(DIALOG_CONTENT.leaveApplication)) === "primary") {
 
 ### 버튼 핸들러
 
-`onPrimaryClick` 또는 `onSecondaryClick`이 Promise를 반환하면 작업이 끝날 때까지 두 버튼을 비활성화합니다. 작업이 성공하면 누른 버튼의 값으로, 실패하면 `null`로 resolve하며 다이얼로그를 닫습니다. 실패 안내는 핸들러에서 처리합니다.
+`onPrimaryClick` 또는 `onSecondaryClick`이 Promise를 반환하면 작업이 끝날 때까지 누른 버튼에 로딩 상태를 표시하고 다른 버튼은 비활성화합니다. 이때 Esc 키와 바깥 영역 클릭으로는 다이얼로그를 닫을 수 없습니다. 작업이 성공하면 누른 버튼의 값으로, 실패하면 `null`로 resolve하며 다이얼로그를 닫습니다. 실패 안내는 핸들러에서 처리합니다.
 
 ```ts
 void showDialog(DIALOG_CONTENT.deleteApply, {
@@ -41,7 +41,7 @@ void showDialog(DIALOG_CONTENT.deleteApply, {
 
 ### 닫힘과 포커스
 
-- 기본적으로 바깥을 클릭해도 닫히지 않습니다. 필요하면 `closeOnInteractOutside`를 지정합니다.
+- 기본적으로 바깥을 클릭해도 닫히지 않습니다. 필요하면 `closeOnInteractOutside`를 지정합니다. 버튼 핸들러의 작업이 진행 중일 때는 지정해도 닫히지 않습니다.
 - 다이얼로그가 열린 상태에서 `showDialog`를 다시 호출하면, 기존 다이얼로그의 닫힘 애니메이션이 끝난 뒤 새 다이얼로그를 엽니다.
 - 다이얼로그가 닫히면 다이얼로그를 열 때 포커스가 있던 요소로 포커스를 돌려줍니다. 해당 요소가 사라졌거나 비활성화되었다면 `fallbackFocusRef`가 가리키는 요소로 포커스를 옮깁니다.
 - 다이얼로그는 라우터 바깥에 렌더링되므로 경로가 바뀌어도 자동으로 닫히지 않습니다. 각 앱에서 경로가 바뀔 때 `dismissDialog`를 호출해야 합니다.
