@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
+import { hasErrorCode } from "@ject/api-client";
 import { showDialog } from "@ject/ui/dialog";
 import { BlockButton, type BlockButtonProps, EmptyState } from "@jects/jds";
 import { useMediaQueryFlags } from "@jects/jds/hooks";
@@ -167,6 +168,7 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
     hasNextPage,
     isPending,
     isPlaceholderData,
+    error,
     isError,
     isFetching,
     isFetchingNextPage,
@@ -268,6 +270,8 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
 
   // TODO: 공고 정보를 받을 API가 정해지면 제목을 연결하고, 검토 확정된 공고는 검토 확정 버튼을 비활성화한다.
   const recruitTitle = "젝트 메이커스 팀 프론트엔드 개발자(FE) 모집";
+
+  if (hasErrorCode(error, "RECRUIT-1")) return <NotFoundPage />;
 
   return (
     <>
