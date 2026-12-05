@@ -13,6 +13,7 @@ import {
   createDataTableColumnHelper,
   DataTable,
   deselectRows,
+  EmptyValue,
   useDataTable,
 } from "@/components/common/data-table";
 import { Filter } from "@/components/common/filter/Filter";
@@ -81,7 +82,7 @@ const columnHelper = createDataTableColumnHelper<Account>();
 const accountColumns = columnHelper.columns([
   columnHelper.accessor("name", {
     header: "이름",
-    cell: (info) => info.getValue() ?? "-",
+    cell: (info) => info.getValue() ?? <EmptyValue />,
     meta: { cellType: "title", getDescription: (account) => account.email },
   }),
   columnHelper.accessor("role", {
