@@ -135,7 +135,7 @@ export default function AccountsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const page = parsePageParam(searchParams.get(PAGE_PARAM));
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
-  const { data, error, isPending, isError, isPlaceholderData, refetch } = useQuery({
+  const { data, error, isError, isPlaceholderData, refetch } = useQuery({
     ...accountQueries.list({ ...toAccountListFilter(filterValues), page }),
     placeholderData: keepPreviousData,
   });
@@ -243,17 +243,19 @@ export default function AccountsPage() {
         <div ref={listRef} tabIndex={-1} className="flex flex-col gap-16 outline-none">
           {isForbidden ? (
             <EmptyState {...EMPTY_STATE_CONTENT.accountsForbidden} />
-          ) : isError ? (
-            <LoadErrorState
-              {...EMPTY_STATE_CONTENT.accountsLoadFailed}
-              onRetry={() => void refetch()}
-              secondaryAction={
-                isFirstPage
-                  ? undefined
-                  : { children: "첫 페이지로 이동", onClick: () => setPage(0) }
-              }
-            />
-          ) : isPending ? null : isEmpty ? (
+          ) : !data ? (
+            isError && (
+              <LoadErrorState
+                {...EMPTY_STATE_CONTENT.accountsLoadFailed}
+                onRetry={() => void refetch()}
+                secondaryAction={
+                  isFirstPage
+                    ? undefined
+                    : { children: "첫 페이지로 이동", onClick: () => setPage(0) }
+                }
+              />
+            )
+          ) : isEmpty ? (
             <EmptyState {...EMPTY_STATE_CONTENT.accountsEmpty} />
           ) : (
             <>
