@@ -1,10 +1,11 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { hasErrorCode } from "@ject/api-client";
 import { showDialog } from "@ject/ui/dialog";
 import { BlockButton, ContentBadge, EmptyState, Pagination, type ThemeVariant } from "@jects/jds";
 import { keepPreviousData, useIsMutating, useQuery } from "@tanstack/react-query";
 import type { RowSelectionState } from "@tanstack/react-table";
+import { useSearchParams } from "react-router-dom";
 
 import type { AccountListParams } from "@/apis/account/api";
 import { accountMutationKeys, accountQueries } from "@/apis/account/queries";
@@ -69,6 +70,23 @@ function toAccountListFilter(
   };
 }
 
+const PAGE_PARAM = "page";
+
+function parsePageParam(param: string | null) {
+  const page = Number(param);
+  return Number.isInteger(page) && page >= 1 ? page - 1 : 0;
+}
+
+function withPageParam(searchParams: URLSearchParams, page: number) {
+  const nextParams = new URLSearchParams(searchParams);
+  if (page === 0) {
+    nextParams.delete(PAGE_PARAM);
+  } else {
+    nextParams.set(PAGE_PARAM, String(page + 1));
+  }
+  return nextParams;
+}
+
 const ROLE_VARIANTS: Record<AccountRole, ThemeVariant> = {
   ADMIN: "teal",
   OPERATIONS: "lime",
@@ -112,7 +130,8 @@ const getAccountRowId = (account: Account) => String(account.id);
 export default function AccountsPage() {
   const isAdmin = useAuthStore((state) => state.isAdmin);
   const [filterValues, setFilterValues] = useFilterSearchParams(ACCOUNT_FILTER_FIELDS);
-  const [page, setPage] = useState(0);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const page = parsePageParam(searchParams.get(PAGE_PARAM));
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
   const { data, error, isPending, isError, isPlaceholderData, refetch } = useQuery({
     ...accountQueries.list({ ...toAccountListFilter(filterValues), page }),
@@ -123,21 +142,28 @@ export default function AccountsPage() {
   const listRef = useRef<HTMLDivElement>(null);
   const selectedIds = Object.keys(rowSelection).map(Number);
   const hasSelection = selectedIds.length > 0;
-  const isEmpty = data?.content.length === 0;
+  const isEmpty = data?.totalElements === 0;
   const isFirstPage = page === 0;
   // TODO: 목록 조회부터 ADMIN만 허용하므로 권한 라우트를 두어 진입 전에 다른 화면으로 이동시킨다.
   const isForbidden = hasErrorCode(error, "GLOBAL-7");
   // 이전 페이지 행이 보이는 동안 선택하면 화면에 없는 계정이 비활성화 대상이 되므로 막는다.
   const canSelectAccount = (account: Account) => !isPlaceholderData && account.status === "ACTIVE";
 
-  // 비활성화 등으로 현재 페이지가 사라지면 마지막 페이지로 옮긴다.
-  if (data && !isPlaceholderData && data.totalPages > 0 && page >= data.totalPages) {
-    setPage(data.totalPages - 1);
-  }
+  const lastPage = data && !isPlaceholderData && data.totalPages > 0 ? data.totalPages - 1 : null;
+
+  // 비활성화로 현재 페이지가 사라지거나 URL에 없는 페이지를 입력하면 마지막 페이지로 옮긴다.
+  useEffect(() => {
+    if (lastPage !== null && page > lastPage) {
+      setSearchParams((prev) => withPageParam(prev, lastPage), { replace: true });
+    }
+  }, [lastPage, page, setSearchParams]);
+
+  const setPage = (nextPage: number) => {
+    setSearchParams(withPageParam(searchParams, nextPage), { replace: true });
+  };
 
   const handleFilterChange = (values: AccountFilterValues) => {
-    setFilterValues(values);
-    setPage(0);
+    setFilterValues(values, { resetKeys: [PAGE_PARAM] });
     setRowSelection({});
   };
 

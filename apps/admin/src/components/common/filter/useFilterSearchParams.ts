@@ -3,6 +3,10 @@ import { useSearchParams } from "react-router-dom";
 import { normalizeFilterValues, toFilterValueArray } from "./normalizeFilterValues";
 import type { FilterField, FilterOptionValue, FilterValues, RawFilterValues } from "./types";
 
+interface SetValuesOptions {
+  resetKeys?: readonly string[];
+}
+
 const toParam = (value: FilterOptionValue) => String(value).toLowerCase();
 
 // 칩만 추가하고 선택하지 않은 필터는 빈 값(`?fieldId=`)으로 남겨 칩을 유지한다.
@@ -50,10 +54,14 @@ export function useFilterSearchParams<const TFields extends readonly FilterField
   const [searchParams, setSearchParams] = useSearchParams();
   const values = parseFilterValues(fields, searchParams);
 
-  const setValues = (nextValues: FilterValues<TFields>) => {
-    setSearchParams(toSearchParams(fields, searchParams, nextValues as RawFilterValues), {
-      replace: true,
-    });
+  // 같은 렌더에서 setSearchParams를 재호출하면 앞의 변경을 덮어쓰므로 함께 지울 쿼리를 받는다.
+  const setValues = (
+    nextValues: FilterValues<TFields>,
+    { resetKeys = [] }: SetValuesOptions = {}
+  ) => {
+    const nextParams = toSearchParams(fields, searchParams, nextValues as RawFilterValues);
+    resetKeys.forEach((key) => nextParams.delete(key));
+    setSearchParams(nextParams, { replace: true });
   };
 
   return [values, setValues] as const;
