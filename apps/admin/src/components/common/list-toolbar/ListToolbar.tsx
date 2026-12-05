@@ -18,7 +18,7 @@ export function ListToolbar({ totalCount, actions, filter, children }: ListToolb
           filter && "border-b border-stroke-subtle"
         )}
       >
-        <div className="flex min-w-0 flex-1 items-center gap-16">
+        <div className="flex min-h-[30px] min-w-0 flex-1 items-center gap-16">
           <p className="flex shrink-0 items-center gap-4 text-label-md whitespace-nowrap">
             <span className="font-label-bold text-object-normal">전체</span>
             <span className="font-label-subtle text-object-alternative">{totalCount}</span>
