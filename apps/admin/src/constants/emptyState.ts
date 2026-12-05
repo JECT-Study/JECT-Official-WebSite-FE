@@ -3,6 +3,7 @@ import type { EmptyStateProps } from "@jects/jds";
 export type EmptyStateContent = Pick<EmptyStateProps, "header" | "body">;
 
 const RETRY_BODY = "잠시 후 다시 시도해주세요.";
+const LOAD_ERROR_BODY = "일시적인 오류가 발생했어요.\n문제가 계속되면 관리자에게 문의해 주세요.";
 
 export const EMPTY_STATE_CONTENT = {
   pageNotFound: {
@@ -18,8 +19,8 @@ export const EMPTY_STATE_CONTENT = {
     body: "새로운 공고가 등록되면 확인할 수 있어요.",
   },
   recruitsLoadFailed: {
-    header: "공고 목록을 불러오지 못했습니다",
-    body: RETRY_BODY,
+    header: "공고 목록을 불러오지 못했어요",
+    body: LOAD_ERROR_BODY,
   },
   appliesEmpty: {
     header: "제출 완료된 지원서가 없습니다",
@@ -30,16 +31,16 @@ export const EMPTY_STATE_CONTENT = {
     body: "필터 조건을 바꾸거나 해제해 보세요.",
   },
   appliesLoadFailed: {
-    header: "지원서 목록을 불러오지 못했습니다",
-    body: RETRY_BODY,
+    header: "지원서 목록을 불러오지 못했어요",
+    body: LOAD_ERROR_BODY,
   },
   applyDeleted: {
     header: "이미 삭제된 지원서입니다",
     body: "목록에서 다른 지원서를 선택해주세요.",
   },
   applyLoadFailed: {
-    header: "지원서를 불러오지 못했습니다",
-    body: RETRY_BODY,
+    header: "지원서를 불러오지 못했어요",
+    body: LOAD_ERROR_BODY,
   },
   waitlistOrdersEmpty: {
     header: "예비 합격자가 없어요",
@@ -47,7 +48,7 @@ export const EMPTY_STATE_CONTENT = {
   },
   waitlistOrdersLoadFailed: {
     header: "예비 합격자 목록을 불러오지 못했어요",
-    body: RETRY_BODY,
+    body: LOAD_ERROR_BODY,
   },
   accountsEmpty: {
     body: "조건에 맞는 계정이 없습니다.",
@@ -56,6 +57,7 @@ export const EMPTY_STATE_CONTENT = {
     body: "계정 목록을 조회할 권한이 없습니다.",
   },
   accountsLoadFailed: {
-    body: "목록을 불러오지 못했습니다.",
+    header: "계정 목록을 불러오지 못했어요",
+    body: LOAD_ERROR_BODY,
   },
 } satisfies Record<string, EmptyStateContent>;
