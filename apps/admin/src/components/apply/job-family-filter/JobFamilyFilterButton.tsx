@@ -12,7 +12,7 @@ interface JobFamilyFilterButtonProps {
   onChange: (value: JobFamily[]) => void;
 }
 
-export default function JobFamilyFilterButton({
+export function JobFamilyFilterButton({
   jobFamilies,
   width,
   value,

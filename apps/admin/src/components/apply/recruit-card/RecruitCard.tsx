@@ -53,7 +53,7 @@ function getFallbackTitle({
   return `${prefix} ${JOB_FAMILY_BADGES[jobFamily].label} 모집`;
 }
 
-export default function RecruitCard({ recruit }: RecruitCardProps) {
+export function RecruitCard({ recruit }: RecruitCardProps) {
   const {
     recruitId,
     title,

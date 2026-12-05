@@ -2,7 +2,7 @@ import { createBrowserRouter } from "react-router-dom";
 
 import { GuestRoute } from "@/components/auth/guest-route/GuestRoute";
 import { ProtectedRoute } from "@/components/auth/protected-route/ProtectedRoute";
-import RootLayout from "@/components/layout/RootLayout";
+import { RootLayout } from "@/components/layout/RootLayout";
 import { ROUTES } from "@/constants/routes";
 import AccountsPage from "@/pages/AccountsPage";
 import ErrorPage from "@/pages/ErrorPage";

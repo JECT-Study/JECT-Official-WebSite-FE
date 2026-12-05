@@ -30,11 +30,7 @@ interface WaitlistOrderTableProps {
   onReorder: (updater: (orders: WaitlistOrder[]) => WaitlistOrder[]) => void;
 }
 
-export default function WaitlistOrderTable({
-  className,
-  orders,
-  onReorder,
-}: WaitlistOrderTableProps) {
+export function WaitlistOrderTable({ className, orders, onReorder }: WaitlistOrderTableProps) {
   const table = useDataTable({
     data: orders,
     columns,

@@ -22,7 +22,7 @@ import {
   deselectRows,
   useDataTable,
 } from "@/components/common/data-table";
-import Filter from "@/components/common/filter/Filter";
+import { Filter } from "@/components/common/filter/Filter";
 import type {
   FilterField,
   FilterOptionValue,

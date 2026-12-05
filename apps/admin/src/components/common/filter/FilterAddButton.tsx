@@ -13,12 +13,7 @@ interface FilterAddButtonProps {
   onCloseAutoFocus?: (event: Event) => void;
 }
 
-export default function FilterAddButton({
-  ref,
-  fields,
-  onAdd,
-  onCloseAutoFocus,
-}: FilterAddButtonProps) {
+export function FilterAddButton({ ref, fields, onAdd, onCloseAutoFocus }: FilterAddButtonProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   const handleAdd = (fieldId: string) => {
