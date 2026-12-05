@@ -181,6 +181,16 @@ export default function AccountsPage() {
     });
   };
 
+  const handleRetry = () => {
+    listRef.current?.focus();
+    void refetch();
+  };
+
+  const handleFirstPage = () => {
+    listRef.current?.focus();
+    setPage(0);
+  };
+
   const handleAddAccount = () => {
     // #77에서 계정 추가 드로어를 연다.
   };
@@ -247,11 +257,11 @@ export default function AccountsPage() {
             isError && (
               <LoadErrorState
                 {...EMPTY_STATE_CONTENT.accountsLoadFailed}
-                onRetry={() => void refetch()}
+                onRetry={handleRetry}
                 secondaryAction={
                   isFirstPage
                     ? undefined
-                    : { children: "첫 페이지로 이동", onClick: () => setPage(0) }
+                    : { children: "첫 페이지로 이동", onClick: handleFirstPage }
                 }
               />
             )
