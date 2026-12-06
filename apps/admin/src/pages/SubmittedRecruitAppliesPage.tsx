@@ -40,6 +40,7 @@ import { TOAST_CONTENT } from "@/constants/toast";
 import { useDeleteAppliesMutation } from "@/hooks/apply/useDeleteAppliesMutation";
 import { useUpdateSelectionResultsMutation } from "@/hooks/apply/useUpdateSelectionResultsMutation";
 import { useCompleteRecruitMutation } from "@/hooks/recruit/useCompleteRecruitMutation";
+import { type DelayedLoading, useDelayedLoading } from "@/hooks/useDelayedLoading";
 import NotFoundPage from "@/pages/NotFoundPage";
 import { parseIdParam } from "@/utils/parseIdParam";
 
@@ -83,7 +84,7 @@ function toFilterCondition(filterValues: FilterValues<typeof FILTER_FIELDS>) {
 
 interface ApplyListProps {
   applies: SubmittedApply[];
-  isLoading: boolean;
+  loading: DelayedLoading;
   isError: boolean;
   isEmpty: boolean;
   isFiltered: boolean;
@@ -99,7 +100,7 @@ interface ApplyListProps {
 
 function ApplyList({
   applies,
-  isLoading,
+  loading,
   isError,
   isEmpty,
   isFiltered,
@@ -112,19 +113,15 @@ function ApplyList({
   onRowSelectionChange,
   onRowClick,
 }: ApplyListProps) {
-  if (isLoading) {
-    return <EmptyState header="지원서 목록을 불러오는 중입니다" body="잠시만 기다려주세요." />;
-  }
-
-  if (isError) {
+  if (!loading.isLoading && isError) {
     return <LoadErrorState {...EMPTY_STATE_CONTENT.appliesLoadFailed} onRetry={onRetry} />;
   }
 
-  if (isEmpty && isFiltered) {
+  if (!loading.isLoading && isEmpty && isFiltered) {
     return <EmptyState {...EMPTY_STATE_CONTENT.appliesFilteredEmpty} />;
   }
 
-  if (isEmpty) {
+  if (!loading.isLoading && isEmpty) {
     return <EmptyState {...EMPTY_STATE_CONTENT.appliesEmpty} />;
   }
 
@@ -135,8 +132,10 @@ function ApplyList({
         rowSelection={rowSelection}
         onRowSelectionChange={onRowSelectionChange}
         onRowClick={onRowClick}
+        loading={loading}
+        skeletonRowCount={PAGE_SIZE}
       />
-      {hasNextPage && (
+      {!loading.isVisible && hasNextPage && (
         <LoadMoreButton
           isFetching={isFetching}
           isFetchingNextPage={isFetchingNextPage}
@@ -180,6 +179,7 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
     meta: { refetchErrorToast: TOAST_CONTENT.loadSubmittedAppliesFailed },
   });
 
+  const listLoading = useDelayedLoading(isPending || isPlaceholderData);
   const applies = useMemo(() => data?.pages.flatMap((page) => page.content) ?? [], [data]);
   const totalCount = data?.pages.at(-1)?.totalCount;
 
@@ -351,7 +351,7 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
         <div ref={listRef} tabIndex={-1} className="flex flex-col items-center gap-10 outline-none">
           <ApplyList
             applies={applies}
-            isLoading={isPending || isPlaceholderData}
+            loading={listLoading}
             isError={isError && !data}
             isEmpty={data?.pages[0].content.length === 0}
             isFiltered={isFiltered}

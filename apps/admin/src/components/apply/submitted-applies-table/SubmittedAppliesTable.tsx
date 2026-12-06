@@ -11,6 +11,7 @@ import {
   useDataTable,
 } from "@/components/common/data-table";
 import { CAREER_DETAILS_LABELS, SELECTION_RESULT_LABELS } from "@/constants/apply";
+import type { DelayedLoading } from "@/hooks/useDelayedLoading";
 import { formatPhoneNumber } from "@/utils/phoneNumber";
 
 const SELECTION_RESULT_BADGE_STYLES = {
@@ -41,6 +42,7 @@ const nameColumn = columnHelper.accessor("name", {
 
 const selectionResultColumn = columnHelper.accessor("selectionResult", {
   header: "합격 여부",
+  meta: { skeletonShape: { width: 46, height: 22, radius: "4" } },
   cell: ({ getValue }) => <SelectionResultBadge selectionResult={getValue()} />,
 });
 
@@ -55,10 +57,12 @@ const columns = columnHelper.columns([
   selectionResultColumn,
   columnHelper.accessor("waitlistNumber", {
     header: "예비 번호",
+    meta: { skeletonShape: { width: 24 } },
     cell: ({ getValue }) => getValue() ?? <EmptyValue />,
   }),
   columnHelper.accessor("note", {
     header: "비고",
+    meta: { skeletonShape: { width: 20, height: 20, radius: "4" } },
     cell: ({ getValue }) => <NoteCell hasNote={Boolean(getValue())} />,
   }),
 ]);
@@ -70,6 +74,8 @@ interface SubmittedAppliesTableProps {
   rowSelection: RowSelectionState;
   onRowSelectionChange: OnChangeFn<RowSelectionState>;
   onRowClick: (apply: SubmittedApply) => void;
+  loading: DelayedLoading;
+  skeletonRowCount: number;
 }
 
 export function SubmittedAppliesTable({
@@ -77,6 +83,8 @@ export function SubmittedAppliesTable({
   rowSelection,
   onRowSelectionChange,
   onRowClick,
+  loading,
+  skeletonRowCount,
 }: SubmittedAppliesTableProps) {
   const { isMobile, isDesktop } = useMediaQueryFlags();
 
@@ -89,5 +97,5 @@ export function SubmittedAppliesTable({
     rowClick: { onRowClick },
   });
 
-  return <DataTable table={table} />;
+  return <DataTable table={table} loading={loading} skeletonRowCount={skeletonRowCount} />;
 }

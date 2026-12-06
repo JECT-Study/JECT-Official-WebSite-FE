@@ -1,5 +1,6 @@
 import type { KeyboardEvent } from "react";
 
+import { Checkbox } from "@jects/jds";
 import {
   type Cell,
   FlexRender,
@@ -8,6 +9,8 @@ import {
   type Row,
   type RowData,
 } from "@tanstack/react-table";
+
+import type { DelayedLoading } from "@/hooks/useDelayedLoading";
 
 import type { DataTableFeatures } from "./createDataTableFeatures";
 import {
@@ -23,17 +26,19 @@ import {
 } from "./DataTablePrimitives";
 import { DataTableReorderProvider } from "./DataTableReorderProvider";
 import { DraggableRow } from "./DraggableRow";
+import { SkeletonRow } from "./SkeletonRow";
 import type { DataTableRowClickOptions } from "./types";
 
 interface HeaderCellProps<TData extends RowData> {
   header: Header<DataTableFeatures<TData>, TData>;
+  loading: boolean;
 }
 
-function HeaderCell<TData extends RowData>({ header }: HeaderCellProps<TData>) {
+function HeaderCell<TData extends RowData>({ header, loading }: HeaderCellProps<TData>) {
   if (header.column.columnDef.meta?.cellType === "control") {
     return (
       <DataTableControlHeaderItem>
-        <FlexRender header={header} />
+        {loading ? <Checkbox size="lg" disabled /> : <FlexRender header={header} />}
       </DataTableControlHeaderItem>
     );
   }
@@ -116,17 +121,26 @@ function BodyRow<TData extends RowData>({ row, draggable, rowClick }: BodyRowPro
 interface DataTableProps<TData extends RowData> {
   table: ReactTable<DataTableFeatures<TData>, TData>;
   className?: string;
+  /** 불러오는 동안 행 대신 Skeleton 행을 그린다. */
+  loading?: DelayedLoading;
+  skeletonRowCount?: number;
 }
 
-export function DataTableBase<TData extends RowData>({ table, className }: DataTableProps<TData>) {
+export function DataTableBase<TData extends RowData>({
+  table,
+  className,
+  loading,
+  skeletonRowCount = 10,
+}: DataTableProps<TData>) {
   const reorder = table.options.meta?.reorder;
   const rowClick = table.options.meta?.rowClick;
+  const rowModelRows = table.getRowModel().rows;
+  const showsSkeleton =
+    (loading?.isVisible ?? false) || ((loading?.isLoading ?? false) && rowModelRows.length === 0);
 
-  const rows = table
-    .getRowModel()
-    .rows.map((row) => (
-      <BodyRow key={row.id} row={row} draggable={reorder !== undefined} rowClick={rowClick} />
-    ));
+  const rows = rowModelRows.map((row) => (
+    <BodyRow key={row.id} row={row} draggable={reorder !== undefined} rowClick={rowClick} />
+  ));
 
   return (
     <DataTableRoot className={className}>
@@ -136,11 +150,23 @@ export function DataTableBase<TData extends RowData>({ table, className }: DataT
           .getHeaderGroups()
           .at(-1)
           ?.headers.map((header) => (
-            <HeaderCell key={header.id} header={header} />
+            <HeaderCell key={header.id} header={header} loading={showsSkeleton} />
           ))}
       </DataTableHeader>
       <DataTableBody>
-        {reorder ? <DataTableReorderProvider table={table}>{rows}</DataTableReorderProvider> : rows}
+        {showsSkeleton ? (
+          Array.from({ length: skeletonRowCount }, (_, index) => (
+            <SkeletonRow
+              key={index}
+              columns={table.getAllLeafColumns()}
+              visible={loading?.isVisible ?? false}
+            />
+          ))
+        ) : reorder ? (
+          <DataTableReorderProvider table={table}>{rows}</DataTableReorderProvider>
+        ) : (
+          rows
+        )}
       </DataTableBody>
     </DataTableRoot>
   );
