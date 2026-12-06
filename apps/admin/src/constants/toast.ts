@@ -44,6 +44,11 @@ export const TOAST_CONTENT = {
     variant: "destructive",
     title: "본인 계정은 비활성화할 수 없어요",
   },
+  loadRecruitsFailed: {
+    variant: "destructive",
+    title: "공고 목록을 불러오지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
   loadAccountsFailed: {
     variant: "destructive",
     title: "계정 목록을 불러오지 못했어요",

@@ -12,6 +12,7 @@ import { RecruitCard } from "@/components/apply/recruit-card/RecruitCard";
 import { LoadErrorState } from "@/components/common/load-error-state/LoadErrorState";
 import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
 import { PAGE_TITLE } from "@/constants/pageTitle";
+import { TOAST_CONTENT } from "@/constants/toast";
 
 interface RecruitTab {
   type: RecruitType;
@@ -90,6 +91,7 @@ export default function SubmittedAppliesPage() {
   const { data, isError, isPending, isPlaceholderData, refetch } = useQuery({
     ...recruitQueries.applyManagementRecruits(query),
     placeholderData: keepPreviousData,
+    meta: { refetchErrorToast: TOAST_CONTENT.loadRecruitsFailed },
   });
   const listRef = useRef<HTMLDivElement>(null);
 
@@ -141,7 +143,7 @@ export default function SubmittedAppliesPage() {
           <RecruitList
             recruits={data?.recruits.content ?? []}
             isLoading={isPending || isPlaceholderData}
-            isError={isError}
+            isError={isError && !data}
             onRetry={() => {
               listRef.current?.focus();
               void refetch();
