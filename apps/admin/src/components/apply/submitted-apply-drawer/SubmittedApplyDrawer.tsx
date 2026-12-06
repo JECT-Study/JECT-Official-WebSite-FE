@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { hasErrorCode } from "@ject/api-client";
 import { showDialog } from "@ject/ui/dialog";
-import { EmptyState } from "@jects/jds";
+import { EmptyState, Spinner } from "@jects/jds";
 import { useQuery } from "@tanstack/react-query";
 import { FormProvider, useForm } from "react-hook-form";
 
@@ -14,6 +14,8 @@ import { DIALOG_CONTENT } from "@/constants/dialog";
 import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
 import { useDeleteApplyMutation } from "@/hooks/apply/useDeleteApplyMutation";
 import { useEditApplyMutation } from "@/hooks/apply/useEditApplyMutation";
+import { useDelayedLoading } from "@/hooks/useDelayedLoading";
+import { cn } from "@/utils/cn";
 
 import { AnswerFields } from "./AnswerFields";
 import { BasicInfoFields } from "./BasicInfoFields";
@@ -31,9 +33,7 @@ interface FallbackStateProps {
 }
 
 function FallbackState({ error, onRetry }: FallbackStateProps) {
-  if (!error) {
-    return <EmptyState header="지원서 정보를 불러오는 중입니다" body="잠시만 기다려주세요." />;
-  }
+  if (!error) return null;
   if (hasErrorCode(error, "APPLY-1")) {
     return <EmptyState {...EMPTY_STATE_CONTENT.applyDeleted} />;
   }
@@ -49,6 +49,7 @@ interface SubmittedApplyDrawerProps {
 export function SubmittedApplyDrawer({ applyId, open, onClose }: SubmittedApplyDrawerProps) {
   const [isEditing, setIsEditing] = useState(false);
   const { data, error, refetch } = useQuery({ ...applyQueries.detail(applyId), enabled: open });
+  const detailLoading = useDelayedLoading(open && !data && !error);
   const isDeleted = hasErrorCode(error, "APPLY-1");
   const form = useForm<SubmittedApplyFormValues>({
     resolver: zodResolver(submittedApplyFormSchema),
@@ -133,7 +134,7 @@ export function SubmittedApplyDrawer({ applyId, open, onClose }: SubmittedApplyD
           />
         ) : (
           <ViewingActions
-            disabled={!data || isDeleted || isDeleting}
+            disabled={!data || detailLoading.isLoading || isDeleted || isDeleting}
             editButtonRef={editButtonRef}
             onEdit={() => setIsEditing(true)}
             onDelete={openDeleteDialog}
@@ -142,7 +143,7 @@ export function SubmittedApplyDrawer({ applyId, open, onClose }: SubmittedApplyD
       }
     >
       {/* 재조회만 실패했다면 이전 데이터를 계속 보여 주되, 삭제된 지원서는 삭제 안내를 보여 준다. */}
-      {data && !isDeleted ? (
+      {data && !isDeleted && !detailLoading.isLoading ? (
         <FormProvider {...form}>
           <form>
             <fieldset disabled={isSaving} className="min-w-0">
@@ -155,6 +156,10 @@ export function SubmittedApplyDrawer({ applyId, open, onClose }: SubmittedApplyD
             </fieldset>
           </form>
         </FormProvider>
+      ) : detailLoading.isLoading ? (
+        <div className="flex h-full items-center justify-center">
+          <Spinner size="xl" className={cn(!detailLoading.isVisible && "invisible")} />
+        </div>
       ) : (
         <div className="px-margin-lg pt-24 tablet:pt-32">
           <FallbackState error={error} onRetry={() => void refetch()} />

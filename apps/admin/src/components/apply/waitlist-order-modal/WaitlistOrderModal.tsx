@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { hasErrorCode } from "@ject/api-client";
 import { showDialog } from "@ject/ui/dialog";
-import { BlockButton, EmptyState, IconButton } from "@jects/jds";
+import { BlockButton, EmptyState, IconButton, Spinner } from "@jects/jds";
 import { useQuery } from "@tanstack/react-query";
 import { Dialog } from "radix-ui";
 
@@ -12,7 +12,9 @@ import { LoadErrorState } from "@/components/common/load-error-state/LoadErrorSt
 import { DIALOG_CONTENT } from "@/constants/dialog";
 import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
 import { useEditWaitlistOrderMutation } from "@/hooks/apply/useEditWaitlistOrderMutation";
+import { useDelayedLoading } from "@/hooks/useDelayedLoading";
 import { useDialogOpenerFocus } from "@/hooks/useDialogOpenerFocus";
+import { cn } from "@/utils/cn";
 
 import { WaitlistOrderTable } from "./WaitlistOrderTable";
 
@@ -35,13 +37,7 @@ function FallbackState({ isEmpty, error, onRetry }: FallbackStateProps) {
       />
     );
   }
-  return (
-    <EmptyState
-      className="w-full"
-      header="예비 합격자 목록을 불러오는 중이에요"
-      body="잠시만 기다려주세요."
-    />
-  );
+  return null;
 }
 
 interface WaitlistOrderModalProps {
@@ -59,6 +55,7 @@ export function WaitlistOrderModal({ recruitId, open, onClose }: WaitlistOrderMo
   // 드래그하기 전에는 조회 결과를, 드래그한 뒤에는 바꾼 순서를 보여 준다.
   const [reorderedOrders, setReorderedOrders] = useState<WaitlistOrder[] | null>(null);
   const orders = reorderedOrders ?? data?.content ?? [];
+  const ordersLoading = useDelayedLoading(open && !data && !error);
   const isOrderChanged = orders.some(
     ({ applyId }, index) => applyId !== data?.content[index]?.applyId
   );
@@ -107,7 +104,7 @@ export function WaitlistOrderModal({ recruitId, open, onClose }: WaitlistOrderMo
                 예비번호 리스트 조정
               </Dialog.Title>
               <span className="text-label-sm font-label-normal text-object-bold">
-                {data ? `${data.totalCount}개의 항목` : null}
+                {data && !ordersLoading.isLoading ? `${data.totalCount}개의 항목` : null}
               </span>
             </div>
             <Dialog.Close asChild>
@@ -118,7 +115,7 @@ export function WaitlistOrderModal({ recruitId, open, onClose }: WaitlistOrderMo
             드래그로 예비번호 순서를 변경할 수 있어요.
           </Dialog.Description>
           <div className="flex min-h-0 flex-1 flex-col items-center gap-16 px-margin-xl pt-8 pb-24">
-            {orders.length > 0 ? (
+            {orders.length > 0 && !ordersLoading.isLoading ? (
               <>
                 <WaitlistOrderTable
                   className="min-h-0 w-full flex-1"
@@ -145,6 +142,10 @@ export function WaitlistOrderModal({ recruitId, open, onClose }: WaitlistOrderMo
                   </BlockButton>
                 </div>
               </>
+            ) : ordersLoading.isLoading ? (
+              <div className="flex flex-1 items-center">
+                <Spinner size="xl" className={cn(!ordersLoading.isVisible && "invisible")} />
+              </div>
             ) : (
               <FallbackState
                 isEmpty={data !== undefined}
