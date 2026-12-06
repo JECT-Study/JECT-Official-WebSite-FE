@@ -1,3 +1,5 @@
+import { useRef } from "react";
+
 import { EmptyState, Tabs } from "@jects/jds";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "react-router-dom";
@@ -7,7 +9,10 @@ import type { ApplyManagementRecruit } from "@/apis/recruit/schemas";
 import type { JobFamily, RecruitType } from "@/apis/schemas";
 import { JobFamilyFilterButton } from "@/components/apply/job-family-filter/JobFamilyFilterButton";
 import { RecruitCard } from "@/components/apply/recruit-card/RecruitCard";
+import { LoadErrorState } from "@/components/common/load-error-state/LoadErrorState";
+import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
 import { PAGE_TITLE } from "@/constants/pageTitle";
+import { TOAST_CONTENT } from "@/constants/toast";
 
 interface RecruitTab {
   type: RecruitType;
@@ -47,26 +52,20 @@ interface RecruitListProps {
   recruits: ApplyManagementRecruit[];
   isLoading: boolean;
   isError: boolean;
+  onRetry: () => void;
 }
 
-function RecruitList({ recruits, isLoading, isError }: RecruitListProps) {
+function RecruitList({ recruits, isLoading, isError, onRetry }: RecruitListProps) {
   if (isLoading) {
     return <EmptyState header="공고 목록을 불러오는 중입니다" body="잠시만 기다려주세요." />;
   }
 
   if (isError) {
-    return (
-      <EmptyState header="공고 목록을 불러오지 못했습니다" body="잠시 후 다시 시도해주세요." />
-    );
+    return <LoadErrorState {...EMPTY_STATE_CONTENT.recruitsLoadFailed} onRetry={onRetry} />;
   }
 
   if (recruits.length === 0) {
-    return (
-      <EmptyState
-        header="현재 등록된 공고가 없습니다"
-        body="새로운 공고가 등록되면 확인할 수 있어요."
-      />
-    );
+    return <EmptyState {...EMPTY_STATE_CONTENT.recruitsEmpty} />;
   }
 
   return recruits.map((recruit) => <RecruitCard key={recruit.recruitId} recruit={recruit} />);
@@ -89,10 +88,12 @@ export default function SubmittedAppliesPage() {
     jobFamilies,
     size: PAGE_SIZE,
   } as const;
-  const { data, isError, isPending, isPlaceholderData } = useQuery({
+  const { data, isError, isPending, isPlaceholderData, refetch } = useQuery({
     ...recruitQueries.applyManagementRecruits(query),
     placeholderData: keepPreviousData,
+    meta: { refetchErrorToast: TOAST_CONTENT.loadRecruitsFailed },
   });
+  const listRef = useRef<HTMLDivElement>(null);
 
   const handleTabChange = (value: string) => {
     setSearchParams({ [SEARCH_PARAM.tab]: toParam(value) }, { replace: true });
@@ -138,11 +139,15 @@ export default function SubmittedAppliesPage() {
             onChange={handleFilterChange}
           />
         </div>
-        <div className="flex flex-col gap-12">
+        <div ref={listRef} tabIndex={-1} className="flex flex-col gap-12 outline-none">
           <RecruitList
             recruits={data?.recruits.content ?? []}
             isLoading={isPending || isPlaceholderData}
-            isError={isError}
+            isError={isError && !data}
+            onRetry={() => {
+              listRef.current?.focus();
+              void refetch();
+            }}
           />
         </div>
       </Tabs.Root>

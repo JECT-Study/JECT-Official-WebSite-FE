@@ -8,7 +8,9 @@ import { Dialog } from "radix-ui";
 
 import { applyQueries } from "@/apis/apply/queries";
 import type { WaitlistOrder } from "@/apis/apply/schemas";
+import { LoadErrorState } from "@/components/common/load-error-state/LoadErrorState";
 import { DIALOG_CONTENT } from "@/constants/dialog";
+import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
 import { useEditWaitlistOrderMutation } from "@/hooks/apply/useEditWaitlistOrderMutation";
 import { useDialogOpenerFocus } from "@/hooks/useDialogOpenerFocus";
 
@@ -22,21 +24,14 @@ interface FallbackStateProps {
 
 function FallbackState({ isEmpty, error, onRetry }: FallbackStateProps) {
   if (isEmpty) {
-    return (
-      <EmptyState
-        className="w-full"
-        header="예비 합격자가 없어요"
-        body="지원자를 예비 합격으로 변경하면 이곳에 표시돼요."
-      />
-    );
+    return <EmptyState className="w-full" {...EMPTY_STATE_CONTENT.waitlistOrdersEmpty} />;
   }
   if (error) {
     return (
-      <EmptyState
+      <LoadErrorState
         className="w-full"
-        header="예비 합격자 목록을 불러오지 못했어요"
-        body="잠시 후 다시 시도해주세요."
-        primaryAction={{ children: "다시 시도", onClick: onRetry }}
+        {...EMPTY_STATE_CONTENT.waitlistOrdersLoadFailed}
+        onRetry={onRetry}
       />
     );
   }

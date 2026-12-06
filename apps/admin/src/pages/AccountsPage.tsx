@@ -26,6 +26,7 @@ import type {
 import { useFilterSearchParams } from "@/components/common/filter/useFilterSearchParams";
 import { ListToolbar } from "@/components/common/list-toolbar/ListToolbar";
 import { SelectionCount } from "@/components/common/list-toolbar/SelectionCount";
+import { LoadErrorState } from "@/components/common/load-error-state/LoadErrorState";
 import { PageSection } from "@/components/layout/PageSection";
 import {
   ACCOUNT_ROLE_LABELS,
@@ -35,7 +36,9 @@ import {
   type AccountRole,
 } from "@/constants/account";
 import { DIALOG_CONTENT } from "@/constants/dialog";
+import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
 import { PAGE_TITLE } from "@/constants/pageTitle";
+import { TOAST_CONTENT } from "@/constants/toast";
 import { useDeactivateAccountsMutation } from "@/hooks/account/useDeactivateAccountsMutation";
 import { useAuthStore } from "@/stores/authStore";
 
@@ -133,9 +136,10 @@ export default function AccountsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const page = parsePageParam(searchParams.get(PAGE_PARAM));
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
-  const { data, error, isPending, isError, isPlaceholderData, refetch } = useQuery({
+  const { data, error, isError, isPlaceholderData, refetch } = useQuery({
     ...accountQueries.list({ ...toAccountListFilter(filterValues), page }),
     placeholderData: keepPreviousData,
+    meta: { refetchErrorToast: TOAST_CONTENT.loadAccountsFailed },
   });
   const { mutateAsync: deactivateAccounts } = useDeactivateAccountsMutation();
   const isDeactivating = useIsMutating({ mutationKey: accountMutationKeys.deactivate() }) > 0;
@@ -177,6 +181,16 @@ export default function AccountsPage() {
         }),
       fallbackFocusRef: listRef,
     });
+  };
+
+  const handleRetry = () => {
+    listRef.current?.focus();
+    void refetch();
+  };
+
+  const handleFirstPage = () => {
+    listRef.current?.focus();
+    setPage(0);
   };
 
   const handleAddAccount = () => {
@@ -240,19 +254,21 @@ export default function AccountsPage() {
         </ListToolbar>
         <div ref={listRef} tabIndex={-1} className="flex flex-col gap-16 outline-none">
           {isForbidden ? (
-            <EmptyState body="계정 목록을 조회할 권한이 없습니다." />
-          ) : isError ? (
-            <EmptyState
-              body="목록을 불러오지 못했습니다."
-              primaryAction={{ children: "다시 시도", onClick: () => void refetch() }}
-              secondaryAction={
-                isFirstPage
-                  ? undefined
-                  : { children: "첫 페이지로 이동", onClick: () => setPage(0) }
-              }
-            />
-          ) : isPending ? null : isEmpty ? (
-            <EmptyState body="조건에 맞는 계정이 없습니다." />
+            <EmptyState {...EMPTY_STATE_CONTENT.accountsForbidden} />
+          ) : !data ? (
+            isError && (
+              <LoadErrorState
+                {...EMPTY_STATE_CONTENT.accountsLoadFailed}
+                onRetry={handleRetry}
+                secondaryAction={
+                  isFirstPage
+                    ? undefined
+                    : { children: "첫 페이지로 이동", onClick: handleFirstPage }
+                }
+              />
+            )
+          ) : isEmpty ? (
+            <EmptyState {...EMPTY_STATE_CONTENT.accountsEmpty} />
           ) : (
             <>
               <DataTable table={table} />

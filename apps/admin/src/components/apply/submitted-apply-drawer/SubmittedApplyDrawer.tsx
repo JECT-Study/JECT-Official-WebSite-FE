@@ -9,7 +9,9 @@ import { FormProvider, useForm } from "react-hook-form";
 
 import { applyQueries } from "@/apis/apply/queries";
 import { Drawer } from "@/components/common/drawer/Drawer";
+import { LoadErrorState } from "@/components/common/load-error-state/LoadErrorState";
 import { DIALOG_CONTENT } from "@/constants/dialog";
+import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
 import { useDeleteApplyMutation } from "@/hooks/apply/useDeleteApplyMutation";
 import { useEditApplyMutation } from "@/hooks/apply/useEditApplyMutation";
 
@@ -33,17 +35,9 @@ function FallbackState({ error, onRetry }: FallbackStateProps) {
     return <EmptyState header="지원서 정보를 불러오는 중입니다" body="잠시만 기다려주세요." />;
   }
   if (hasErrorCode(error, "APPLY-1")) {
-    return (
-      <EmptyState header="이미 삭제된 지원서입니다" body="목록에서 다른 지원서를 선택해주세요." />
-    );
+    return <EmptyState {...EMPTY_STATE_CONTENT.applyDeleted} />;
   }
-  return (
-    <EmptyState
-      header="지원서를 불러오지 못했습니다"
-      body="잠시 후 다시 시도해주세요."
-      primaryAction={{ children: "다시 시도", onClick: onRetry }}
-    />
-  );
+  return <LoadErrorState {...EMPTY_STATE_CONTENT.applyLoadFailed} onRetry={onRetry} />;
 }
 
 interface SubmittedApplyDrawerProps {
