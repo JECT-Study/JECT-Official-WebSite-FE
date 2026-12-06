@@ -128,7 +128,9 @@ export default function SubmittedAppliesPage() {
       <title>{PAGE_TITLE.submittedApplies}</title>
       <div className="flex items-center gap-16 px-margin-lg py-12 desktop:px-margin-xl">
         <h2 className="text-title-2 font-title-subtle text-object-boldest">공고 목록</h2>
-        <p className="text-label-md font-label-normal text-object-bold">{totalCount}개의 항목</p>
+        {data && (
+          <p className="text-label-md font-label-normal text-object-bold">{totalCount}개의 항목</p>
+        )}
       </div>
       <Tabs.Root
         value={selectedTab.type}
@@ -138,7 +140,7 @@ export default function SubmittedAppliesPage() {
         <Tabs.List className="border-b-0">
           {RECRUIT_TABS.map(({ type, label }) => (
             <Tabs.Trigger key={type} value={type}>
-              {label} {getRecruitTypeCount(type)}
+              {label} {data && getRecruitTypeCount(type)}
             </Tabs.Trigger>
           ))}
         </Tabs.List>
