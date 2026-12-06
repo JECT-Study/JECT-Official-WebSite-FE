@@ -16,7 +16,7 @@ export const queryClient = new QueryClient({
   queryCache: new QueryCache({
     onError: (_error, query) => {
       const toast = query.meta?.refetchErrorToast;
-      if (toast && query.state.data !== undefined) showToast(toast);
+      if (toast && query.state.data !== undefined && query.isActive()) showToast(toast);
     },
   }),
   defaultOptions: {
