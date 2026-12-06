@@ -93,7 +93,9 @@ export function SubmittedAppliesTable({
     columns: isMobile ? mobileColumns : columns,
     getRowId: getApplyRowId,
     // 좁은 화면에서는 선택을 유지한 채 체크박스 열만 숨긴다.
-    selection: isDesktop ? { rowSelection, onRowSelectionChange } : undefined,
+    selection: isDesktop
+      ? { rowSelection, onRowSelectionChange, canSelect: () => !loading.isLoading }
+      : undefined,
     rowClick: { onRowClick },
   });
 
