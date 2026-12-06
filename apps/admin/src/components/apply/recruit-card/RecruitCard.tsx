@@ -1,9 +1,10 @@
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
-import { Card, ContentBadge, Divider } from "@jects/jds";
+import { Card, ContentBadge, Divider, Skeleton } from "@jects/jds";
 import { Link } from "react-router-dom";
 
 import type { ApplyManagementRecruit } from "@/apis/recruit/schemas";
+import { TextSkeleton } from "@/components/common/text-skeleton/TextSkeleton";
 import { JOB_FAMILY_BADGES } from "@/constants/jobFamily";
 import { routeTo } from "@/constants/routes";
 import { parseDate, parseKstDate } from "@/utils/date";
@@ -14,10 +15,6 @@ interface RouterLinkProps extends Omit<ComponentPropsWithoutRef<"a">, "href"> {
 
 function RouterLink({ href, ...props }: RouterLinkProps) {
   return <Link to={href} {...props} />;
-}
-
-interface RecruitCardProps {
-  recruit: ApplyManagementRecruit;
 }
 
 function formatPeriod(startDate: string, endDate: string): string {
@@ -53,39 +50,41 @@ function getFallbackTitle({
   return `${prefix} ${JOB_FAMILY_BADGES[jobFamily].label} 모집`;
 }
 
-export function RecruitCard({ recruit }: RecruitCardProps) {
-  const {
-    recruitId,
-    title,
-    jobFamily,
-    startDate,
-    endDate,
-    submittedApplyCount,
-    passedCount,
-    failedCount,
-    waitlistedCount,
-  } = recruit;
+interface RecruitCardLayoutProps {
+  title: ReactNode;
+  badges: ReactNode;
+  period: ReactNode;
+  applyCount: ReactNode;
+  results: ReactNode;
+  href?: string;
+}
+
+function RecruitCardLayout({
+  title,
+  badges,
+  period,
+  applyCount,
+  results,
+  href,
+}: RecruitCardLayoutProps) {
   const metaItems = [
-    { label: "모집 기간", value: formatPeriod(startDate, endDate) },
-    { label: "지원서", value: submittedApplyCount },
-    { label: "합/불/예비", value: `${passedCount}/${failedCount}/${waitlistedCount}` },
+    { label: "모집 기간", value: period },
+    { label: "지원서", value: applyCount },
+    { label: "합/불/예비", value: results },
   ];
 
   return (
-    <Card.Root variant="plate" interactive className="overflow-hidden">
+    <Card.Root
+      variant="plate"
+      interactive={href !== undefined}
+      aria-hidden={href ? undefined : true}
+      className="overflow-hidden"
+    >
       <div className="flex flex-col gap-12 border-b border-stroke-subtle p-margin-sm">
         <Card.Title className="text-title-1 font-title-subtle break-keep whitespace-normal">
-          {/* 제목이 없는 공고는 제목이 있는 공고와 같은 형식으로 만들어 표시한다. */}
-          {title ?? getFallbackTitle(recruit)}
+          {title}
         </Card.Title>
-        <div className="flex flex-wrap items-center gap-8">
-          <ContentBadge variant={JOB_FAMILY_BADGES[jobFamily].color} badgeStyle="alpha" size="xs">
-            {JOB_FAMILY_BADGES[jobFamily].label}
-          </ContentBadge>
-          <ContentBadge hierarchy="tertiary" badgeStyle="alpha" size="xs">
-            {getDeadlineLabel(endDate)}
-          </ContentBadge>
-        </div>
+        <div className="flex flex-wrap items-center gap-8">{badges}</div>
       </div>
       <div className="flex flex-col gap-x-24 gap-y-8 bg-surface-standard px-margin-sm pt-margin-xs pb-margin-sm desktop:flex-row desktop:flex-wrap">
         {metaItems.map(({ label, value }) => (
@@ -98,7 +97,62 @@ export function RecruitCard({ recruit }: RecruitCardProps) {
           </div>
         ))}
       </div>
-      <Card.Overlay href={routeTo.submittedRecruitApplies(recruitId)} linkAs={RouterLink} />
+      {href && <Card.Overlay href={href} linkAs={RouterLink} />}
     </Card.Root>
+  );
+}
+
+interface RecruitCardProps {
+  recruit: ApplyManagementRecruit;
+}
+
+export function RecruitCard({ recruit }: RecruitCardProps) {
+  const {
+    recruitId,
+    title,
+    jobFamily,
+    startDate,
+    endDate,
+    submittedApplyCount,
+    passedCount,
+    failedCount,
+    waitlistedCount,
+  } = recruit;
+
+  return (
+    <RecruitCardLayout
+      title={title ?? getFallbackTitle(recruit)}
+      badges={
+        <>
+          <ContentBadge variant={JOB_FAMILY_BADGES[jobFamily].color} badgeStyle="alpha" size="xs">
+            {JOB_FAMILY_BADGES[jobFamily].label}
+          </ContentBadge>
+          <ContentBadge hierarchy="tertiary" badgeStyle="alpha" size="xs">
+            {getDeadlineLabel(endDate)}
+          </ContentBadge>
+        </>
+      }
+      period={formatPeriod(startDate, endDate)}
+      applyCount={submittedApplyCount}
+      results={`${passedCount}/${failedCount}/${waitlistedCount}`}
+      href={routeTo.submittedRecruitApplies(recruitId)}
+    />
+  );
+}
+
+export function RecruitCardSkeleton() {
+  return (
+    <RecruitCardLayout
+      title={<TextSkeleton width={280} />}
+      badges={
+        <>
+          <Skeleton width={86} height={18} radius="4" />
+          <Skeleton width={55} height={18} radius="4" />
+        </>
+      }
+      period={<TextSkeleton width={104} />}
+      applyCount={<TextSkeleton width={16} />}
+      results={<TextSkeleton width={40} />}
+    />
   );
 }
