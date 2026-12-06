@@ -96,7 +96,7 @@ export function WaitlistOrderModal({ recruitId, open, onClose }: WaitlistOrderMo
         <Dialog.Content
           onInteractOutside={(event) => event.preventDefault()}
           {...openerFocus}
-          className="sheet-curtain fixed top-1/2 left-1/2 z-raised flex max-h-[min(720px,calc(100dvh-2rem))] w-[696px] max-w-[calc(100%-2rem)] -translate-1/2 flex-col rounded-12 bg-surface-static-shallow"
+          className="sheet-curtain fixed top-1/2 left-1/2 z-raised flex h-[min(720px,calc(100dvh-2rem))] w-[696px] max-w-[calc(100%-2rem)] -translate-1/2 flex-col rounded-12 bg-surface-static-shallow"
         >
           <div className="flex items-center gap-16 px-margin-xl pt-24 pb-8">
             <div className="flex min-w-0 flex-1 items-center gap-12">
@@ -118,11 +118,11 @@ export function WaitlistOrderModal({ recruitId, open, onClose }: WaitlistOrderMo
             {orders.length > 0 && !ordersLoading.isLoading ? (
               <>
                 <WaitlistOrderTable
-                  className="min-h-0 w-full flex-1"
+                  className="min-h-0 w-full"
                   orders={orders}
                   onReorder={(updater) => !isSaving && setReorderedOrders(updater(orders))}
                 />
-                <div className="flex gap-16">
+                <div className="mt-auto flex gap-16">
                   <Dialog.Close asChild>
                     <BlockButton
                       hierarchy="secondary"
@@ -147,11 +147,13 @@ export function WaitlistOrderModal({ recruitId, open, onClose }: WaitlistOrderMo
                 <Spinner size="xl" className={cn(!ordersLoading.isVisible && "invisible")} />
               </div>
             ) : (
-              <FallbackState
-                isEmpty={data !== undefined}
-                error={error}
-                onRetry={() => void refetch()}
-              />
+              <div className="flex w-full flex-1 items-center">
+                <FallbackState
+                  isEmpty={data !== undefined}
+                  error={error}
+                  onRetry={() => void refetch()}
+                />
+              </div>
             )}
           </div>
         </Dialog.Content>
