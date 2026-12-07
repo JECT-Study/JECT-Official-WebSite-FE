@@ -1408,25 +1408,58 @@
           {
             "name": "category",
             "in": "query",
+            "description": "구분(복수 선택)",
             "required": false,
             "schema": {
-              "$ref": "#/components/schemas/MailScenarioCategory"
+              "maxItems": 2147483647,
+              "minItems": 1,
+              "uniqueItems": true,
+              "type": "array",
+              "description": "구분(복수 선택)",
+              "items": {
+                "$ref": "#/components/schemas/MailScenarioCategory"
+              }
             }
           },
           {
             "name": "type",
             "in": "query",
+            "description": "타입(복수 선택)",
             "required": false,
             "schema": {
-              "$ref": "#/components/schemas/MailScenarioType"
+              "maxItems": 2147483647,
+              "minItems": 1,
+              "uniqueItems": true,
+              "type": "array",
+              "description": "타입(복수 선택)",
+              "items": {
+                "$ref": "#/components/schemas/MailScenarioType"
+              }
             }
           },
           {
-            "name": "pageable",
+            "name": "cursor",
             "in": "query",
-            "required": true,
+            "description": "이전 페이지의 마지막 메일 템플릿 ID",
+            "required": false,
             "schema": {
-              "$ref": "#/components/schemas/Pageable"
+              "type": "integer",
+              "description": "이전 페이지의 마지막 메일 템플릿 ID",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "조회 개수",
+            "required": false,
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "description": "조회 개수",
+              "format": "int32",
+              "default": 30
             }
           }
         ],
@@ -1449,7 +1482,7 @@
                       "example": "SUCCESS"
                     },
                     "data": {
-                      "$ref": "#/components/schemas/PageMailScenarioResponse"
+                      "$ref": "#/components/schemas/CursorPageResponseMailScenarioResponse"
                     },
                     "timestamp": {
                       "type": "string",
@@ -1524,7 +1557,7 @@
           "AdminMailScenario"
         ],
         "summary": "메일 미리보기",
-        "description": "지원자와 입력 변수 기준으로 메일 제목과 본문을 미리 확인합니다.",
+        "description": "지원자 정보로 변수를 치환한 메일 제목과 본문을 확인합니다.",
         "operationId": "preview",
         "requestBody": {
           "content": {
@@ -1584,26 +1617,46 @@
           {
             "name": "recruitId",
             "in": "query",
+            "description": "모집 공고 ID",
             "required": false,
             "schema": {
               "type": "integer",
+              "description": "모집 공고 ID",
               "format": "int64"
             }
           },
           {
             "name": "status",
             "in": "query",
+            "description": "발송 상태",
             "required": false,
             "schema": {
               "$ref": "#/components/schemas/MailDispatchJobStatus"
             }
           },
           {
-            "name": "pageable",
+            "name": "cursor",
             "in": "query",
-            "required": true,
+            "description": "이전 페이지의 마지막 발송 작업 ID",
+            "required": false,
             "schema": {
-              "$ref": "#/components/schemas/Pageable"
+              "type": "integer",
+              "description": "이전 페이지의 마지막 발송 작업 ID",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "조회 개수",
+            "required": false,
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "description": "조회 개수",
+              "format": "int32",
+              "default": 30
             }
           }
         ],
@@ -1626,7 +1679,7 @@
                       "example": "SUCCESS"
                     },
                     "data": {
-                      "$ref": "#/components/schemas/PageMailDispatchJobResponse"
+                      "$ref": "#/components/schemas/CursorPageResponseMailDispatchJobResponse"
                     },
                     "timestamp": {
                       "type": "string",
@@ -1946,9 +1999,11 @@
           {
             "name": "roles",
             "in": "query",
+            "description": "계정 유형(복수 선택)",
             "required": false,
             "schema": {
               "type": "array",
+              "description": "계정 유형(복수 선택)",
               "items": {
                 "$ref": "#/components/schemas/Role"
               }
@@ -1957,20 +2012,39 @@
           {
             "name": "statuses",
             "in": "query",
+            "description": "계정 상태(복수 선택)",
             "required": false,
             "schema": {
               "type": "array",
+              "description": "계정 상태(복수 선택)",
               "items": {
                 "$ref": "#/components/schemas/MemberStatus"
               }
             }
           },
           {
-            "name": "pageable",
+            "name": "cursor",
             "in": "query",
-            "required": true,
+            "description": "이전 페이지의 마지막 관리자 계정 ID",
+            "required": false,
             "schema": {
-              "$ref": "#/components/schemas/Pageable"
+              "type": "integer",
+              "description": "이전 페이지의 마지막 관리자 계정 ID",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "description": "조회 개수",
+            "required": false,
+            "schema": {
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer",
+              "description": "조회 개수",
+              "format": "int32",
+              "default": 30
             }
           }
         ],
@@ -1993,7 +2067,7 @@
                       "example": "SUCCESS"
                     },
                     "data": {
-                      "$ref": "#/components/schemas/PageAdminAccountResponse"
+                      "$ref": "#/components/schemas/CursorPageResponseAdminAccountResponse"
                     },
                     "timestamp": {
                       "type": "string",
@@ -3338,7 +3412,7 @@
           "AdminMailScenario"
         ],
         "summary": "시나리오 변수 목록 조회",
-        "description": "시나리오 ID로 템플릿 변수 목록(공통/개인)을 조회합니다.",
+        "description": "시나리오에서 사용할 시스템 변수 목록을 조회합니다.",
         "operationId": "getVariablesByScenario",
         "parameters": [
           {
@@ -3917,31 +3991,6 @@
           }
         }
       },
-      "CustomVariableRequest": {
-        "required": [
-          "inputType",
-          "key",
-          "label"
-        ],
-        "type": "object",
-        "properties": {
-          "key": {
-            "type": "string"
-          },
-          "label": {
-            "type": "string"
-          },
-          "inputType": {
-            "$ref": "#/components/schemas/VariableInputType"
-          },
-          "required": {
-            "type": "boolean"
-          },
-          "description": {
-            "type": "string"
-          }
-        }
-      },
       "MailScenarioCategory": {
         "type": "string",
         "enum": [
@@ -3956,7 +4005,6 @@
           "active",
           "bodyTemplate",
           "category",
-          "customVariables",
           "name",
           "scenarioCode",
           "subjectTemplate",
@@ -3985,12 +4033,6 @@
           },
           "active": {
             "type": "boolean"
-          },
-          "customVariables": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CustomVariableRequest"
-            }
           }
         }
       },
@@ -4004,51 +4046,12 @@
           "ETC"
         ]
       },
-      "VariableInputType": {
-        "type": "string",
-        "enum": [
-          "TEXT",
-          "URL",
-          "EMAIL",
-          "PHONE",
-          "DATE_TIME"
-        ]
-      },
-      "CustomVariableResponse": {
-        "required": [
-          "description",
-          "inputType",
-          "key",
-          "label",
-          "required"
-        ],
-        "type": "object",
-        "properties": {
-          "key": {
-            "type": "string"
-          },
-          "label": {
-            "type": "string"
-          },
-          "inputType": {
-            "type": "string"
-          },
-          "required": {
-            "type": "boolean"
-          },
-          "description": {
-            "type": "string",
-            "nullable": true
-          }
-        }
-      },
       "MailScenarioResponse": {
         "required": [
           "active",
           "bodyTemplate",
           "category",
           "createdAt",
-          "customVariables",
           "id",
           "name",
           "scenarioCode",
@@ -4085,12 +4088,6 @@
           "createdAt": {
             "type": "string",
             "format": "date-time"
-          },
-          "customVariables": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CustomVariableResponse"
-            }
           }
         }
       },
@@ -4623,7 +4620,6 @@
       "PreviewMailRequest": {
         "required": [
           "applyId",
-          "inputVariables",
           "scenarioId"
         ],
         "type": "object",
@@ -4635,12 +4631,6 @@
           "applyId": {
             "type": "integer",
             "format": "int64"
-          },
-          "inputVariables": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "string"
-            }
           }
         }
       },
@@ -4700,12 +4690,6 @@
           },
           "subjectOverride": {
             "type": "string"
-          },
-          "inputVariables": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "string"
-            }
           }
         }
       },
@@ -4795,12 +4779,6 @@
           },
           "subjectOverride": {
             "type": "string"
-          },
-          "inputVariables": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "string"
-            }
           },
           "scheduledAt": {
             "type": "string",
@@ -6258,132 +6236,42 @@
           }
         }
       },
-      "Pageable": {
-        "type": "object",
-        "properties": {
-          "page": {
-            "minimum": 0,
-            "type": "integer",
-            "format": "int32"
-          },
-          "size": {
-            "minimum": 1,
-            "type": "integer",
-            "format": "int32"
-          },
-          "sort": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
-        }
-      },
-      "PageMailScenarioResponse": {
+      "CursorPageResponseMailScenarioResponse": {
         "required": [
           "content",
-          "last",
-          "number",
-          "numberOfElements",
+          "hasNext",
+          "nextCursor",
           "size",
-          "totalElements",
-          "totalPages"
+          "totalCount"
         ],
         "type": "object",
         "properties": {
-          "totalElements": {
-            "type": "integer",
-            "format": "int64",
-            "nullable": false
-          },
-          "totalPages": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": false
-          },
-          "first": {
-            "type": "boolean"
-          },
-          "last": {
-            "type": "boolean",
-            "nullable": false
-          },
-          "size": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": false
-          },
           "content": {
             "type": "array",
-            "nullable": false,
             "items": {
               "$ref": "#/components/schemas/MailScenarioResponse"
             }
           },
-          "number": {
+          "size": {
             "type": "integer",
-            "format": "int32",
-            "nullable": false
+            "format": "int32"
           },
-          "sort": {
-            "$ref": "#/components/schemas/SortObject"
-          },
-          "numberOfElements": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": false
-          },
-          "pageable": {
-            "$ref": "#/components/schemas/PageableObject"
-          },
-          "empty": {
+          "hasNext": {
             "type": "boolean"
-          }
-        }
-      },
-      "PageableObject": {
-        "type": "object",
-        "properties": {
-          "offset": {
+          },
+          "nextCursor": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "totalCount": {
             "type": "integer",
             "format": "int64"
-          },
-          "sort": {
-            "$ref": "#/components/schemas/SortObject"
-          },
-          "paged": {
-            "type": "boolean"
-          },
-          "pageNumber": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "pageSize": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "unpaged": {
-            "type": "boolean"
-          }
-        }
-      },
-      "SortObject": {
-        "type": "object",
-        "properties": {
-          "empty": {
-            "type": "boolean"
-          },
-          "sorted": {
-            "type": "boolean"
-          },
-          "unsorted": {
-            "type": "boolean"
           }
         }
       },
       "MailScenarioVariableResponse": {
         "required": [
-          "customVariables",
           "name",
           "personalVariables",
           "scenarioId"
@@ -6396,12 +6284,6 @@
           },
           "name": {
             "type": "string"
-          },
-          "customVariables": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/CustomVariableResponse"
-            }
           },
           "personalVariables": {
             "type": "array",
@@ -6495,6 +6377,40 @@
           }
         }
       },
+      "CursorPageResponseMailDispatchJobResponse": {
+        "required": [
+          "content",
+          "hasNext",
+          "nextCursor",
+          "size",
+          "totalCount"
+        ],
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MailDispatchJobResponse"
+            }
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "hasNext": {
+            "type": "boolean"
+          },
+          "nextCursor": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
       "MailDispatchJobResponse": {
         "required": [
           "dispatchJobId",
@@ -6579,68 +6495,6 @@
           }
         }
       },
-      "PageMailDispatchJobResponse": {
-        "required": [
-          "content",
-          "last",
-          "number",
-          "numberOfElements",
-          "size",
-          "totalElements",
-          "totalPages"
-        ],
-        "type": "object",
-        "properties": {
-          "totalElements": {
-            "type": "integer",
-            "format": "int64",
-            "nullable": false
-          },
-          "totalPages": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": false
-          },
-          "first": {
-            "type": "boolean"
-          },
-          "last": {
-            "type": "boolean",
-            "nullable": false
-          },
-          "size": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": false
-          },
-          "content": {
-            "type": "array",
-            "nullable": false,
-            "items": {
-              "$ref": "#/components/schemas/MailDispatchJobResponse"
-            }
-          },
-          "number": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": false
-          },
-          "sort": {
-            "$ref": "#/components/schemas/SortObject"
-          },
-          "numberOfElements": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": false
-          },
-          "pageable": {
-            "$ref": "#/components/schemas/PageableObject"
-          },
-          "empty": {
-            "type": "boolean"
-          }
-        }
-      },
       "MailDispatchTargetStatus": {
         "type": "string",
         "enum": [
@@ -6651,6 +6505,27 @@
           "UNKNOWN",
           "EXCLUDED"
         ]
+      },
+      "Pageable": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "minimum": 0,
+            "type": "integer",
+            "format": "int32"
+          },
+          "size": {
+            "minimum": 1,
+            "type": "integer",
+            "format": "int32"
+          },
+          "sort": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
       },
       "MailDispatchTargetResponse": {
         "required": [
@@ -6770,6 +6645,46 @@
             "$ref": "#/components/schemas/PageableObject"
           },
           "empty": {
+            "type": "boolean"
+          }
+        }
+      },
+      "PageableObject": {
+        "type": "object",
+        "properties": {
+          "offset": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "sort": {
+            "$ref": "#/components/schemas/SortObject"
+          },
+          "paged": {
+            "type": "boolean"
+          },
+          "pageNumber": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pageSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "unpaged": {
+            "type": "boolean"
+          }
+        }
+      },
+      "SortObject": {
+        "type": "object",
+        "properties": {
+          "empty": {
+            "type": "boolean"
+          },
+          "sorted": {
+            "type": "boolean"
+          },
+          "unsorted": {
             "type": "boolean"
           }
         }
@@ -7213,6 +7128,7 @@
       },
       "MemberStatus": {
         "type": "string",
+        "description": "계정 상태(복수 선택)",
         "enum": [
           "ACTIVE",
           "LOCKED"
@@ -7247,65 +7163,37 @@
           }
         }
       },
-      "PageAdminAccountResponse": {
+      "CursorPageResponseAdminAccountResponse": {
         "required": [
           "content",
-          "last",
-          "number",
-          "numberOfElements",
+          "hasNext",
+          "nextCursor",
           "size",
-          "totalElements",
-          "totalPages"
+          "totalCount"
         ],
         "type": "object",
         "properties": {
-          "totalElements": {
-            "type": "integer",
-            "format": "int64",
-            "nullable": false
-          },
-          "totalPages": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": false
-          },
-          "first": {
-            "type": "boolean"
-          },
-          "last": {
-            "type": "boolean",
-            "nullable": false
-          },
-          "size": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": false
-          },
           "content": {
             "type": "array",
-            "nullable": false,
             "items": {
               "$ref": "#/components/schemas/AdminAccountResponse"
             }
           },
-          "number": {
+          "size": {
             "type": "integer",
-            "format": "int32",
-            "nullable": false
+            "format": "int32"
           },
-          "sort": {
-            "$ref": "#/components/schemas/SortObject"
-          },
-          "numberOfElements": {
-            "type": "integer",
-            "format": "int32",
-            "nullable": false
-          },
-          "pageable": {
-            "$ref": "#/components/schemas/PageableObject"
-          },
-          "empty": {
+          "hasNext": {
             "type": "boolean"
+          },
+          "nextCursor": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "totalCount": {
+            "type": "integer",
+            "format": "int64"
           }
         }
       },
