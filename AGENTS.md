@@ -23,7 +23,8 @@ packages/
 ├── config/         ESLint, tsconfig 베이스
 ├── api-client/     openapi-fetch 기반 API 클라이언트
 ├── api-types/      OpenAPI 스펙에서 생성한 타입
-└── styles/         JDS 스타일 진입점과 Tailwind 테마 매핑
+├── styles/         JDS 스타일 진입점과 Tailwind 테마 매핑
+└── ui/             JDS 기반 두 앱의 공용 UI
 ```
 
 디자인 시스템은 `@jects/jds` npm 패키지로 설치해 사용합니다. 컴포넌트는 앱에서 직접
@@ -70,6 +71,9 @@ pnpm e2e --filter=@ject/www
   정의하는 파일은 PascalCase로 작성합니다. 특정 컴포넌트에 속한 부수 파일은 대표 export
   이름을 파일 이름으로 사용합니다. 타입이나 zod 스키마만 모은 파일은 `types.ts`, `schemas.ts`로
   작성합니다.
+- **export 방식**: named export를 사용합니다. default export는 페이지 컴포넌트와 앱의 루트
+  컴포넌트(`App`), 그리고 Next 라우트 파일이나 설정 파일처럼 프레임워크나 도구가 요구하는
+  경우에만 사용합니다.
 - **라우트 경로**: 각 앱 `src/constants/routes.ts`의 `ROUTES`와 `routeTo`가 단일 출처입니다.
   경로 문자열을 컴포넌트에 하드코딩하지 않습니다.
 - **폼과 검증**: React Hook Form과 Zod를 사용합니다. Zod 스키마를 단일 출처로 두고
@@ -163,8 +167,8 @@ pnpm e2e --filter=@ject/www
 - **주석은 평서형 `~한다`로 고정합니다.** 파일 종류와 무관하게 같습니다.
 - **문서(.md)는 `~합니다`체로 작성합니다.** 다만 `.claude/skills`처럼 에이전트에게 내리는
   지시문은 주석과 같은 평서형 `~한다`를 씁니다.
-- **사용자에게 보이는 문자열은 `~합니다`체로 작성합니다.** 에러 메시지, CLI 출력,
-  훅이 반환하는 안내문이 해당합니다. 주석과 구분합니다.
+- **스크립트와 훅이 출력하는 안내문은 `~합니다`체로 작성합니다.** 화면에 표시하는
+  문구는 이 규칙을 적용하지 않습니다.
 - 구어체 종결과 대화하듯 건네는 표현을 쓰지 않습니다.
 
 ### 표기

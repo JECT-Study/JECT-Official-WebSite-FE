@@ -15,4 +15,10 @@ export const recruitApi = {
 
     return applyManagementRecruitsSchema.parse(data);
   },
+
+  completeRecruit: async (recruitId: number) => {
+    await httpClient.POST("/admin/recruits/{recruitId}/complete", {
+      params: { path: { recruitId } },
+    });
+  },
 } as const;

@@ -64,7 +64,7 @@ test.describe("지원 퍼널", () => {
       await interestedDomains.press("Escape");
 
       await page.getByRole("button", { name: "다음 단계로 진행하기" }).click();
-      await page.getByRole("dialog").getByRole("button", { name: "등록하기" }).click();
+      await page.getByRole("alertdialog").getByRole("button", { name: "등록하기" }).click();
     });
 
     await test.step("지원서 작성", async () => {
@@ -77,7 +77,7 @@ test.describe("지원 퍼널", () => {
       }
 
       await page.getByRole("button", { name: "지원서 제출하기" }).click();
-      await page.getByRole("dialog").getByRole("button", { name: "지원서 제출하기" }).click();
+      await page.getByRole("alertdialog").getByRole("button", { name: "지원서 제출하기" }).click();
     });
 
     await expect(page.getByRole("heading", { name: "지원이 완료되었습니다" })).toBeVisible();
@@ -102,7 +102,7 @@ test.describe("지원 퍼널", () => {
     await registerInFunnel(page);
 
     await expect(
-      page.getByRole("dialog").getByText("다른 공고에 지원한 내역이 있어요")
+      page.getByRole("alertdialog").getByText("다른 공고에 지원한 내역이 있어요")
     ).toBeVisible();
   });
 });
@@ -191,7 +191,7 @@ test.describe("이어서 작성하기", () => {
     await page.getByRole("button", { name: "다음 단계로 진행하기" }).click();
 
     await expect(
-      page.getByRole("dialog").getByText("다른 공고에 지원한 내역이 있어요")
+      page.getByRole("alertdialog").getByText("다른 공고에 지원한 내역이 있어요")
     ).toBeVisible();
   });
 });

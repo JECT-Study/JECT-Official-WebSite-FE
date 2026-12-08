@@ -27,7 +27,7 @@ export function EmailField({
 
   const helper = errorMessage ?? (email ? errors.email?.message : undefined);
   const isSendDisabled =
-    !emailSchema.safeParse(email).success || isVerified || email === coolingDownEmail || isPending;
+    !emailSchema.safeParse(email).success || isVerified || email === coolingDownEmail;
 
   return (
     <TextFieldWithButton
@@ -40,6 +40,7 @@ export function EmailField({
           hierarchy="primary"
           size="md"
           disabled={isSendDisabled}
+          loading={isPending}
           onClick={onSend}
         >
           인증번호 받기
@@ -58,7 +59,7 @@ export function EmailField({
 
           event.preventDefault();
 
-          if (!isSendDisabled) {
+          if (!isSendDisabled && !isPending) {
             onSend();
           }
         }}

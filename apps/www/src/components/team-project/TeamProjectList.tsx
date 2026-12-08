@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 
-import { Card, Icon, SelectField, type SelectOption } from "@jects/jds";
+import { Card, SelectField, type SelectOption, Spinner } from "@jects/jds";
 import { useInfiniteQuery } from "@tanstack/react-query";
 
 import { projectQueries } from "@/apis/project/queries";
@@ -40,9 +40,9 @@ function LoadingSpinner() {
     <div
       role="status"
       aria-label="불러오는 중"
-      className="flex h-[160px] items-center justify-center text-object-alternative"
+      className="flex h-[160px] items-center justify-center"
     >
-      <Icon name="loader-circle" size="xl" className="motion-safe:animate-spin" aria-hidden />
+      <Spinner size="xl" />
     </div>
   );
 }

@@ -158,7 +158,8 @@ export function ResetPin({ recruitId }: ResetPinProps) {
               hierarchy="accent"
               size="md"
               className="self-start"
-              disabled={!verification.isVerified || !isValid || resetMutation.isPending}
+              disabled={!verification.isVerified || !isValid}
+              loading={resetMutation.isPending}
             >
               PIN 재설정 완료하기
             </BlockButton>

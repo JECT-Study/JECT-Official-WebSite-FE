@@ -44,6 +44,16 @@ export const TOAST_CONTENT = {
     variant: "destructive",
     title: "본인 계정은 비활성화할 수 없어요",
   },
+  loadRecruitsFailed: {
+    variant: "destructive",
+    title: "공고 목록을 불러오지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
+  loadAccountsFailed: {
+    variant: "destructive",
+    title: "계정 목록을 불러오지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
   deactivateFailed: {
     variant: "destructive",
     title: "비활성화에 실패했어요",
@@ -88,4 +98,54 @@ export const TOAST_CONTENT = {
     title: `${label} 상태로 변경하지 못했어요`,
     description: RETRY_DESCRIPTION,
   }),
+  applyEdited: {
+    variant: "positive",
+    title: "변경사항을 저장했어요",
+  },
+  editApplyFailed: {
+    variant: "destructive",
+    title: "지원서를 저장하지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
+  applyDeleted: {
+    variant: "positive",
+    title: "지원서를 삭제했어요",
+  },
+  applyAlreadyDeleted: {
+    variant: "destructive",
+    title: "이미 삭제된 지원서예요",
+  },
+  downloadFileFailed: {
+    variant: "destructive",
+    title: "파일을 다운로드하지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
+  waitlistOrderEdited: {
+    variant: "positive",
+    title: "예비번호 순서를 저장했어요",
+  },
+  waitlistOrderOutdated: {
+    variant: "destructive",
+    title: "예비 합격자 목록이 변경되었어요",
+    description: "순서를 다시 조정해주세요.",
+  },
+  editWaitlistOrderFailed: {
+    variant: "destructive",
+    title: "예비번호 순서를 저장하지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
+  registerMembersFailed: {
+    variant: "destructive",
+    title: "구성원 등록에 실패해 검토 확정이 취소되었어요",
+    description: RETRY_DESCRIPTION,
+  },
+  recruitAlreadyCompleted: {
+    variant: "basic",
+    title: "이미 검토가 확정된 공고예요",
+  },
+  completeRecruitFailed: {
+    variant: "destructive",
+    title: "검토를 확정하지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
 } satisfies Record<string, ToastContent | ((...args: never[]) => ToastContent)>;

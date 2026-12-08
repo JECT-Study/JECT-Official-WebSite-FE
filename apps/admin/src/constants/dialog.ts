@@ -1,9 +1,4 @@
-import type { DialogProps } from "@jects/jds";
-
-export interface DialogContent extends Pick<DialogProps, "header" | "body" | "width"> {
-  primaryLabel: string;
-  secondaryLabel?: string;
-}
+import type { DialogContent } from "@ject/ui/dialog";
 
 export const DIALOG_CONTENT = {
   deactivateAccounts: (count: number) => ({
@@ -11,6 +6,7 @@ export const DIALOG_CONTENT = {
     body: "비활성화한 계정은 백오피스에 로그인할 수 없습니다.",
     primaryLabel: "비활성화",
     secondaryLabel: "취소",
+    destructive: true,
   }),
   updateSelectionResults: (count: number, label: string) => ({
     header: `선택한 ${count}개 항목을 ${label} 상태로 변경합니다`,
@@ -18,10 +14,59 @@ export const DIALOG_CONTENT = {
     primaryLabel: "변경",
     secondaryLabel: "취소",
   }),
-  deleteSubmittedApplies: (count: number) => ({
+  deleteApplies: (count: number) => ({
     header: `선택한 ${count}개 항목을 삭제합니다`,
     body: "삭제 후에는 되돌릴 수 없으니 유의해주세요.",
     primaryLabel: "삭제",
     secondaryLabel: "취소",
+    destructive: true,
   }),
+  saveApply: {
+    header: "변경사항을 저장합니다",
+    body: "저장하면 수정한 내용이 반영돼요.",
+    primaryLabel: "저장",
+    secondaryLabel: "취소",
+  },
+  discardApplyChanges: {
+    header: "변경사항이 저장되지 않습니다",
+    body: "저장하지 않은 수정 내용은 반영되지 않아요.",
+    primaryLabel: "계속 편집",
+    secondaryLabel: "편집 취소",
+  },
+  deleteApply: {
+    header: "지원서를 삭제합니다",
+    body: "삭제 후에는 되돌릴 수 없으니 유의해주세요.",
+    primaryLabel: "삭제",
+    secondaryLabel: "취소",
+    destructive: true,
+  },
+  saveWaitlistOrder: {
+    header: "변경사항을 저장합니다",
+    body: "저장하면 변경한 예비번호 순서가 반영돼요.",
+    primaryLabel: "저장",
+    secondaryLabel: "취소",
+  },
+  discardWaitlistOrderChanges: {
+    header: "변경사항이 저장되지 않습니다",
+    body: "저장하지 않은 예비번호 순서는 반영되지 않아요.",
+    primaryLabel: "계속 수정",
+    secondaryLabel: "저장 안함",
+  },
+  undecidedAppliesRemain: {
+    header: "검토를 확정할 수 없습니다",
+    body: "아직 상태가 지정되지 않은 지원자가 있습니다. 모든 지원자를 합격, 불합격, 예비 합격 중 하나로 설정해주세요.",
+    primaryLabel: "확인",
+  },
+  completeRecruit: {
+    header: "해당 공고의 검토를 확정합니다",
+    body: "확정 후에는 되돌릴 수 없으니 유의해주세요.",
+    primaryLabel: "확정",
+    secondaryLabel: "취소",
+  },
+  // TODO: @ject/ui 다이얼로그에 buttonLayout 옵션이 추가되면 버튼을 세로로 배치한다.
+  recruitCompleted: {
+    header: "공고 검토를 확정했습니다",
+    body: "검토가 확정되어 해당 공고의 지원서 내용을 더 이상 수정할 수 없어요.",
+    primaryLabel: "확인",
+  },
 } satisfies Record<string, DialogContent | ((...args: never[]) => DialogContent)>;

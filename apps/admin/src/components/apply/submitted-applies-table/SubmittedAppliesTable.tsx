@@ -1,4 +1,4 @@
-import { ContentBadge, Icon } from "@jects/jds";
+import { ContentBadge } from "@jects/jds";
 import { useMediaQueryFlags } from "@jects/jds/hooks";
 import type { OnChangeFn, RowSelectionState } from "@tanstack/react-table";
 
@@ -6,6 +6,8 @@ import type { SelectionResult, SubmittedApply } from "@/apis/apply/schemas";
 import {
   createDataTableColumnHelper,
   DataTable,
+  EmptyValue,
+  NoteCell,
   useDataTable,
 } from "@/components/common/data-table";
 import { CAREER_DETAILS_LABELS, SELECTION_RESULT_LABELS } from "@/constants/apply";
@@ -28,10 +30,6 @@ function SelectionResultBadge({ selectionResult }: SelectionResultBadgeProps) {
       {SELECTION_RESULT_LABELS[selectionResult]}
     </ContentBadge>
   );
-}
-
-function EmptyValue() {
-  return <span className="text-object-subtle">-</span>;
 }
 
 const columnHelper = createDataTableColumnHelper<SubmittedApply>();
@@ -61,12 +59,7 @@ const columns = columnHelper.columns([
   }),
   columnHelper.accessor("note", {
     header: "비고",
-    cell: ({ getValue }) =>
-      getValue() ? (
-        <Icon name="sticky-note" size="lg" className="text-object-alternative" />
-      ) : (
-        <EmptyValue />
-      ),
+    cell: ({ getValue }) => <NoteCell hasNote={Boolean(getValue())} />,
   }),
 ]);
 
@@ -76,12 +69,14 @@ interface SubmittedAppliesTableProps {
   applies: SubmittedApply[];
   rowSelection: RowSelectionState;
   onRowSelectionChange: OnChangeFn<RowSelectionState>;
+  onRowClick: (apply: SubmittedApply) => void;
 }
 
-export default function SubmittedAppliesTable({
+export function SubmittedAppliesTable({
   applies,
   rowSelection,
   onRowSelectionChange,
+  onRowClick,
 }: SubmittedAppliesTableProps) {
   const { isMobile, isDesktop } = useMediaQueryFlags();
 
@@ -91,6 +86,7 @@ export default function SubmittedAppliesTable({
     getRowId: getApplyRowId,
     // 좁은 화면에서는 선택을 유지한 채 체크박스 열만 숨긴다.
     selection: isDesktop ? { rowSelection, onRowSelectionChange } : undefined,
+    rowClick: { onRowClick },
   });
 
   return <DataTable table={table} />;

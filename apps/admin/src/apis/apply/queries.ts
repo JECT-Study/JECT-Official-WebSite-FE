@@ -1,4 +1,4 @@
-import { infiniteQueryOptions } from "@tanstack/react-query";
+import { infiniteQueryOptions, queryOptions, skipToken } from "@tanstack/react-query";
 
 import { applyApi, type SubmittedAppliesCondition } from "./api";
 
@@ -12,12 +12,34 @@ export const applyQueries = {
       initialPageParam: undefined as number | undefined,
       getNextPageParam: (lastPage) => (lastPage.hasNext ? lastPage.nextCursor : undefined),
     }),
+  undecidedCount: (recruitId: number) =>
+    queryOptions({
+      queryKey: [...applyQueries.submittedAppliesLists(), "undecidedCount", recruitId],
+      queryFn: async () => {
+        const { totalCount } = await applyApi.getSubmittedApplies({
+          recruitId,
+          selectionResults: ["UNDECIDED"],
+          size: 1,
+        });
+        return totalCount;
+      },
+    }),
+  details: () => [...applyQueries.all(), "detail"] as const,
+  detail: (applyId: number | null) =>
+    queryOptions({
+      queryKey: [...applyQueries.details(), applyId],
+      queryFn: applyId === null ? skipToken : () => applyApi.getApply(applyId),
+    }),
+  waitlistOrders: (recruitId: number) =>
+    queryOptions({
+      queryKey: [...applyQueries.all(), "waitlistOrders", recruitId],
+      queryFn: () => applyApi.getWaitlistOrders(recruitId),
+    }),
 };
 
 export const applyMutationKeys = {
   selectionActions: () => [...applyQueries.all(), "selectionAction"] as const,
   updateSelectionResults: () =>
     [...applyMutationKeys.selectionActions(), "updateSelectionResults"] as const,
-  deleteSubmittedApplies: () =>
-    [...applyMutationKeys.selectionActions(), "deleteSubmittedApplies"] as const,
+  deleteApplies: () => [...applyMutationKeys.selectionActions(), "deleteApplies"] as const,
 };
