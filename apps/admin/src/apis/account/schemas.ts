@@ -15,12 +15,11 @@ export const accountSchema = z.object({
 
 export const accountPageSchema = z.object({
   content: z.array(accountSchema),
-  totalElements: z.number(),
-  totalPages: z.number(),
-  number: z.number(),
-}) satisfies z.ZodType<
-  Pick<Schemas["PageAdminAccountResponse"], "content" | "totalElements" | "totalPages" | "number">
->;
+  size: z.number(),
+  hasNext: z.boolean(),
+  nextCursor: z.number().nullable(),
+  totalCount: z.number(),
+}) satisfies z.ZodType<Schemas["CursorPageResponseAdminAccountResponse"]>;
 
 export type Account = z.infer<typeof accountSchema>;
 export type AccountPage = z.infer<typeof accountPageSchema>;

@@ -303,7 +303,7 @@ export interface paths {
         put?: never;
         /**
          * 메일 미리보기
-         * @description 지원자와 입력 변수 기준으로 메일 제목과 본문을 미리 확인합니다.
+         * @description 지원자 정보로 변수를 치환한 메일 제목과 본문을 확인합니다.
          */
         post: operations["preview"];
         delete?: never;
@@ -762,7 +762,7 @@ export interface paths {
         };
         /**
          * 시나리오 변수 목록 조회
-         * @description 시나리오 ID로 템플릿 변수 목록(공통/개인)을 조회합니다.
+         * @description 시나리오에서 사용할 시스템 변수 목록을 조회합니다.
          */
         get: operations["getVariablesByScenario"];
         put?: never;
@@ -950,13 +950,6 @@ export interface components {
             semesterId?: number;
             faqsOrNull?: components["schemas"]["RecruitFaq"][];
         };
-        CustomVariableRequest: {
-            key: string;
-            label: string;
-            inputType: components["schemas"]["VariableInputType"];
-            required?: boolean;
-            description?: string;
-        };
         /** @enum {string} */
         MailScenarioCategory: "GENERAL" | "CLUB_MEMBER" | "MAKERS" | "SUPPORTERS";
         MailScenarioRequest: {
@@ -967,19 +960,9 @@ export interface components {
             subjectTemplate: string;
             bodyTemplate: string;
             active: boolean;
-            customVariables: components["schemas"]["CustomVariableRequest"][];
         };
         /** @enum {string} */
         MailScenarioType: "FIRST_PASS" | "FINAL_PASS" | "STANDBY_PASS" | "REJECT" | "ETC";
-        /** @enum {string} */
-        VariableInputType: "TEXT" | "URL" | "EMAIL" | "PHONE" | "DATE_TIME";
-        CustomVariableResponse: {
-            key: string;
-            label: string;
-            inputType: string;
-            required: boolean;
-            description: string | null;
-        };
         MailScenarioResponse: {
             /** Format: int64 */
             id: number;
@@ -992,7 +975,6 @@ export interface components {
             active: boolean;
             /** Format: date-time */
             createdAt: string;
-            customVariables: components["schemas"]["CustomVariableResponse"][];
         };
         /** @enum {string} */
         CareerDetails: "STUDENT" | "EXPECTED_GRADUATE" | "JOB_SEEKER" | "BETWEEN_JOBS" | "EMPLOYEE";
@@ -1121,9 +1103,6 @@ export interface components {
             scenarioId: number;
             /** Format: int64 */
             applyId: number;
-            inputVariables: {
-                [key: string]: string;
-            };
         };
         MailPreviewResponse: {
             /** Format: int64 */
@@ -1141,9 +1120,6 @@ export interface components {
             scenarioId: number;
             applyIds: number[];
             subjectOverride?: string;
-            inputVariables?: {
-                [key: string]: string;
-            };
         };
         /** @enum {string} */
         MailDispatchJobStatus: "SCHEDULED" | "CANCELLED" | "REQUESTED" | "PROCESSING" | "COMPLETED" | "FAILED" | "UNKNOWN";
@@ -1171,9 +1147,6 @@ export interface components {
             scenarioId: number;
             applyIds: number[];
             subjectOverride?: string;
-            inputVariables?: {
-                [key: string]: string;
-            };
             /**
              * Format: date-time
              * @description 시간대가 포함된 예약 시각. 한국 시간은 +09:00으로 입력
@@ -1670,52 +1643,20 @@ export interface components {
             /** Format: int32 */
             waitlistNumber: number | null;
         };
-        Pageable: {
-            /** Format: int32 */
-            page?: number;
-            /** Format: int32 */
-            size?: number;
-            sort?: string[];
-        };
-        PageMailScenarioResponse: {
-            /** Format: int64 */
-            totalElements: number;
-            /** Format: int32 */
-            totalPages: number;
-            first?: boolean;
-            last: boolean;
-            /** Format: int32 */
-            size: number;
+        CursorPageResponseMailScenarioResponse: {
             content: components["schemas"]["MailScenarioResponse"][];
             /** Format: int32 */
-            number: number;
-            sort?: components["schemas"]["SortObject"];
-            /** Format: int32 */
-            numberOfElements: number;
-            pageable?: components["schemas"]["PageableObject"];
-            empty?: boolean;
-        };
-        PageableObject: {
+            size: number;
+            hasNext: boolean;
             /** Format: int64 */
-            offset?: number;
-            sort?: components["schemas"]["SortObject"];
-            unpaged?: boolean;
-            paged?: boolean;
-            /** Format: int32 */
-            pageNumber?: number;
-            /** Format: int32 */
-            pageSize?: number;
-        };
-        SortObject: {
-            empty?: boolean;
-            sorted?: boolean;
-            unsorted?: boolean;
+            nextCursor: number | null;
+            /** Format: int64 */
+            totalCount: number;
         };
         MailScenarioVariableResponse: {
             /** Format: int64 */
             scenarioId: number;
             name: string;
-            customVariables: components["schemas"]["CustomVariableResponse"][];
             personalVariables: string[];
         };
         MailRecruitResponse: {
@@ -1775,6 +1716,16 @@ export interface components {
              */
             createdAt: string;
         };
+        CursorPageResponseMailDispatchJobResponse: {
+            content: components["schemas"]["MailDispatchJobResponse"][];
+            /** Format: int32 */
+            size: number;
+            hasNext: boolean;
+            /** Format: int64 */
+            nextCursor: number | null;
+            /** Format: int64 */
+            totalCount: number;
+        };
         MailDispatchJobResponse: {
             /** Format: int64 */
             dispatchJobId: number;
@@ -1806,26 +1757,15 @@ export interface components {
             /** Format: int32 */
             excludedCount: number;
         };
-        PageMailDispatchJobResponse: {
-            /** Format: int64 */
-            totalElements: number;
-            /** Format: int32 */
-            totalPages: number;
-            first?: boolean;
-            last: boolean;
-            /** Format: int32 */
-            size: number;
-            content: components["schemas"]["MailDispatchJobResponse"][];
-            /** Format: int32 */
-            number: number;
-            sort?: components["schemas"]["SortObject"];
-            /** Format: int32 */
-            numberOfElements: number;
-            pageable?: components["schemas"]["PageableObject"];
-            empty?: boolean;
-        };
         /** @enum {string} */
         MailDispatchTargetStatus: "CANCELLED" | "PENDING" | "SENT" | "FAILED" | "UNKNOWN" | "EXCLUDED";
+        Pageable: {
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            sort?: string[];
+        };
         MailDispatchTargetResponse: {
             /** Format: int64 */
             targetId: number;
@@ -1865,6 +1805,22 @@ export interface components {
             numberOfElements: number;
             pageable?: components["schemas"]["PageableObject"];
             empty?: boolean;
+        };
+        PageableObject: {
+            /** Format: int64 */
+            offset?: number;
+            sort?: components["schemas"]["SortObject"];
+            paged?: boolean;
+            /** Format: int32 */
+            pageNumber?: number;
+            /** Format: int32 */
+            pageSize?: number;
+            unpaged?: boolean;
+        };
+        SortObject: {
+            empty?: boolean;
+            sorted?: boolean;
+            unsorted?: boolean;
         };
         AdminApplyDetailResponse: {
             /** Format: int64 */
@@ -1984,7 +1940,10 @@ export interface components {
             waitlistNumber: number | null;
             note: string;
         };
-        /** @enum {string} */
+        /**
+         * @description 계정 상태(복수 선택)
+         * @enum {string}
+         */
         MemberStatus: "ACTIVE" | "LOCKED";
         AdminAccountResponse: {
             /** Format: int64 */
@@ -1994,23 +1953,15 @@ export interface components {
             role: components["schemas"]["Role"];
             status: components["schemas"]["MemberStatus"];
         };
-        PageAdminAccountResponse: {
-            /** Format: int64 */
-            totalElements: number;
-            /** Format: int32 */
-            totalPages: number;
-            first?: boolean;
-            last: boolean;
-            /** Format: int32 */
-            size: number;
+        CursorPageResponseAdminAccountResponse: {
             content: components["schemas"]["AdminAccountResponse"][];
             /** Format: int32 */
-            number: number;
-            sort?: components["schemas"]["SortObject"];
-            /** Format: int32 */
-            numberOfElements: number;
-            pageable?: components["schemas"]["PageableObject"];
-            empty?: boolean;
+            size: number;
+            hasNext: boolean;
+            /** Format: int64 */
+            nextCursor: number | null;
+            /** Format: int64 */
+            totalCount: number;
         };
         /** @description 구성원 일괄 삭제 요청 */
         DeleteMembersRequest: {
@@ -2767,10 +2718,15 @@ export interface operations {
     };
     searchScenarios: {
         parameters: {
-            query: {
-                category?: components["schemas"]["MailScenarioCategory"];
-                type?: components["schemas"]["MailScenarioType"];
-                pageable: components["schemas"]["Pageable"];
+            query?: {
+                /** @description 구분(복수 선택) */
+                category?: components["schemas"]["MailScenarioCategory"][];
+                /** @description 타입(복수 선택) */
+                type?: components["schemas"]["MailScenarioType"][];
+                /** @description 이전 페이지의 마지막 메일 템플릿 ID */
+                cursor?: number;
+                /** @description 조회 개수 */
+                size?: number;
             };
             header?: never;
             path?: never;
@@ -2787,7 +2743,7 @@ export interface operations {
                     "*/*": {
                         /** @example SUCCESS */
                         status: string;
-                        data: components["schemas"]["PageMailScenarioResponse"];
+                        data: components["schemas"]["CursorPageResponseMailScenarioResponse"];
                         /**
                          * Format: date-time
                          * @example 2025-08-08T14:10:32.123
@@ -2866,10 +2822,15 @@ export interface operations {
     };
     searchJobs: {
         parameters: {
-            query: {
+            query?: {
+                /** @description 모집 공고 ID */
                 recruitId?: number;
+                /** @description 발송 상태 */
                 status?: components["schemas"]["MailDispatchJobStatus"];
-                pageable: components["schemas"]["Pageable"];
+                /** @description 이전 페이지의 마지막 발송 작업 ID */
+                cursor?: number;
+                /** @description 조회 개수 */
+                size?: number;
             };
             header?: never;
             path?: never;
@@ -2886,7 +2847,7 @@ export interface operations {
                     "*/*": {
                         /** @example SUCCESS */
                         status: string;
-                        data: components["schemas"]["PageMailDispatchJobResponse"];
+                        data: components["schemas"]["CursorPageResponseMailDispatchJobResponse"];
                         /**
                          * Format: date-time
                          * @example 2025-08-08T14:10:32.123
@@ -3066,10 +3027,15 @@ export interface operations {
     };
     findAccounts: {
         parameters: {
-            query: {
+            query?: {
+                /** @description 계정 유형(복수 선택) */
                 roles?: components["schemas"]["Role"][];
+                /** @description 계정 상태(복수 선택) */
                 statuses?: components["schemas"]["MemberStatus"][];
-                pageable: components["schemas"]["Pageable"];
+                /** @description 이전 페이지의 마지막 관리자 계정 ID */
+                cursor?: number;
+                /** @description 조회 개수 */
+                size?: number;
             };
             header?: never;
             path?: never;
@@ -3086,7 +3052,7 @@ export interface operations {
                     "*/*": {
                         /** @example SUCCESS */
                         status: string;
-                        data: components["schemas"]["PageAdminAccountResponse"];
+                        data: components["schemas"]["CursorPageResponseAdminAccountResponse"];
                         /**
                          * Format: date-time
                          * @example 2025-08-08T14:10:32.123
