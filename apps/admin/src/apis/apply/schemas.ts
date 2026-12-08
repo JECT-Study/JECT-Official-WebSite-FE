@@ -31,7 +31,7 @@ const submittedApplySchema = z.object({
 }) satisfies z.ZodType<Schemas["SubmittedApplyResponse"]>;
 
 export const submittedAppliesSchema = z.object({
-  recruitTitle: z.string(),
+  recruitTitle: z.string().nullable(),
   content: z.array(submittedApplySchema),
   size: z.number(),
   hasNext: z.boolean(),
