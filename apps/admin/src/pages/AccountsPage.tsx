@@ -1,11 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 
 import { hasErrorCode } from "@ject/api-client";
 import { showDialog } from "@ject/ui/dialog";
-import { BlockButton, ContentBadge, EmptyState, Pagination, type ThemeVariant } from "@jects/jds";
-import { keepPreviousData, useIsMutating, useQuery } from "@tanstack/react-query";
+import { BlockButton, ContentBadge, EmptyState, type ThemeVariant } from "@jects/jds";
+import { keepPreviousData, useInfiniteQuery, useIsMutating } from "@tanstack/react-query";
 import type { RowSelectionState } from "@tanstack/react-table";
-import { useSearchParams } from "react-router-dom";
 
 import type { AccountListParams } from "@/apis/account/api";
 import { accountMutationKeys, accountQueries } from "@/apis/account/queries";
@@ -27,6 +26,7 @@ import { useFilterSearchParams } from "@/components/common/filter/useFilterSearc
 import { ListToolbar } from "@/components/common/list-toolbar/ListToolbar";
 import { SelectionCount } from "@/components/common/list-toolbar/SelectionCount";
 import { LoadErrorState } from "@/components/common/load-error-state/LoadErrorState";
+import { LoadMoreButton } from "@/components/common/load-more-button/LoadMoreButton";
 import { PageSection } from "@/components/layout/PageSection";
 import {
   ACCOUNT_ROLE_LABELS,
@@ -73,23 +73,6 @@ function toAccountListFilter(
   };
 }
 
-const PAGE_PARAM = "page";
-
-function parsePageParam(param: string | null) {
-  const page = Number(param);
-  return Number.isInteger(page) && page >= 1 ? page - 1 : 0;
-}
-
-function withPageParam(searchParams: URLSearchParams, page: number) {
-  const nextParams = new URLSearchParams(searchParams);
-  if (page === 0) {
-    nextParams.delete(PAGE_PARAM);
-  } else {
-    nextParams.set(PAGE_PARAM, String(page + 1));
-  }
-  return nextParams;
-}
-
 const ROLE_VARIANTS: Record<AccountRole, ThemeVariant> = {
   ADMIN: "teal",
   OPERATIONS: "lime",
@@ -126,18 +109,24 @@ const accountColumns = columnHelper.columns([
   }),
 ]);
 
-const EMPTY_ACCOUNTS: Account[] = [];
-
 const getAccountRowId = (account: Account) => String(account.id);
 
 export default function AccountsPage() {
   const isAdmin = useAuthStore((state) => state.isAdmin);
   const [filterValues, setFilterValues] = useFilterSearchParams(ACCOUNT_FILTER_FIELDS);
-  const [searchParams, setSearchParams] = useSearchParams();
-  const page = parsePageParam(searchParams.get(PAGE_PARAM));
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
-  const { data, error, isError, isPlaceholderData, refetch } = useQuery({
-    ...accountQueries.list({ ...toAccountListFilter(filterValues), page }),
+  const {
+    data,
+    error,
+    isError,
+    isPlaceholderData,
+    hasNextPage,
+    isFetching,
+    isFetchingNextPage,
+    fetchNextPage,
+    refetch,
+  } = useInfiniteQuery({
+    ...accountQueries.list(toAccountListFilter(filterValues)),
     placeholderData: keepPreviousData,
     meta: { refetchErrorToast: TOAST_CONTENT.loadAccountsFailed },
   });
@@ -146,28 +135,16 @@ export default function AccountsPage() {
   const listRef = useRef<HTMLDivElement>(null);
   const selectedIds = Object.keys(rowSelection).map(Number);
   const hasSelection = selectedIds.length > 0;
-  const isEmpty = data?.totalElements === 0;
-  const isFirstPage = page === 0;
+  const accounts = useMemo(() => data?.pages.flatMap((page) => page.content) ?? [], [data]);
+  const totalCount = data?.pages.at(-1)?.totalCount;
+  const isEmpty = data?.pages[0].content.length === 0;
   // TODO: 목록 조회부터 ADMIN만 허용하므로 권한 라우트를 두어 진입 전에 다른 화면으로 이동시킨다.
   const isForbidden = hasErrorCode(error, "GLOBAL-7");
-  // 이전 페이지 행이 보이는 동안 선택하면 화면에 없는 계정이 비활성화 대상이 되므로 막는다.
+  // 이전 조건의 행이 보이는 동안 선택하면 화면에 없는 계정이 비활성화 대상이 되므로 막는다.
   const canSelectAccount = (account: Account) => !isPlaceholderData && account.status === "ACTIVE";
 
-  const lastPage = data && !isPlaceholderData && data.totalPages > 0 ? data.totalPages - 1 : null;
-
-  // 비활성화로 현재 페이지가 사라지거나 URL에 없는 페이지를 입력하면 마지막 페이지로 옮긴다.
-  useEffect(() => {
-    if (lastPage !== null && page > lastPage) {
-      setSearchParams((prev) => withPageParam(prev, lastPage), { replace: true });
-    }
-  }, [lastPage, page, setSearchParams]);
-
-  const setPage = (nextPage: number) => {
-    setSearchParams(withPageParam(searchParams, nextPage), { replace: true });
-  };
-
   const handleFilterChange = (values: AccountFilterValues) => {
-    setFilterValues(values, { resetKeys: [PAGE_PARAM] });
+    setFilterValues(values);
     setRowSelection({});
   };
 
@@ -188,9 +165,8 @@ export default function AccountsPage() {
     void refetch();
   };
 
-  const handleFirstPage = () => {
-    listRef.current?.focus();
-    setPage(0);
+  const handleLoadMore = () => {
+    void fetchNextPage({ cancelRefetch: false });
   };
 
   const handleAddAccount = () => {
@@ -202,7 +178,7 @@ export default function AccountsPage() {
   };
 
   const table = useDataTable({
-    data: data?.content ?? EMPTY_ACCOUNTS,
+    data: accounts,
     columns: accountColumns,
     getRowId: getAccountRowId,
     selection: { rowSelection, onRowSelectionChange: setRowSelection, canSelect: canSelectAccount },
@@ -215,7 +191,7 @@ export default function AccountsPage() {
       <PageSection title="관리자 계정 목록">
         <ListToolbar
           // TODO: 백엔드가 필터와 무관한 전체 수 필드를 추가하면 교체한다.
-          totalCount={data?.totalElements}
+          totalCount={totalCount}
           filter={
             <Filter
               fields={ACCOUNT_FILTER_FIELDS}
@@ -252,32 +228,25 @@ export default function AccountsPage() {
             {hasSelection && <SelectionCount count={selectedIds.length} />}
           </div>
         </ListToolbar>
-        <div ref={listRef} tabIndex={-1} className="flex flex-col gap-16 outline-none">
+        <div ref={listRef} tabIndex={-1} className="flex flex-col items-center gap-10 outline-none">
           {isForbidden ? (
             <EmptyState {...EMPTY_STATE_CONTENT.accountsForbidden} />
           ) : !data ? (
             isError && (
-              <LoadErrorState
-                {...EMPTY_STATE_CONTENT.accountsLoadFailed}
-                onRetry={handleRetry}
-                secondaryAction={
-                  isFirstPage
-                    ? undefined
-                    : { children: "첫 페이지로 이동", onClick: handleFirstPage }
-                }
-              />
+              <LoadErrorState {...EMPTY_STATE_CONTENT.accountsLoadFailed} onRetry={handleRetry} />
             )
           ) : isEmpty ? (
             <EmptyState {...EMPTY_STATE_CONTENT.accountsEmpty} />
           ) : (
             <>
               <DataTable table={table} />
-              <Pagination
-                className="self-center"
-                page={page + 1}
-                totalPages={data.totalPages}
-                onPageChange={(next) => setPage(next - 1)}
-              />
+              {hasNextPage && (
+                <LoadMoreButton
+                  isFetching={isFetching}
+                  isFetchingNextPage={isFetchingNextPage}
+                  onLoadMore={handleLoadMore}
+                />
+              )}
             </>
           )}
         </div>
