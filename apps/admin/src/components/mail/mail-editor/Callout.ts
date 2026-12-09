@@ -1,5 +1,5 @@
 import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
-import { TextSelection } from "@tiptap/pm/state";
+import { NodeSelection, TextSelection } from "@tiptap/pm/state";
 import { type Editor, mergeAttributes, Node } from "@tiptap/react";
 
 import { CALLOUT_BACKGROUND, MAIL_STYLES } from "./mailStyles";
@@ -144,7 +144,12 @@ export const Callout = Node.create({
 });
 
 function findCallout(editor: Editor) {
-  const { $from } = editor.state.selection;
+  const { selection } = editor.state;
+  if (selection instanceof NodeSelection && selection.node.type.name === "callout") {
+    return { node: selection.node, pos: selection.from };
+  }
+
+  const { $from } = selection;
   for (let depth = $from.depth; depth > 0; depth -= 1) {
     const node = $from.node(depth);
     if (node.type.name === "callout") return { node, pos: $from.before(depth) };
