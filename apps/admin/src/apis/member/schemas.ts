@@ -1,0 +1,83 @@
+import type { components } from "@ject/api-types/admin";
+import { z } from "zod";
+
+import { careerDetailsSchema, experiencePeriodSchema } from "@/apis/apply/schemas";
+import { jobFamilySchema } from "@/apis/schemas";
+
+type Schemas = components["schemas"];
+
+export const activityStatusSchema = z.enum([
+  "ACTIVE",
+  "COMPLETED",
+  "WITHDRAWN",
+  "ENDED",
+  "DROPOUT",
+]) satisfies z.ZodType<Schemas["ActivityStatus"]>;
+
+export const recruitTypeDetailSchema = z.enum(["REGULAR", "NEW", "REFILL"]) satisfies z.ZodType<
+  Schemas["RecruitTypeDetail"]
+>;
+
+export const makersTeamSchema = z.enum(["TEAM_1", "TEAM_2"]) satisfies z.ZodType<
+  Schemas["MakersTeam"]
+>;
+
+const semesterMemberSchema = z.object({
+  memberActivityId: z.number(),
+  name: z.string().nullable(),
+  jobFamily: jobFamilySchema.nullable(),
+  phoneNumber: z.string().nullable(),
+  careerDetails: careerDetailsSchema.nullable(),
+  experiencePeriod: experiencePeriodSchema.nullable(),
+  status: activityStatusSchema,
+}) satisfies z.ZodType<Schemas["SearchMemberSemesterResponse"]>;
+
+const makersMemberSchema = z.object({
+  memberActivityId: z.number(),
+  name: z.string().nullable(),
+  email: z.string(),
+  phoneNumber: z.string().nullable(),
+  jobFamily: jobFamilySchema.nullable(),
+  makersTeam: makersTeamSchema.nullable(),
+  recruitTypeDetail: recruitTypeDetailSchema,
+  activityStatus: activityStatusSchema,
+  memo: z.string().nullable(),
+}) satisfies z.ZodType<Schemas["MemberMakersListResponse"]>;
+
+const supportersMemberSchema = z.object({
+  memberActivityId: z.number(),
+  name: z.string().nullable(),
+  phoneNumber: z.string().nullable(),
+  jobFamily: jobFamilySchema.nullable(),
+  recruitTypeDetail: recruitTypeDetailSchema,
+  activityStatus: activityStatusSchema,
+  memo: z.string().nullable(),
+}) satisfies z.ZodType<Schemas["MemberSupportersListResponse"]>;
+
+const createMemberPageSchema = <TMember extends z.ZodType>(memberSchema: TMember) =>
+  z.object({
+    content: z.array(memberSchema),
+    size: z.number(),
+    hasNext: z.boolean(),
+    nextCursor: z.number().nullable(),
+    totalCount: z.number(),
+  });
+
+export const semesterMemberPageSchema = createMemberPageSchema(
+  semesterMemberSchema
+) satisfies z.ZodType<Schemas["CursorPageResponseSearchMemberSemesterResponse"]>;
+
+export const makersMemberPageSchema = createMemberPageSchema(
+  makersMemberSchema
+) satisfies z.ZodType<Schemas["CursorPageResponseMemberMakersListResponse"]>;
+
+export const supportersMemberPageSchema = createMemberPageSchema(
+  supportersMemberSchema
+) satisfies z.ZodType<Schemas["CursorPageResponseMemberSupportersListResponse"]>;
+
+export type ActivityStatus = z.infer<typeof activityStatusSchema>;
+export type RecruitTypeDetail = z.infer<typeof recruitTypeDetailSchema>;
+export type MakersTeam = z.infer<typeof makersTeamSchema>;
+export type SemesterMember = z.infer<typeof semesterMemberSchema>;
+export type MakersMember = z.infer<typeof makersMemberSchema>;
+export type SupportersMember = z.infer<typeof supportersMemberSchema>;
