@@ -1,26 +1,33 @@
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, useState } from "react";
 
 import { hasErrorCode } from "@ject/api-client";
+import { showDialog } from "@ject/ui/dialog";
 import { BlockButton, EmptyState } from "@jects/jds";
-import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query";
+import { useMediaQueryFlags } from "@jects/jds/hooks";
+import { hashKey, keepPreviousData, useInfiniteQuery, useIsMutating } from "@tanstack/react-query";
+import type { OnChangeFn, RowSelectionState } from "@tanstack/react-table";
 import { useParams } from "react-router-dom";
 
-import { applyQueries } from "@/apis/apply/queries";
+import { applyMutationKeys, applyQueries } from "@/apis/apply/queries";
 import type { DraftApply } from "@/apis/apply/schemas";
 import { DraftAppliesTable } from "@/components/apply/draft-applies-table/DraftAppliesTable";
+import { deselectRows } from "@/components/common/data-table";
 import { Filter } from "@/components/common/filter/Filter";
 import { toFilterOptions } from "@/components/common/filter/toFilterOptions";
 import type { FilterField, FilterValues } from "@/components/common/filter/types";
 import { useFilterSearchParams } from "@/components/common/filter/useFilterSearchParams";
 import { ListToolbar } from "@/components/common/list-toolbar/ListToolbar";
+import { SelectionCount } from "@/components/common/list-toolbar/SelectionCount";
 import { LoadErrorState } from "@/components/common/load-error-state/LoadErrorState";
 import { LoadMoreButton } from "@/components/common/load-more-button/LoadMoreButton";
 import { TextSkeleton } from "@/components/common/text-skeleton/TextSkeleton";
 import { PageSection } from "@/components/layout/PageSection";
 import { CAREER_DETAILS_LABELS } from "@/constants/apply";
+import { DIALOG_CONTENT } from "@/constants/dialog";
 import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
 import { PAGE_TITLE } from "@/constants/pageTitle";
 import { TOAST_CONTENT } from "@/constants/toast";
+import { useDeleteAppliesMutation } from "@/hooks/apply/useDeleteAppliesMutation";
 import { type DelayedLoading, useDelayedLoading } from "@/hooks/useDelayedLoading";
 import NotFoundPage from "@/pages/NotFoundPage";
 import { cn } from "@/utils/cn";
@@ -50,6 +57,8 @@ interface DraftApplyListProps {
   isFetchingNextPage: boolean;
   onLoadMore: () => void;
   onRetry: () => void;
+  rowSelection: RowSelectionState;
+  onRowSelectionChange: OnChangeFn<RowSelectionState>;
 }
 
 function DraftApplyList({
@@ -63,6 +72,8 @@ function DraftApplyList({
   isFetchingNextPage,
   onLoadMore,
   onRetry,
+  rowSelection,
+  onRowSelectionChange,
 }: DraftApplyListProps) {
   if (!loading.isLoading && isError) {
     return <LoadErrorState {...EMPTY_STATE_CONTENT.appliesLoadFailed} onRetry={onRetry} />;
@@ -78,7 +89,13 @@ function DraftApplyList({
 
   return (
     <>
-      <DraftAppliesTable applies={applies} loading={loading} skeletonRowCount={PAGE_SIZE} />
+      <DraftAppliesTable
+        applies={applies}
+        rowSelection={rowSelection}
+        onRowSelectionChange={onRowSelectionChange}
+        loading={loading}
+        skeletonRowCount={PAGE_SIZE}
+      />
       {!loading.isVisible && hasNextPage && (
         <LoadMoreButton
           isFetching={isFetching}
@@ -95,6 +112,9 @@ interface DraftRecruitAppliesProps {
 }
 
 function DraftRecruitApplies({ recruitId }: DraftRecruitAppliesProps) {
+  const { isDesktop } = useMediaQueryFlags();
+  const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
+
   const [filterValues, setFilterValues] = useFilterSearchParams(FILTER_FIELDS);
   const filterCondition = toFilterCondition(filterValues);
   const isFiltered = Object.values(filterCondition).some(Boolean);
@@ -121,7 +141,38 @@ function DraftRecruitApplies({ recruitId }: DraftRecruitAppliesProps) {
   const applies = useMemo(() => data?.pages.flatMap((page) => page.content) ?? [], [data]);
   const totalCount = data?.pages.at(-1)?.totalCount;
   const recruitTitle = data?.pages[0].recruitTitle;
+
+  // 결과에서 빠진 행이 선택된 채 작업 대상이 되지 않도록 조회 조건이 바뀌면 선택을 비운다.
+  const handleFilterChange = (nextValues: FilterValues<typeof FILTER_FIELDS>) => {
+    const isConditionChanged =
+      hashKey([toFilterCondition(nextValues)]) !== hashKey([toFilterCondition(filterValues)]);
+    if (isConditionChanged) setRowSelection({});
+
+    setFilterValues(nextValues);
+  };
+
+  const selectedApplies = applies.filter((apply) => rowSelection[apply.applyId]);
+  const selectedApplyIds = selectedApplies.map((apply) => apply.applyId);
+  const hasSelectedApplies = selectedApplyIds.length > 0;
+  // 좁은 화면에서는 선택을 유지한 채 체크박스만 숨기므로 선택 작업 버튼도 데스크톱에서만 보인다.
+  const showsSelectionActions = isDesktop && hasSelectedApplies;
+
+  const { mutateAsync: deleteApplies } = useDeleteAppliesMutation();
+  const isActionPending = useIsMutating({ mutationKey: applyMutationKeys.selectionActions() }) > 0;
   const listRef = useRef<HTMLDivElement>(null);
+
+  // 요청 중에 새로 선택한 행은 남기도록 요청한 행만 선택에서 뺀다.
+  const deselectApplies = (applyIds: number[]) =>
+    setRowSelection((prev) => deselectRows(prev, applyIds));
+
+  const openDeleteDialog = () => {
+    const applyIds = selectedApplyIds;
+    void showDialog(DIALOG_CONTENT.deleteApplies(applyIds.length), {
+      onPrimaryClick: () =>
+        deleteApplies({ applyIds }, { onSuccess: () => deselectApplies(applyIds) }),
+      fallbackFocusRef: listRef,
+    });
+  };
 
   if (hasErrorCode(error, "RECRUIT-1")) return <NotFoundPage />;
 
@@ -152,9 +203,28 @@ function DraftRecruitApplies({ recruitId }: DraftRecruitAppliesProps) {
         <ListToolbar
           totalCount={totalCount}
           filter={
-            <Filter fields={FILTER_FIELDS} values={filterValues} onValuesChange={setFilterValues} />
+            <Filter
+              fields={FILTER_FIELDS}
+              values={filterValues}
+              onValuesChange={handleFilterChange}
+            />
           }
-        />
+          actions={
+            showsSelectionActions && (
+              <BlockButton
+                feedback="destructive"
+                size="sm"
+                prefixIcon="trash"
+                disabled={isActionPending}
+                onClick={openDeleteDialog}
+              >
+                삭제
+              </BlockButton>
+            )
+          }
+        >
+          {showsSelectionActions && <SelectionCount count={selectedApplyIds.length} />}
+        </ListToolbar>
         <div ref={listRef} tabIndex={-1} className="flex flex-col items-center gap-10 outline-none">
           <DraftApplyList
             applies={applies}
@@ -170,6 +240,8 @@ function DraftRecruitApplies({ recruitId }: DraftRecruitAppliesProps) {
               listRef.current?.focus();
               void refetch();
             }}
+            rowSelection={rowSelection}
+            onRowSelectionChange={setRowSelection}
           />
         </div>
       </PageSection>
