@@ -1,0 +1,82 @@
+import { useMediaQueryFlags } from "@jects/jds/hooks";
+
+import type { SemesterMember } from "@/apis/member/schemas";
+import {
+  createDataTableColumnHelper,
+  DataTable,
+  EmptyValue,
+  useDataTable,
+} from "@/components/common/data-table";
+import { JobFamilyBadge } from "@/components/member/job-family-badge/JobFamilyBadge";
+import { CAREER_DETAILS_LABELS, EXPERIENCE_PERIOD_LABELS } from "@/constants/apply";
+import { ACTIVITY_STATUS_LABELS } from "@/constants/member";
+import type { DelayedLoading } from "@/hooks/useDelayedLoading";
+import { formatPhoneNumber } from "@/utils/phoneNumber";
+
+const columnHelper = createDataTableColumnHelper<SemesterMember>();
+
+const nameColumn = columnHelper.accessor("name", {
+  header: "이름",
+  cell: ({ getValue }) => getValue() ?? <EmptyValue />,
+  meta: {
+    cellType: "title",
+    getDescription: ({ phoneNumber }) =>
+      phoneNumber ? formatPhoneNumber(phoneNumber) : <EmptyValue />,
+  },
+});
+
+const jobFamilyColumn = columnHelper.accessor("jobFamily", {
+  header: "포지션",
+  meta: { skeletonShape: { width: 88, height: 22, radius: "4" } },
+  cell: ({ getValue }) => <JobFamilyBadge jobFamily={getValue()} />,
+});
+
+const mobileColumns = columnHelper.columns([nameColumn, jobFamilyColumn]);
+
+// TODO: 목록 응답에 비고가 추가되면 비고 열을 추가한다.
+const columns = columnHelper.columns([
+  nameColumn,
+  jobFamilyColumn,
+  columnHelper.accessor("careerDetails", {
+    header: "구성원 신분",
+    cell: ({ getValue }) => {
+      const careerDetails = getValue();
+      return careerDetails ? CAREER_DETAILS_LABELS[careerDetails] : <EmptyValue />;
+    },
+  }),
+  columnHelper.accessor("experiencePeriod", {
+    header: "직무 관련 경험 기간",
+    cell: ({ getValue }) => {
+      const experiencePeriod = getValue();
+      return experiencePeriod ? EXPERIENCE_PERIOD_LABELS[experiencePeriod] : <EmptyValue />;
+    },
+  }),
+  columnHelper.accessor("status", {
+    header: "활동 상태",
+    cell: ({ getValue }) => ACTIVITY_STATUS_LABELS[getValue()],
+  }),
+]);
+
+const getMemberRowId = (member: SemesterMember) => String(member.memberActivityId);
+
+interface SemesterMembersTableProps {
+  members: SemesterMember[];
+  loading: DelayedLoading;
+  skeletonRowCount: number;
+}
+
+export function SemesterMembersTable({
+  members,
+  loading,
+  skeletonRowCount,
+}: SemesterMembersTableProps) {
+  const { isMobile } = useMediaQueryFlags();
+
+  const table = useDataTable({
+    data: members,
+    columns: isMobile ? mobileColumns : columns,
+    getRowId: getMemberRowId,
+  });
+
+  return <DataTable table={table} loading={loading} skeletonRowCount={skeletonRowCount} />;
+}
