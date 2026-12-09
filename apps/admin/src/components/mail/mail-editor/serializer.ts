@@ -12,6 +12,7 @@ const BADGE_TABLE_SELECTOR = 'table[data-block="callout-badge"]';
 const CALLOUT_SELECTOR = 'table[data-block="callout"]';
 const CALLOUT_CELL_SELECTOR = `${CALLOUT_SELECTOR} > tbody > tr > td[data-content]`;
 const TABLE_RESET = 'role="presentation" cellpadding="0" cellspacing="0" border="0"';
+const TEXT_BLOCK_SELECTOR = "p, h1, h2, h3";
 
 /**
  * toMailHtml이 추가한 번호 배지 `<table>`과 인라인 스타일을 제거한다.
@@ -26,6 +27,11 @@ export function toEditorContent(html: string) {
   });
   template.content.querySelectorAll("[style]").forEach((element) => {
     element.removeAttribute("style");
+  });
+  template.content.querySelectorAll(TEXT_BLOCK_SELECTOR).forEach((block) => {
+    if (block.childNodes.length === 1 && block.firstChild?.nodeName === "BR") {
+      block.replaceChildren();
+    }
   });
   return template.innerHTML;
 }
@@ -74,6 +80,12 @@ export function toMailHtml(html: string) {
   if (last?.tagName === "P" && !last.hasAttribute("data-block") && last.childNodes.length === 0) {
     last.remove();
   }
+
+  template.content.querySelectorAll(TEXT_BLOCK_SELECTOR).forEach((block) => {
+    if (block.childNodes.length === 0) {
+      block.append(template.content.ownerDocument.createElement("br"));
+    }
+  });
 
   template.content.querySelectorAll(CALLOUT_CELL_SELECTOR).forEach((cell) => {
     const children = Array.from(cell.children);
