@@ -13,12 +13,6 @@ const CALLOUT_SELECTOR = 'table[data-block="callout"]';
 const CALLOUT_CELL_SELECTOR = `${CALLOUT_SELECTOR} > tbody > tr > td[data-content]`;
 const TABLE_RESET = 'role="presentation" cellpadding="0" cellspacing="0" border="0"';
 
-const BADGE_TABLE_MARGINS: Record<string, string> = {
-  left: "0",
-  center: "0 auto",
-  right: "0 0 0 auto",
-};
-
 /**
  * toMailHtml이 추가한 번호 배지 `<table>`과 인라인 스타일을 제거한다.
  * 스타일은 각 노드의 renderHTML이 다시 적용한다.
@@ -49,18 +43,20 @@ function applySpacing(blocks: Element[]) {
   });
 }
 
-function wrapWithBadge(title: Element, number: number) {
+function wrapWithBadge(title: HTMLElement, number: number) {
   const align = title.getAttribute("align") ?? "left";
-  const margin = BADGE_TABLE_MARGINS[align] ?? BADGE_TABLE_MARGINS.left;
   const wrapper = parseFragment(
-    `<table ${TABLE_RESET} data-block="callout-badge" align="${align}" style="margin:${margin}"><tbody><tr>` +
+    `<table ${TABLE_RESET} width="100%" data-block="callout-badge" style="margin-bottom:${title.style.marginBottom}"><tbody><tr><td align="${align}">` +
+      `<table ${TABLE_RESET}><tbody><tr>` +
       `<td valign="middle" width="30" style="width:30px"><table ${TABLE_RESET} width="30" height="30" bgcolor="${ACCENT_COLOR}" style="${MAIL_STYLES.calloutBadge}"><tbody><tr><td align="center" valign="middle" style="${MAIL_STYLES.calloutBadgeText}">${number}</td></tr></tbody></table></td>` +
       `<td style="${MAIL_STYLES.calloutGap}">&nbsp;</td>` +
       `<td valign="middle" data-content=""></td>` +
-      "</tr></tbody></table>"
+      "</tr></tbody></table>" +
+      "</td></tr></tbody></table>"
   ).content.firstElementChild;
   if (wrapper == null) return;
 
+  appendStyle(title, "margin:0");
   title.replaceWith(wrapper);
   wrapper.querySelector("td[data-content]")?.append(title);
 }
@@ -87,7 +83,8 @@ export function toMailHtml(html: string) {
     const first = children[0];
     if (
       callout?.getAttribute("data-numbered") !== "false" &&
-      first?.matches(CALLOUT_TITLE_SELECTOR) === true
+      first instanceof HTMLElement &&
+      first.matches(CALLOUT_TITLE_SELECTOR)
     ) {
       count += 1;
       wrapWithBadge(first, count);
