@@ -22,7 +22,11 @@ import { useDelayedLoading } from "@/hooks/useDelayedLoading";
 
 import { AnswerFields } from "./AnswerFields";
 import { BasicInfoFields } from "./BasicInfoFields";
-import { submittedApplyFormSchema, toEditApplyRequest, toFormValues } from "./schemas";
+import {
+  submittedApplyFormSchema,
+  toSubmittedEditApplyRequest,
+  toSubmittedFormValues,
+} from "./schemas";
 
 function isApplyDeletedError(error: unknown) {
   return hasErrorCode(error, "APPLY-1");
@@ -46,7 +50,7 @@ export function SubmittedApplyDrawer({
   const isDeleted = isApplyDeletedError(error);
   const form = useForm({
     resolver: zodResolver(submittedApplyFormSchema),
-    values: data && toFormValues(data),
+    values: data && toSubmittedFormValues(data),
     // 편집 중 재조회되어도 사용자가 수정한 값은 덮어쓰지 않는다.
     // form.reset()에도 적용되므로 편집을 끝낼 때는 끄고 호출한다.
     resetOptions: { keepDirtyValues: true },
@@ -60,7 +64,7 @@ export function SubmittedApplyDrawer({
     saveDialogContent: DIALOG_CONTENT.saveApply,
     discardDialogContent: DIALOG_CONTENT.discardApplyChanges,
     isSaving,
-    onSave: (values) => editApply({ applyId, body: toEditApplyRequest(values) }),
+    onSave: (values) => editApply({ applyId, body: toSubmittedEditApplyRequest(values) }),
     onClose,
     isDeletedError: isApplyDeletedError,
   });
