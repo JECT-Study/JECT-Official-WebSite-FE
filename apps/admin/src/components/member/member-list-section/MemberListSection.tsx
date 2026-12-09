@@ -17,10 +17,17 @@ interface MemberPage<TMember> {
 
 interface MemberListSectionProps<TMember> {
   query: UseInfiniteQueryResult<InfiniteData<MemberPage<TMember>>>;
+  filter?: ReactNode;
+  isFiltered?: boolean;
   children: (members: TMember[], loading: DelayedLoading) => ReactNode;
 }
 
-export function MemberListSection<TMember>({ query, children }: MemberListSectionProps<TMember>) {
+export function MemberListSection<TMember>({
+  query,
+  filter,
+  isFiltered = false,
+  children,
+}: MemberListSectionProps<TMember>) {
   const {
     data,
     isPending,
@@ -49,14 +56,18 @@ export function MemberListSection<TMember>({ query, children }: MemberListSectio
 
   return (
     <PageSection title="구성원 목록">
-      <ListToolbar totalCount={totalCount} />
+      <ListToolbar totalCount={totalCount} filter={filter} />
       <div ref={listRef} tabIndex={-1} className="flex flex-col items-center gap-10 outline-none">
         {!listLoading.isLoading && !data ? (
           isError && (
             <LoadErrorState {...EMPTY_STATE_CONTENT.membersLoadFailed} onRetry={handleRetry} />
           )
         ) : !listLoading.isLoading && isEmpty ? (
-          <EmptyState {...EMPTY_STATE_CONTENT.membersEmpty} />
+          <EmptyState
+            {...(isFiltered
+              ? EMPTY_STATE_CONTENT.membersFilteredEmpty
+              : EMPTY_STATE_CONTENT.membersEmpty)}
+          />
         ) : (
           <>
             {children(members, listLoading)}
