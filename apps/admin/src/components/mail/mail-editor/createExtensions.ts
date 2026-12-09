@@ -35,6 +35,10 @@ export type TextAlign = (typeof TEXT_ALIGNS)[number];
 
 export const TEXT_ALIGN_TYPES = ["heading", "paragraph", "caption", "calloutTitle"];
 
+function parseTextAlign(value: string | null): TextAlign | null {
+  return TEXT_ALIGNS.find((align) => align === value) ?? null;
+}
+
 // Tiptap의 기본 TextAlign 확장은 정렬 정보를 인라인 스타일로 저장하고 읽는다.
 // 메일 클라이언트마다 지원 방식이 다르므로 align 속성도 함께 저장한다. 불러올 때는 인라인 스타일을 제거하므로 align 속성에서 정렬 정보를 읽는다.
 const MailTextAlign = Extension.create({
@@ -47,7 +51,7 @@ const MailTextAlign = Extension.create({
         attributes: {
           textAlign: {
             default: null,
-            parseHTML: (element) => element.getAttribute("align"),
+            parseHTML: (element) => parseTextAlign(element.getAttribute("align")),
             renderHTML: (attributes) => {
               const align = attributes.textAlign as TextAlign | null;
               return align == null ? {} : { align, style: `text-align:${align}` };
