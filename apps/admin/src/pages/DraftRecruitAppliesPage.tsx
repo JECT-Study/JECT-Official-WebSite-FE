@@ -5,11 +5,11 @@ import { BlockButton, EmptyState } from "@jects/jds";
 import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query";
 import { useParams } from "react-router-dom";
 
-import type { DraftAppliesCondition } from "@/apis/apply/api";
 import { applyQueries } from "@/apis/apply/queries";
 import type { DraftApply } from "@/apis/apply/schemas";
 import { DraftAppliesTable } from "@/components/apply/draft-applies-table/DraftAppliesTable";
 import { Filter } from "@/components/common/filter/Filter";
+import { toFilterOptions } from "@/components/common/filter/toFilterOptions";
 import type { FilterField, FilterValues } from "@/components/common/filter/types";
 import { useFilterSearchParams } from "@/components/common/filter/useFilterSearchParams";
 import { ListToolbar } from "@/components/common/list-toolbar/ListToolbar";
@@ -28,20 +28,12 @@ import { parseIdParam } from "@/utils/parseIdParam";
 
 const PAGE_SIZE = 30;
 
-const toOptions = (labels: Record<string, string>) =>
-  Object.entries(labels).map(([value, label]) => ({ value, label }));
-
 const FILTER_FIELDS = [
-  { id: "careerDetails", label: "지원자 신분", options: toOptions(CAREER_DETAILS_LABELS) },
+  { id: "careerDetails", label: "지원자 신분", options: toFilterOptions(CAREER_DETAILS_LABELS) },
 ] as const satisfies readonly FilterField[];
 
-// 옵션 값이 FILTER_FIELDS에서 오므로 각 필드의 타입으로 좁힌다.
-type DraftAppliesFilterValues = Pick<DraftAppliesCondition, "careerDetails">;
-
 // 칩만 추가하고 고르지 않은 필터는 조건에서 빼야 같은 쿼리 키로 유지된다.
-function toFilterCondition(filterValues: FilterValues<typeof FILTER_FIELDS>) {
-  const { careerDetails } = filterValues as DraftAppliesFilterValues;
-
+function toFilterCondition({ careerDetails }: FilterValues<typeof FILTER_FIELDS>) {
   return {
     careerDetails: careerDetails?.length ? careerDetails : undefined,
   };
