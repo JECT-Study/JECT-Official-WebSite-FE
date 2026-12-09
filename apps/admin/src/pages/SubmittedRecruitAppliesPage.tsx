@@ -31,17 +31,20 @@ import { ListToolbar } from "@/components/common/list-toolbar/ListToolbar";
 import { SelectionCount } from "@/components/common/list-toolbar/SelectionCount";
 import { LoadErrorState } from "@/components/common/load-error-state/LoadErrorState";
 import { LoadMoreButton } from "@/components/common/load-more-button/LoadMoreButton";
+import { TextSkeleton } from "@/components/common/text-skeleton/TextSkeleton";
 import { useHeaderActionSlot } from "@/components/layout/HeaderActionSlotContext";
 import { PageSection } from "@/components/layout/PageSection";
 import { CAREER_DETAILS_LABELS, SELECTION_RESULT_LABELS } from "@/constants/apply";
 import { DIALOG_CONTENT } from "@/constants/dialog";
 import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
+import { PAGE_TITLE } from "@/constants/pageTitle";
 import { TOAST_CONTENT } from "@/constants/toast";
 import { useDeleteAppliesMutation } from "@/hooks/apply/useDeleteAppliesMutation";
 import { useUpdateSelectionResultsMutation } from "@/hooks/apply/useUpdateSelectionResultsMutation";
 import { useCompleteRecruitMutation } from "@/hooks/recruit/useCompleteRecruitMutation";
 import { type DelayedLoading, useDelayedLoading } from "@/hooks/useDelayedLoading";
 import NotFoundPage from "@/pages/NotFoundPage";
+import { cn } from "@/utils/cn";
 import { parseIdParam } from "@/utils/parseIdParam";
 
 const PAGE_SIZE = 30;
@@ -265,14 +268,14 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
     });
   };
 
-  // TODO: 공고 정보를 받을 API가 정해지면 제목을 연결하고, 검토 확정된 공고는 검토 확정 버튼을 비활성화한다.
-  const recruitTitle = "젝트 메이커스 팀 프론트엔드 개발자(FE) 모집";
+  // TODO: 공고의 검토 확정 여부를 받을 API가 정해지면 검토 확정된 공고는 검토 확정 버튼을 비활성화한다.
+  const recruitTitle = data?.pages[0].recruitTitle;
 
   if (hasErrorCode(error, "RECRUIT-1")) return <NotFoundPage />;
 
   return (
     <>
-      <title>{recruitTitle}</title>
+      <title>{recruitTitle ?? PAGE_TITLE.submittedApplies}</title>
       {headerActionSlot &&
         createPortal(
           <BlockButton
@@ -287,7 +290,14 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
           headerActionSlot
         )}
       <PageSection
-        title={recruitTitle}
+        title={
+          recruitTitle ??
+          (listLoading.isLoading && (
+            <span className={cn(!listLoading.isVisible && "invisible")}>
+              <TextSkeleton width={280} />
+            </span>
+          ))
+        }
         actions={
           <>
             <BlockButton hierarchy="primary" variant="outlined" size="sm" prefixIcon="clock-3">
