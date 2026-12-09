@@ -128,6 +128,7 @@ export function RecruitCard({ recruit, href, showResults }: RecruitCardProps) {
         </>
       }
       period={formatPeriod(startDate, endDate)}
+      // TODO: 응답에 임시 저장 지원서 수가 추가되면 임시 저장 공고에는 그 값을 표시한다.
       applyCount={submittedApplyCount}
       results={showResults ? `${passedCount}/${failedCount}/${waitlistedCount}` : undefined}
       href={href}

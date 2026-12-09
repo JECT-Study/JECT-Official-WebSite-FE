@@ -4,6 +4,7 @@ export const ROUTES = {
   submittedApplies: "/applies/submitted",
   submittedRecruitApplies: "/applies/submitted/:recruitId",
   draftApplies: "/applies/drafts",
+  draftRecruitApplies: "/applies/drafts/:recruitId",
   members: "/members",
   makerMembers: "/members/makers",
   supporterMembers: "/members/supporters",
@@ -17,4 +18,5 @@ export const routeTo = {
   home: () => ROUTES.home,
   login: (redirectPath: string) => `${ROUTES.login}?redirect=${encodeURIComponent(redirectPath)}`,
   submittedRecruitApplies: (recruitId: number) => `${ROUTES.submittedApplies}/${recruitId}`,
+  draftRecruitApplies: (recruitId: number) => `${ROUTES.draftApplies}/${recruitId}`,
 } as const;
