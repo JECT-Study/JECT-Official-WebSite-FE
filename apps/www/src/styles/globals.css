@@ -3,6 +3,19 @@
 @import "tailwindcss";
 @import "@ject/styles";
 
+@layer jds {
+  :root {
+    --typo-primitive-typeface-title: var(--font-pretendard);
+    --typo-primitive-typeface-label: var(--font-pretendard);
+    --typo-primitive-typeface-body: var(--font-pretendard);
+    --typo-primitive-typeface-syntax: var(--font-d2coding);
+  }
+
+  body {
+    font-family: var(--font-pretendard), var(--font-d2coding), sans-serif;
+  }
+}
+
 @theme {
   --container-content: 922px;
   --container-narrow: 656px;

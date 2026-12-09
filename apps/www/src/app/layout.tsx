@@ -14,6 +14,8 @@ import {
   SITE_URL,
 } from "@/constants/metadata";
 import { THEME_STORAGE_KEY } from "@/constants/theme";
+import { d2Coding, pretendard } from "@/styles/fonts";
+import { cn } from "@/utils/cn";
 
 import { Providers } from "./providers";
 
@@ -52,7 +54,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="ko" suppressHydrationWarning>
+    <html lang="ko" className={cn(pretendard.variable, d2Coding.variable)} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
