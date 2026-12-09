@@ -1,6 +1,7 @@
 import { MultiSelectField, SelectField, Textarea, TextField } from "@jects/jds";
 import { Controller, useFormContext } from "react-hook-form";
 
+import type { SelectionResult } from "@/apis/apply/schemas";
 import {
   careerDetailsSchema,
   experiencePeriodSchema,
@@ -19,7 +20,7 @@ import { JOB_FAMILIES, JOB_FAMILY_LABELS } from "@/constants/jobFamily";
 import { RECRUIT_TYPE_LABELS } from "@/constants/recruitType";
 import { toOptions } from "@/utils/toOptions";
 
-import { MAX_INTERESTED_DOMAINS, MAX_NOTE_LENGTH, type SubmittedApplyFormValues } from "./schemas";
+import { type ApplyFormValues, MAX_INTERESTED_DOMAINS, MAX_NOTE_LENGTH } from "./schemas";
 
 const JOB_FAMILY_OPTIONS = toOptions(JOB_FAMILIES, JOB_FAMILY_LABELS);
 const RECRUIT_TYPE_OPTIONS = toOptions(recruitTypeSchema.options, RECRUIT_TYPE_LABELS);
@@ -35,17 +36,27 @@ const INTERESTED_DOMAIN_OPTIONS = toOptions(
 );
 const SELECTION_RESULT_OPTIONS = toOptions(selectionResultSchema.options, SELECTION_RESULT_LABELS);
 
+// 임시 저장 지원서 폼에는 합격 여부가 없다.
+interface BasicInfoFormValues extends ApplyFormValues {
+  selectionResult?: SelectionResult;
+}
+
 interface BasicInfoFieldsProps {
   isEditing: boolean;
   waitlistNumber?: number | null;
+  selectionResultDisabled?: boolean;
 }
 
-export function BasicInfoFields({ isEditing, waitlistNumber }: BasicInfoFieldsProps) {
+export function BasicInfoFields({
+  isEditing,
+  waitlistNumber,
+  selectionResultDisabled,
+}: BasicInfoFieldsProps) {
   const {
     register,
     control,
     formState: { errors },
-  } = useFormContext<SubmittedApplyFormValues>();
+  } = useFormContext<BasicInfoFormValues>();
 
   return (
     <div className="flex flex-col gap-16 border-b border-stroke-alpha-subtler px-margin-lg pt-8 pb-20">
@@ -172,11 +183,12 @@ export function BasicInfoFields({ isEditing, waitlistNumber }: BasicInfoFieldsPr
             </MultiSelectField.Footer>
           )}
         </MultiSelectField>
-        <SelectField readonly={!isEditing}>
+        <SelectField readonly={!isEditing} disabled={selectionResultDisabled}>
           <SelectField.Label>합격 여부</SelectField.Label>
           <Controller
             control={control}
             name="selectionResult"
+            disabled={selectionResultDisabled}
             render={({ field }) => (
               <SelectField.Input
                 options={SELECTION_RESULT_OPTIONS}
@@ -187,7 +199,7 @@ export function BasicInfoFields({ isEditing, waitlistNumber }: BasicInfoFieldsPr
             )}
           />
         </SelectField>
-        <TextField readonly>
+        <TextField readonly disabled={selectionResultDisabled}>
           <TextField.Label tooltip="지원서 목록에서 변경">예비 번호</TextField.Label>
           <TextField.Input
             placeholder="예비 합격 상태일 때 확인할 수 있어요"
