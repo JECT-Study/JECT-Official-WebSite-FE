@@ -30,6 +30,7 @@ interface DraftAppliesTableProps {
   applies: DraftApply[];
   rowSelection: RowSelectionState;
   onRowSelectionChange: OnChangeFn<RowSelectionState>;
+  onRowClick: (apply: DraftApply) => void;
   loading: DelayedLoading;
   skeletonRowCount: number;
 }
@@ -38,6 +39,7 @@ export function DraftAppliesTable({
   applies,
   rowSelection,
   onRowSelectionChange,
+  onRowClick,
   loading,
   skeletonRowCount,
 }: DraftAppliesTableProps) {
@@ -51,6 +53,7 @@ export function DraftAppliesTable({
     selection: isDesktop
       ? { rowSelection, onRowSelectionChange, canSelect: () => !loading.isLoading }
       : undefined,
+    rowClick: { onRowClick },
   });
 
   return <DataTable table={table} loading={loading} skeletonRowCount={skeletonRowCount} />;

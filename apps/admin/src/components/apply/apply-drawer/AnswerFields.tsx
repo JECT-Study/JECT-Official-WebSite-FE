@@ -7,7 +7,7 @@ import type { ApplyDetail } from "@/apis/apply/schemas";
 import { TOAST_CONTENT } from "@/constants/toast";
 import { showToast } from "@/utils/showToast";
 
-import type { SubmittedApplyFormValues } from "./schemas";
+import type { ApplyFormValues } from "./schemas";
 
 type QuestionInputType = "TEXT" | "URL" | "FILE";
 
@@ -51,8 +51,8 @@ interface PortfolioFilesProps {
 }
 
 function PortfolioFiles({ isEditing, portfolios }: PortfolioFilesProps) {
-  const { setValue } = useFormContext<SubmittedApplyFormValues>();
-  const deletePortfolioIds = useWatch<SubmittedApplyFormValues, "deletePortfolioIds">({
+  const { setValue } = useFormContext<ApplyFormValues>();
+  const deletePortfolioIds = useWatch<ApplyFormValues, "deletePortfolioIds">({
     name: "deletePortfolioIds",
     defaultValue: [],
   });
@@ -107,7 +107,7 @@ interface AnswerFieldProps {
 }
 
 function AnswerField({ isEditing, inputType, index, answer, portfolios }: AnswerFieldProps) {
-  const { register } = useFormContext<SubmittedApplyFormValues>();
+  const { register } = useFormContext<ApplyFormValues>();
 
   switch (inputType) {
     case "TEXT":
