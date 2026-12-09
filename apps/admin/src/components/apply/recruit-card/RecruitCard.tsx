@@ -74,12 +74,7 @@ function RecruitCardLayout({
   ];
 
   return (
-    <Card.Root
-      variant="plate"
-      interactive={href !== undefined}
-      aria-hidden={href ? undefined : true}
-      className="overflow-hidden"
-    >
+    <Card.Root variant="plate" interactive={href !== undefined} className="overflow-hidden">
       <div className="flex flex-col gap-12 border-b border-stroke-subtle p-margin-sm">
         <Card.Title className="text-title-1 font-title-subtle break-keep whitespace-normal">
           {title}

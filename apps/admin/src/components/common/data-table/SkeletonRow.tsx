@@ -24,7 +24,7 @@ interface SkeletonRowProps<TData extends RowData> {
 
 export function SkeletonRow<TData extends RowData>({ columns, visible }: SkeletonRowProps<TData>) {
   return (
-    <DataTableRow aria-hidden className={cn(!visible && "invisible")}>
+    <DataTableRow className={cn(!visible && "invisible")}>
       {columns.map((column) => {
         const meta = column.columnDef.meta;
 
