@@ -31,6 +31,7 @@ import { ListToolbar } from "@/components/common/list-toolbar/ListToolbar";
 import { SelectionCount } from "@/components/common/list-toolbar/SelectionCount";
 import { LoadErrorState } from "@/components/common/load-error-state/LoadErrorState";
 import { LoadMoreButton } from "@/components/common/load-more-button/LoadMoreButton";
+import { TextSkeleton } from "@/components/common/text-skeleton/TextSkeleton";
 import { useHeaderActionSlot } from "@/components/layout/HeaderActionSlotContext";
 import { PageSection } from "@/components/layout/PageSection";
 import { CAREER_DETAILS_LABELS, SELECTION_RESULT_LABELS } from "@/constants/apply";
@@ -43,6 +44,7 @@ import { useUpdateSelectionResultsMutation } from "@/hooks/apply/useUpdateSelect
 import { useCompleteRecruitMutation } from "@/hooks/recruit/useCompleteRecruitMutation";
 import { type DelayedLoading, useDelayedLoading } from "@/hooks/useDelayedLoading";
 import NotFoundPage from "@/pages/NotFoundPage";
+import { cn } from "@/utils/cn";
 import { parseIdParam } from "@/utils/parseIdParam";
 
 const PAGE_SIZE = 30;
@@ -288,7 +290,14 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
           headerActionSlot
         )}
       <PageSection
-        title={recruitTitle}
+        title={
+          recruitTitle ??
+          (listLoading.isLoading && (
+            <span className={cn(!listLoading.isVisible && "invisible")}>
+              <TextSkeleton width={280} />
+            </span>
+          ))
+        }
         actions={
           <>
             <BlockButton hierarchy="primary" variant="outlined" size="sm" prefixIcon="clock-3">
