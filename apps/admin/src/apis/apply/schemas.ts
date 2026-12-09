@@ -39,6 +39,22 @@ export const submittedAppliesSchema = z.object({
   totalCount: z.number(),
 }) satisfies z.ZodType<Schemas["ApplyListResponseSubmittedApplyResponse"]>;
 
+const draftApplySchema = z.object({
+  applyId: z.number(),
+  name: z.string().nullable(),
+  phoneNumber: z.string().nullable(),
+  careerDetails: careerDetailsSchema.nullable(),
+}) satisfies z.ZodType<Schemas["TempSavedApplyResponse"]>;
+
+export const draftAppliesSchema = z.object({
+  recruitTitle: z.string().nullable(),
+  content: z.array(draftApplySchema),
+  size: z.number(),
+  hasNext: z.boolean(),
+  nextCursor: z.number().nullable(),
+  totalCount: z.number(),
+}) satisfies z.ZodType<Schemas["ApplyListResponseTempSavedApplyResponse"]>;
+
 export const regionSchema = z.enum([
   "SEOUL",
   "GYEONGGI",
@@ -121,6 +137,7 @@ export const deletedAppliesCountSchema = z.number() satisfies z.ZodType<DeletedA
 export type CareerDetails = z.infer<typeof careerDetailsSchema>;
 export type SelectionResult = z.infer<typeof selectionResultSchema>;
 export type SubmittedApply = z.infer<typeof submittedApplySchema>;
+export type DraftApply = z.infer<typeof draftApplySchema>;
 export type Region = z.infer<typeof regionSchema>;
 export type ExperiencePeriod = z.infer<typeof experiencePeriodSchema>;
 export type ApplyDetail = z.infer<typeof applyDetailSchema>;
