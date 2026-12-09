@@ -157,15 +157,19 @@ function findCallout(editor: Editor) {
   return null;
 }
 
-/** 콜아웃 제목은 다른 블록으로 바꿀 수 없다. 스키마상으로는 허용되므로 명령 전에 확인한다. */
-export function canChangeBlockType(editor: Editor) {
+export function includesCalloutTitle(editor: Editor) {
   const { from, to } = editor.state.selection;
   let includesTitle = editor.isActive("calloutTitle");
   editor.state.doc.nodesBetween(from, to, (node) => {
     if (node.type.name === "calloutTitle") includesTitle = true;
     return !includesTitle;
   });
-  return !includesTitle;
+  return includesTitle;
+}
+
+/** 콜아웃 제목은 다른 블록으로 바꿀 수 없다. 스키마상으로는 허용되므로 명령 전에 확인한다. */
+export function canChangeBlockType(editor: Editor) {
+  return !includesCalloutTitle(editor);
 }
 
 export function isInCallout(editor: Editor) {

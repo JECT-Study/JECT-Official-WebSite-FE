@@ -4,7 +4,13 @@ import { BlockButton, Divider, DropdownMenu, type IconName, Tooltip } from "@jec
 import { NodeSelection } from "@tiptap/pm/state";
 import { type Editor, useEditorState } from "@tiptap/react";
 
-import { canChangeBlockType, insertCallout, isInCallout, unwrapCallout } from "./Callout";
+import {
+  canChangeBlockType,
+  includesCalloutTitle,
+  insertCallout,
+  isInCallout,
+  unwrapCallout,
+} from "./Callout";
 import {
   HEADING_LEVELS,
   type HeadingLevel,
@@ -52,7 +58,7 @@ const TOOLBAR_GROUPS: ToolbarAction[][] = [
       label: "굵게",
       icon: "bold",
       isActive: (editor) => editor.isActive("bold"),
-      canRun: (editor) => editor.can().toggleBold(),
+      canRun: (editor) => !includesCalloutTitle(editor) && editor.can().toggleBold(),
       run: (editor) => editor.chain().focus().toggleBold().run(),
     },
     {
@@ -147,7 +153,7 @@ function FontColorMenu({ editor }: FontColorMenuProps) {
     editor,
     selector: ({ editor }) => ({
       fontColor: getFontColor(editor),
-      canSetColor: editor.can().setMark("fontColor"),
+      canSetColor: !includesCalloutTitle(editor) && editor.can().setMark("fontColor"),
     }),
   });
 
