@@ -1,4 +1,4 @@
-import { type KeyboardEvent, useEffect, useState } from "react";
+import { type KeyboardEvent, useEffect, useRef, useState } from "react";
 
 import { Divider, IconButton } from "@jects/jds";
 import { type Editor, useEditorState } from "@tiptap/react";
@@ -23,6 +23,7 @@ interface LinkPopoverProps {
 export function LinkPopover({ editor }: LinkPopoverProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [url, setUrl] = useState("");
+  const isClosedByEscapeRef = useRef(false);
 
   const isActive = useEditorState({ editor, selector: ({ editor }) => editor.isActive("link") });
 
@@ -96,7 +97,15 @@ export function LinkPopover({ editor }: LinkPopoverProps) {
           align="start"
           sideOffset={8}
           className="z-floated outline-none"
-          onCloseAutoFocus={(event) => event.preventDefault()}
+          onEscapeKeyDown={() => {
+            isClosedByEscapeRef.current = true;
+          }}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            if (!isClosedByEscapeRef.current) return;
+            isClosedByEscapeRef.current = false;
+            editor.commands.focus();
+          }}
         >
           <div className="flex items-center gap-4 rounded-8 border border-stroke-alpha-subtler bg-surface-standard p-8 shadow-overlay">
             <input
