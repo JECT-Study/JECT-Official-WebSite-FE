@@ -63,6 +63,11 @@ export const TOAST_CONTENT = {
     title: "지원서 목록을 불러오지 못했어요",
     description: RETRY_DESCRIPTION,
   },
+  loadMembersFailed: {
+    variant: "destructive",
+    title: "구성원 목록을 불러오지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
   appliesDeleted: (count: number) => ({
     variant: "positive",
     title: `${count}개를 삭제했어요`,

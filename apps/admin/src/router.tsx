@@ -10,9 +10,12 @@ import DraftRecruitAppliesPage from "@/pages/DraftRecruitAppliesPage";
 import ErrorPage from "@/pages/ErrorPage";
 import HomePage from "@/pages/HomePage";
 import LoginPage from "@/pages/LoginPage";
+import MakersMembersPage from "@/pages/MakersMembersPage";
+import MembersPage from "@/pages/MembersPage";
 import NotFoundPage from "@/pages/NotFoundPage";
 import SubmittedAppliesPage from "@/pages/SubmittedAppliesPage";
 import SubmittedRecruitAppliesPage from "@/pages/SubmittedRecruitAppliesPage";
+import SupportersMembersPage from "@/pages/SupportersMembersPage";
 
 export const router = createBrowserRouter([
   {
@@ -36,6 +39,9 @@ export const router = createBrowserRouter([
           { path: ROUTES.home, element: <HomePage /> },
           { path: ROUTES.submittedApplies, element: <SubmittedAppliesPage /> },
           { path: ROUTES.draftApplies, element: <DraftAppliesPage /> },
+          { path: ROUTES.members, element: <MembersPage /> },
+          { path: ROUTES.makerMembers, element: <MakersMembersPage /> },
+          { path: ROUTES.supporterMembers, element: <SupportersMembersPage /> },
           { path: ROUTES.accounts, element: <AccountsPage /> },
           { path: ROUTES.submittedRecruitApplies, element: <SubmittedRecruitAppliesPage /> },
           { path: ROUTES.draftRecruitApplies, element: <DraftRecruitAppliesPage /> },
