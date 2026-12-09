@@ -4,8 +4,8 @@ import { type Editor, EditorContent, useEditor } from "@tiptap/react";
 
 import { cn } from "@/utils/cn";
 
-import { createExtensions } from "./MailEditor.extensions";
-import { toEditorContent, toMailHtml } from "./MailEditor.utils";
+import { createExtensions } from "./createExtensions";
+import { toEditorContent, toMailHtml } from "./toMailHtml";
 import { Toolbar } from "./Toolbar";
 
 interface MailEditorProps {
