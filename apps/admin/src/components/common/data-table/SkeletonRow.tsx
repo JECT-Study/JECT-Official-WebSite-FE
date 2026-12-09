@@ -5,6 +5,7 @@ import { TextSkeleton } from "@/components/common/text-skeleton/TextSkeleton";
 import { cn } from "@/utils/cn";
 
 import type { DataTableFeatures } from "./createDataTableFeatures";
+import { SELECT_COLUMN_ID } from "./createSelectColumn";
 import {
   DataTableCell,
   DataTableControlCell,
@@ -30,7 +31,7 @@ export function SkeletonRow<TData extends RowData>({ columns, visible }: Skeleto
         if (meta?.cellType === "control") {
           return (
             <DataTableControlCell key={column.id}>
-              <Checkbox size="lg" disabled />
+              {column.id === SELECT_COLUMN_ID && <Checkbox size="lg" disabled />}
             </DataTableControlCell>
           );
         }

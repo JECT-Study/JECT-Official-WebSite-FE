@@ -13,6 +13,7 @@ import {
 import type { DelayedLoading } from "@/hooks/useDelayedLoading";
 
 import type { DataTableFeatures } from "./createDataTableFeatures";
+import { SELECT_COLUMN_ID } from "./createSelectColumn";
 import {
   DataTableBody,
   DataTableCell,
@@ -38,7 +39,11 @@ function HeaderCell<TData extends RowData>({ header, loading }: HeaderCellProps<
   if (header.column.columnDef.meta?.cellType === "control") {
     return (
       <DataTableControlHeaderItem>
-        {loading ? <Checkbox size="lg" disabled /> : <FlexRender header={header} />}
+        {loading && header.column.id === SELECT_COLUMN_ID ? (
+          <Checkbox size="lg" disabled />
+        ) : (
+          <FlexRender header={header} />
+        )}
       </DataTableControlHeaderItem>
     );
   }
