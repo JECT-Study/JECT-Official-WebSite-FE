@@ -4,15 +4,15 @@ import { BlockButton, Divider, DropdownMenu, type IconName, Tooltip } from "@jec
 import { NodeSelection } from "@tiptap/pm/state";
 import { type Editor, useEditorState } from "@tiptap/react";
 
-import { canChangeBlockType, insertCallout, isInCallout, unwrapCallout } from "./callout";
-import { LinkPopover } from "./LinkPopover";
+import { canChangeBlockType, insertCallout, isInCallout, unwrapCallout } from "./Callout";
 import {
   HEADING_LEVELS,
   type HeadingLevel,
   TEXT_ALIGN_TYPES,
   TEXT_ALIGNS,
   type TextAlign,
-} from "./MailEditor.extensions";
+} from "./createExtensions";
+import { LinkPopover } from "./LinkPopover";
 import { FONT_COLOR_PRESETS, getBlockColor } from "./mailStyles";
 import { ToolbarButton } from "./ToolbarButton";
 

@@ -3,7 +3,7 @@ import { Placeholder, Selection } from "@tiptap/extensions";
 import { Extension, Mark, mergeAttributes, Node } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 
-import { Callout, CalloutTitle } from "./callout";
+import { Callout, CalloutTitle } from "./Callout";
 import { MAIL_STYLES } from "./mailStyles";
 
 export const HEADING_LEVELS = [1, 2, 3] as const;
