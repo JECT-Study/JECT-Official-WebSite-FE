@@ -8,13 +8,13 @@ import type { ApplyManagementRecruitsQuery } from "@/apis/recruit/api";
 import { recruitQueries } from "@/apis/recruit/queries";
 import type { ApplyManagementRecruit } from "@/apis/recruit/schemas";
 import type { JobFamily, RecruitType } from "@/apis/schemas";
-import { JobFamilyFilterButton } from "@/components/apply/job-family-filter/JobFamilyFilterButton";
 import { LoadErrorState } from "@/components/common/load-error-state/LoadErrorState";
 import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
 import { TOAST_CONTENT } from "@/constants/toast";
 import { type DelayedLoading, useDelayedLoading } from "@/hooks/useDelayedLoading";
 import { cn } from "@/utils/cn";
 
+import { JobFamilyFilterButton } from "./JobFamilyFilterButton";
 import { RecruitCard, RecruitCardSkeleton } from "./RecruitCard";
 
 interface RecruitTab {
