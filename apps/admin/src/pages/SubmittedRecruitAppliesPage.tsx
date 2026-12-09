@@ -377,6 +377,7 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
         applyId={openedApplyId}
         open={isDrawerOpen}
         onClose={() => setIsDrawerOpen(false)}
+        fallbackFocusRef={listRef}
       />
       <WaitlistOrderModal
         recruitId={recruitId}

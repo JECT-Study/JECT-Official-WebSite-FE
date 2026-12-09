@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { type RefObject, useRef, useState } from "react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { hasErrorCode } from "@ject/api-client";
@@ -44,9 +44,15 @@ interface SubmittedApplyDrawerProps {
   applyId: number | null;
   open: boolean;
   onClose: () => void;
+  fallbackFocusRef?: RefObject<HTMLElement | null>;
 }
 
-export function SubmittedApplyDrawer({ applyId, open, onClose }: SubmittedApplyDrawerProps) {
+export function SubmittedApplyDrawer({
+  applyId,
+  open,
+  onClose,
+  fallbackFocusRef,
+}: SubmittedApplyDrawerProps) {
   const [isEditing, setIsEditing] = useState(false);
   const { data, error, refetch } = useQuery({ ...applyQueries.detail(applyId), enabled: open });
   const isDeleted = hasErrorCode(error, "APPLY-1");
@@ -124,6 +130,7 @@ export function SubmittedApplyDrawer({ applyId, open, onClose }: SubmittedApplyD
         });
       }}
       title="지원서 정보"
+      fallbackFocusRef={fallbackFocusRef}
       headerAction={
         isEditing ? (
           <EditingActions
