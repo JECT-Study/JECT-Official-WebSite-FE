@@ -26,6 +26,10 @@ export const EMPTY_STATE_CONTENT = {
     header: "제출 완료된 지원서가 없습니다",
     body: "지원서가 제출되면 확인할 수 있어요.",
   },
+  draftAppliesEmpty: {
+    header: "임시 저장된 지원서가 없습니다",
+    body: "지원서가 임시 저장되면 확인할 수 있어요.",
+  },
   appliesFilteredEmpty: {
     header: "선택한 조건에 맞는 지원서가 없습니다",
     body: "필터 조건을 바꾸거나 해제해 보세요.",
