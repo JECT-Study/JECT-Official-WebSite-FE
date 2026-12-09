@@ -34,11 +34,14 @@ export const CalloutTitle = Node.create({
 
   addKeyboardShortcuts() {
     const block = () => !canChangeBlockType(this.editor);
+    const blockBold = () => includesCalloutTitle(this.editor);
     return {
       "Mod-Alt-0": block,
       "Mod-Alt-1": block,
       "Mod-Alt-2": block,
       "Mod-Alt-3": block,
+      "Mod-b": blockBold,
+      "Mod-B": blockBold,
     };
   },
 });
