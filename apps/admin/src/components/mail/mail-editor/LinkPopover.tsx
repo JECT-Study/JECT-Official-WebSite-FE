@@ -46,7 +46,9 @@ export function LinkPopover({ editor }: LinkPopoverProps) {
     if (!editor.can().setLink({ href })) return;
 
     const chain = editor.chain().focus().extendMarkRange("link").setLink({ href });
-    if (editor.state.selection.empty) chain.insertContent({ type: "text", text: href });
+    if (editor.state.selection.empty && !editor.isActive("link")) {
+      chain.insertContent({ type: "text", text: href });
+    }
     chain.run();
     setIsOpen(false);
   };
