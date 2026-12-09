@@ -8,11 +8,13 @@ import { recruitQueries } from "@/apis/recruit/queries";
 import type { ApplyManagementRecruit } from "@/apis/recruit/schemas";
 import type { JobFamily, RecruitType } from "@/apis/schemas";
 import { JobFamilyFilterButton } from "@/components/apply/job-family-filter/JobFamilyFilterButton";
-import { RecruitCard } from "@/components/apply/recruit-card/RecruitCard";
+import { RecruitCard, RecruitCardSkeleton } from "@/components/apply/recruit-card/RecruitCard";
 import { LoadErrorState } from "@/components/common/load-error-state/LoadErrorState";
 import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
 import { PAGE_TITLE } from "@/constants/pageTitle";
 import { TOAST_CONTENT } from "@/constants/toast";
+import { type DelayedLoading, useDelayedLoading } from "@/hooks/useDelayedLoading";
+import { cn } from "@/utils/cn";
 
 interface RecruitTab {
   type: RecruitType;
@@ -44,20 +46,28 @@ const RECRUIT_TABS = [
   },
 ] as const satisfies readonly RecruitTab[];
 
+const SKELETON_CARD_COUNT = 4;
+
 const SEARCH_PARAM = { tab: "tab", jobFamily: "jobFamily" } as const;
 
 const toParam = (value: string) => value.toLowerCase();
 
 interface RecruitListProps {
   recruits: ApplyManagementRecruit[];
-  isLoading: boolean;
+  loading: DelayedLoading;
   isError: boolean;
   onRetry: () => void;
 }
 
-function RecruitList({ recruits, isLoading, isError, onRetry }: RecruitListProps) {
-  if (isLoading) {
-    return <EmptyState header="공고 목록을 불러오는 중입니다" body="잠시만 기다려주세요." />;
+function RecruitList({ recruits, loading, isError, onRetry }: RecruitListProps) {
+  if (loading.isVisible || (loading.isLoading && recruits.length === 0)) {
+    return (
+      <div className={cn("contents", !loading.isVisible && "invisible")}>
+        {Array.from({ length: SKELETON_CARD_COUNT }, (_, index) => (
+          <RecruitCardSkeleton key={index} />
+        ))}
+      </div>
+    );
   }
 
   if (isError) {
@@ -93,6 +103,7 @@ export default function SubmittedAppliesPage() {
     placeholderData: keepPreviousData,
     meta: { refetchErrorToast: TOAST_CONTENT.loadRecruitsFailed },
   });
+  const recruitsLoading = useDelayedLoading(isPending || isPlaceholderData);
   const listRef = useRef<HTMLDivElement>(null);
 
   const handleTabChange = (value: string) => {
@@ -117,7 +128,9 @@ export default function SubmittedAppliesPage() {
       <title>{PAGE_TITLE.submittedApplies}</title>
       <div className="flex items-center gap-16 px-margin-lg py-12 desktop:px-margin-xl">
         <h2 className="text-title-2 font-title-subtle text-object-boldest">공고 목록</h2>
-        <p className="text-label-md font-label-normal text-object-bold">{totalCount}개의 항목</p>
+        {data && (
+          <p className="text-label-md font-label-normal text-object-bold">{totalCount}개의 항목</p>
+        )}
       </div>
       <Tabs.Root
         value={selectedTab.type}
@@ -127,7 +140,7 @@ export default function SubmittedAppliesPage() {
         <Tabs.List className="border-b-0">
           {RECRUIT_TABS.map(({ type, label }) => (
             <Tabs.Trigger key={type} value={type}>
-              {label} {getRecruitTypeCount(type)}
+              {label} {data && getRecruitTypeCount(type)}
             </Tabs.Trigger>
           ))}
         </Tabs.List>
@@ -142,7 +155,7 @@ export default function SubmittedAppliesPage() {
         <div ref={listRef} tabIndex={-1} className="flex flex-col gap-12 outline-none">
           <RecruitList
             recruits={data?.recruits.content ?? []}
-            isLoading={isPending || isPlaceholderData}
+            loading={recruitsLoading}
             isError={isError && !data}
             onRetry={() => {
               listRef.current?.focus();

@@ -29,6 +29,7 @@ import { LoadErrorState } from "@/components/common/load-error-state/LoadErrorSt
 import { LoadMoreButton } from "@/components/common/load-more-button/LoadMoreButton";
 import { PageSection } from "@/components/layout/PageSection";
 import {
+  ACCOUNT_PAGE_SIZE,
   ACCOUNT_ROLE_LABELS,
   ACCOUNT_ROLES,
   ACCOUNT_STATUS_LABELS,
@@ -40,6 +41,7 @@ import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
 import { PAGE_TITLE } from "@/constants/pageTitle";
 import { TOAST_CONTENT } from "@/constants/toast";
 import { useDeactivateAccountsMutation } from "@/hooks/account/useDeactivateAccountsMutation";
+import { useDelayedLoading } from "@/hooks/useDelayedLoading";
 import { useAuthStore } from "@/stores/authStore";
 
 const ACCOUNT_FILTER_FIELDS = [
@@ -89,6 +91,7 @@ const accountColumns = columnHelper.columns([
   }),
   columnHelper.accessor("role", {
     header: "관리자 계정 유형",
+    meta: { skeletonShape: { width: 48, height: 22, radius: "4" } },
     cell: (info) => (
       <ContentBadge size="sm" variant={ROLE_VARIANTS[info.getValue()]} badgeStyle="alpha">
         {ACCOUNT_ROLE_LABELS[info.getValue()]}
@@ -97,6 +100,7 @@ const accountColumns = columnHelper.columns([
   }),
   columnHelper.accessor("status", {
     header: "상태",
+    meta: { skeletonShape: { width: 48, height: 22, radius: "4" } },
     cell: (info) => (
       <ContentBadge
         size="sm"
@@ -118,6 +122,7 @@ export default function AccountsPage() {
   const {
     data,
     error,
+    isPending,
     isError,
     isPlaceholderData,
     hasNextPage,
@@ -130,6 +135,7 @@ export default function AccountsPage() {
     placeholderData: keepPreviousData,
     meta: { refetchErrorToast: TOAST_CONTENT.loadAccountsFailed },
   });
+  const listLoading = useDelayedLoading(isPending || isPlaceholderData);
   const { mutateAsync: deactivateAccounts } = useDeactivateAccountsMutation();
   const isDeactivating = useIsMutating({ mutationKey: accountMutationKeys.deactivate() }) > 0;
   const listRef = useRef<HTMLDivElement>(null);
@@ -231,16 +237,16 @@ export default function AccountsPage() {
         <div ref={listRef} tabIndex={-1} className="flex flex-col items-center gap-10 outline-none">
           {isForbidden ? (
             <EmptyState {...EMPTY_STATE_CONTENT.accountsForbidden} />
-          ) : !data ? (
+          ) : !listLoading.isLoading && !data ? (
             isError && (
               <LoadErrorState {...EMPTY_STATE_CONTENT.accountsLoadFailed} onRetry={handleRetry} />
             )
-          ) : isEmpty ? (
+          ) : !listLoading.isLoading && isEmpty ? (
             <EmptyState {...EMPTY_STATE_CONTENT.accountsEmpty} />
           ) : (
             <>
-              <DataTable table={table} />
-              {hasNextPage && (
+              <DataTable table={table} loading={listLoading} skeletonRowCount={ACCOUNT_PAGE_SIZE} />
+              {!listLoading.isVisible && hasNextPage && (
                 <LoadMoreButton
                   isFetching={isFetching}
                   isFetchingNextPage={isFetchingNextPage}

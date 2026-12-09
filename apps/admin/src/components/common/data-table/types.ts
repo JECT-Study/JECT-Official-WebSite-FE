@@ -1,8 +1,31 @@
 import type { ReactNode } from "react";
 
-/** 지정하지 않으면 일반 셀로 그린다. */
+import type { SkeletonRadius } from "@jects/jds";
+
+interface ControlColumnMeta {
+  cellType: "control";
+}
+
+interface TitleColumnMeta<TData> {
+  cellType: "title";
+  getDescription: (row: TData) => ReactNode;
+}
+
+interface DataColumnSkeletonShape {
+  width: number;
+  /** 지정하면 글자 크기 대신 해당 높이로 그린다. 배지나 아이콘처럼 텍스트가 아닌 값에 사용한다. */
+  height?: number;
+  radius?: SkeletonRadius;
+}
+
+interface DataColumnMeta {
+  cellType?: undefined;
+  /** 로딩 중 해당 열의 셀에 표시할 Skeleton 모양이다. 생략하면 너비는 64, 높이는 글자 크기에 맞춰 그린다. */
+  skeletonShape?: DataColumnSkeletonShape;
+}
+
 export type DataTableColumnMeta<TData> =
-  { cellType: "control" } | { cellType: "title"; getDescription: (row: TData) => ReactNode };
+  ControlColumnMeta | TitleColumnMeta<TData> | DataColumnMeta;
 
 export interface DataTableReorderOptions<TData> {
   /**
