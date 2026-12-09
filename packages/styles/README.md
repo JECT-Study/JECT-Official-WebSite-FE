@@ -1,7 +1,7 @@
 # @ject/styles
 
-두 앱이 공유하는 스타일 진입점입니다. `@jects/jds`의 스타일시트와 글꼴을 가져오고, JDS
-토큰을 Tailwind 테마에 연결합니다.
+두 앱이 공유하는 스타일 진입점입니다. `@jects/jds`의 스타일시트를 가져오고, JDS 토큰을
+Tailwind 테마에 연결합니다. JDS가 사용하는 폰트는 각 앱에서 불러옵니다.
 
 ## 사용
 
@@ -54,11 +54,6 @@ pnpm gen:theme
 네임스페이스는 JDS 값으로 대체됩니다. 따라서 `bg-blue-500`, `rounded-lg`, `p-5` 같은 Tailwind
 기본 유틸리티는 사용할 수 없으며, JDS에 없는 값은 임의 값(`p-[5px]`)으로 작성합니다. 색상은
 `transparent`, `current`, `inherit`만 사용할 수 있습니다.
-
-## 글꼴
-
-`fonts.css`가 `Pretendard Variable`과 `D2Coding`을 선언하고 파일은 `fonts/`에 둡니다. JDS
-리셋이 이 이름들을 `body`에 지정합니다.
 
 ## 시트 애니메이션
 
