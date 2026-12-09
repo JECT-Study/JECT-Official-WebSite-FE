@@ -4,6 +4,7 @@ import { EmptyState, Tabs } from "@jects/jds";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "react-router-dom";
 
+import type { ApplyManagementRecruitsQuery } from "@/apis/recruit/api";
 import { recruitQueries } from "@/apis/recruit/queries";
 import type { ApplyManagementRecruit } from "@/apis/recruit/schemas";
 import type { JobFamily, RecruitType } from "@/apis/schemas";
@@ -52,19 +53,38 @@ const SEARCH_PARAM = { tab: "tab", jobFamily: "jobFamily" } as const;
 
 const toParam = (value: string) => value.toLowerCase();
 
+type RecruitApplyStatus = Extract<
+  ApplyManagementRecruitsQuery["status"],
+  "SUBMITTED" | "TEMP_SAVED"
+>;
+
+interface RecruitListSectionProps {
+  status: RecruitApplyStatus;
+  getRecruitHref: (recruitId: number) => string;
+}
+
 interface RecruitListProps {
   recruits: ApplyManagementRecruit[];
   loading: DelayedLoading;
   isError: boolean;
+  showResults: boolean;
+  getRecruitHref: (recruitId: number) => string;
   onRetry: () => void;
 }
 
-function RecruitList({ recruits, loading, isError, onRetry }: RecruitListProps) {
+function RecruitList({
+  recruits,
+  loading,
+  isError,
+  showResults,
+  getRecruitHref,
+  onRetry,
+}: RecruitListProps) {
   if (loading.isVisible || (loading.isLoading && recruits.length === 0)) {
     return (
       <div className={cn("contents", !loading.isVisible && "invisible")}>
         {Array.from({ length: SKELETON_CARD_COUNT }, (_, index) => (
-          <RecruitCardSkeleton key={index} />
+          <RecruitCardSkeleton key={index} showResults={showResults} />
         ))}
       </div>
     );
@@ -78,10 +98,17 @@ function RecruitList({ recruits, loading, isError, onRetry }: RecruitListProps) 
     return <EmptyState {...EMPTY_STATE_CONTENT.recruitsEmpty} />;
   }
 
-  return recruits.map((recruit) => <RecruitCard key={recruit.recruitId} recruit={recruit} />);
+  return recruits.map((recruit) => (
+    <RecruitCard
+      key={recruit.recruitId}
+      recruit={recruit}
+      href={getRecruitHref(recruit.recruitId)}
+      showResults={showResults}
+    />
+  ));
 }
 
-export function RecruitListSection() {
+export function RecruitListSection({ status, getRecruitHref }: RecruitListSectionProps) {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const selectedTab =
@@ -93,7 +120,7 @@ export function RecruitListSection() {
   );
 
   const query = {
-    status: "SUBMITTED",
+    status,
     recruitType: selectedTab.type,
     jobFamilies,
     size: PAGE_SIZE,
@@ -156,6 +183,8 @@ export function RecruitListSection() {
             recruits={data?.recruits.content ?? []}
             loading={recruitsLoading}
             isError={isError && !data}
+            showResults={status === "SUBMITTED"}
+            getRecruitHref={getRecruitHref}
             onRetry={() => {
               listRef.current?.focus();
               void refetch();
