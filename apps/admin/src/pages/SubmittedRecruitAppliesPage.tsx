@@ -179,7 +179,7 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
     ...applyQueries.submittedApplies(condition),
     // 필터를 바꾸는 동안 전체 개수를 유지하려고 이전 결과를 남긴다. 목록은 로딩 화면을 표시한다.
     placeholderData: keepPreviousData,
-    meta: { refetchErrorToast: TOAST_CONTENT.loadSubmittedAppliesFailed },
+    meta: { refetchErrorToast: TOAST_CONTENT.loadAppliesFailed },
   });
 
   const listLoading = useDelayedLoading(isPending || isPlaceholderData);

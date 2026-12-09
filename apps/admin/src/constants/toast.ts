@@ -58,7 +58,7 @@ export const TOAST_CONTENT = {
     variant: "destructive",
     title: "비활성화에 실패했어요",
   },
-  loadSubmittedAppliesFailed: {
+  loadAppliesFailed: {
     variant: "destructive",
     title: "지원서 목록을 불러오지 못했어요",
     description: RETRY_DESCRIPTION,
