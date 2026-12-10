@@ -163,11 +163,11 @@ export async function POST(request: Request) {
       });
 
       if (!response.ok) {
-        // eslint-disable-next-line no-console
+        // oxlint-disable-next-line no-console
         console.error(`Discord 웹훅 전송에 실패했습니다. (${response.status})`);
       }
     } catch (error) {
-      // eslint-disable-next-line no-console
+      // oxlint-disable-next-line no-console
       console.error("Discord 웹훅 전송에 실패했습니다.", error);
     }
   });
