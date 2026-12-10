@@ -12,6 +12,7 @@
 | `packages/api-client` | `@ject/api-client` | openapi-fetch 기반 API 클라이언트 |
 | `packages/api-types`  | `@ject/api-types`  | OpenAPI 스펙에서 생성한 타입      |
 | `packages/styles`     | `@ject/styles`     | JDS 스타일 진입점과 테마 매핑     |
+| `packages/ui`         | `@ject/ui`         | JDS 기반 두 앱의 공용 UI          |
 
 ## 기술 스택
 
@@ -104,6 +105,7 @@ pnpm e2e --filter=@ject/www
 - [packages/api-client/README.md](./packages/api-client/README.md): API 클라이언트와 미들웨어
 - [packages/api-types/README.md](./packages/api-types/README.md): API 타입과 에러 코드 생성
 - [packages/styles/README.md](./packages/styles/README.md): 디자인 토큰과 Tailwind 매핑
+- [packages/ui/README.md](./packages/ui/README.md): 두 앱의 공용 UI
 - [docs/radix-usage.md](./docs/radix-usage.md): Radix 직접 사용과 JDS 교체
 
 ## 배포
