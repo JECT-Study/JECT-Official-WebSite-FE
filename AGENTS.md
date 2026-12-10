@@ -20,7 +20,7 @@ apps/
 ├── www/            공식 홈페이지 (Next.js 16, App Router)
 └── admin/          백오피스 (Vite SPA, react-router)
 packages/
-├── config/         ESLint, tsconfig 베이스
+├── config/         oxlint, tsconfig 베이스
 ├── api-client/     openapi-fetch 기반 API 클라이언트
 ├── api-types/      OpenAPI 스펙에서 생성한 타입
 ├── styles/         JDS 스타일 진입점과 Tailwind 테마 매핑
@@ -39,9 +39,9 @@ mise install                       # mise.toml에 고정된 Node/pnpm 설치
 pnpm install                       # 의존성 설치 및 lefthook 훅 등록
 pnpm dev                           # 두 앱 개발 서버 실행
 pnpm build                         # 전체 빌드
-pnpm lint                          # ESLint 검사
+pnpm lint                          # oxlint 검사
 pnpm typecheck                     # 타입 검사
-pnpm format                        # Prettier 적용 (루트에서만 실행)
+pnpm format                        # oxfmt 적용 (루트에서만 실행)
 pnpm gen:theme                     # JDS 토큰에서 Tailwind 테마 매핑 생성
 ```
 
@@ -147,12 +147,13 @@ pnpm e2e --filter=@ject/www
   토큰은 [packages/styles/README.md](./packages/styles/README.md)를 따릅니다. 테마를 앱에서
   덧붙이지 않고 JDS에 반영한 뒤 `pnpm gen:theme`으로 갱신합니다. 조건부 클래스는
   `src/utils/cn.ts`의 `cn()`으로 조합합니다.
-- **포맷**: Prettier가 세미콜론, 큰따옴표, printWidth 100을 강제합니다. Tailwind 클래스
-  정렬은 `prettier-plugin-tailwindcss`가 처리하므로 직접 정렬하지 않고 `pnpm format`으로
-  적용합니다. Prettier 설정은 루트 `.prettierrc` 하나입니다.
-- **린트**: 공유 규칙은 `packages/config/eslint/base.js`에 있으며 각 앱이 프레임워크 설정
-  뒤에 이어서 적용합니다. 특정 앱에만 필요한 규칙은 해당 앱의 `eslint.config.mjs`에
-  작성합니다.
+- **Formatter**: oxfmt가 세미콜론, 큰따옴표, printWidth 100을 강제합니다. Tailwind 클래스
+  정렬도 oxfmt가 처리하므로 직접 정렬하지 않고 `pnpm format`으로 적용합니다. oxfmt 설정은
+  루트 `.oxfmtrc.json` 하나입니다.
+- **Linter**: oxlint를 사용합니다. 공유 규칙은 `packages/config/oxlint/base.json`에 있으며 각
+  앱의 `.oxlintrc.json`이 `extends`로 가져옵니다. 특정 앱에만 필요한 규칙은 해당 앱의
+  `.oxlintrc.json`에 작성합니다. import 정렬은 JS 플러그인으로 실행하는
+  `eslint-plugin-simple-import-sort`가 담당합니다.
 - **커밋 메시지**: `<type>: <한국어 한 줄 요약>` 형식입니다(예: `feat: FAQ 페이지 마이그레이션`).
 - **문서와 주석**: 한국어로 작성합니다. 작성 규칙은 아래 절을 따릅니다.
 
@@ -250,7 +251,7 @@ GitHub가 제공하는 stacked PR 기능은
 
 `lefthook.yml`에 정의되어 있으며 `pnpm install` 시 자동 등록됩니다.
 
-- **pre-commit**: staged 파일에 `eslint --fix`와 `prettier --write`를 적용하고 다시
+- **pre-commit**: staged 파일에 `oxlint --fix`와 `oxfmt`를 적용하고 다시
   stage합니다.
 - **pre-push**: 전체 타입 검사를 실행합니다.
 - **post-checkout / post-merge / post-rewrite**: 브랜치 이동, 머지, 리베이스로
