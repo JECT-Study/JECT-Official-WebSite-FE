@@ -101,7 +101,7 @@ function MembersTable({ members }: MembersTableProps) {
 
 ### 순서 변경
 
-`reorder.onReorder`에는 새로운 순서를 반환하는 함수를 전달합니다. 따라서 `useState`의 setter를 그대로 사용할 수 있습니다. 드래그 핸들에 포커스한 상태에서 Space 키와 방향키를 사용해 순서를 변경할 수도 있습니다.
+`reorder.onReorder`는 현재 데이터를 새로운 순서로 갱신하는 updater 함수를 받습니다. 따라서 `useState`의 setter를 그대로 전달할 수 있습니다. 드래그 핸들에 포커스한 상태에서 Space 키와 방향키를 사용해 순서를 변경할 수도 있습니다.
 
 <Canvas of={DataTableStories.Reorder} />
 
