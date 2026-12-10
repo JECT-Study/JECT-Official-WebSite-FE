@@ -25,8 +25,8 @@ src/
 ├── hooks/            # 폼, 쿼리, UI 공용 훅
 ├── errors/           # 에러 코드 판별 함수
 ├── constants/        # 경로, 외부 링크, 정적 페이지 데이터
-├── assets/           # 이미지, SVG
-├── styles/           # globals.css
+├── assets/           # 이미지, SVG, 폰트
+├── styles/           # globals.css, 폰트 로드(fonts.ts)
 └── utils/            # 포맷, 변환, 검증 등 공용 함수
 e2e/                  # Playwright 스펙 (docs/e2e-testing.md 참고)
 ```
