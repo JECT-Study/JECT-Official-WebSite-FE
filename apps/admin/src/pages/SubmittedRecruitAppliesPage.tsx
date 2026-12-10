@@ -117,7 +117,7 @@ function ApplyList({
   }
 
   if (!loading.isLoading && isEmpty) {
-    return <EmptyState {...EMPTY_STATE_CONTENT.appliesEmpty} />;
+    return <EmptyState {...EMPTY_STATE_CONTENT.submittedAppliesEmpty} />;
   }
 
   return (
