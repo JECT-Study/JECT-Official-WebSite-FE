@@ -41,9 +41,9 @@ export const submittedAppliesSchema = z.object({
 
 const draftApplySchema = z.object({
   applyId: z.number(),
-  name: z.string().nullable(),
-  phoneNumber: z.string().nullable(),
-  careerDetails: careerDetailsSchema.nullable(),
+  name: z.string(),
+  phoneNumber: z.string(),
+  careerDetails: careerDetailsSchema,
 }) satisfies z.ZodType<Schemas["TempSavedApplyResponse"]>;
 
 export const draftAppliesSchema = z.object({

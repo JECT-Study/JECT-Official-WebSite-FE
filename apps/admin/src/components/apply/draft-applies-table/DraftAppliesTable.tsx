@@ -5,7 +5,6 @@ import type { DraftApply } from "@/apis/apply/schemas";
 import {
   createDataTableColumnHelper,
   DataTable,
-  EmptyValue,
   useDataTable,
 } from "@/components/common/data-table";
 import { CAREER_DETAILS_LABELS } from "@/constants/apply";
@@ -17,19 +16,11 @@ const columnHelper = createDataTableColumnHelper<DraftApply>();
 const columns = columnHelper.columns([
   columnHelper.accessor("name", {
     header: "이름",
-    meta: {
-      cellType: "title",
-      getDescription: ({ phoneNumber }) =>
-        phoneNumber === null ? <EmptyValue /> : formatPhoneNumber(phoneNumber),
-    },
-    cell: ({ getValue }) => getValue() ?? <EmptyValue />,
+    meta: { cellType: "title", getDescription: (apply) => formatPhoneNumber(apply.phoneNumber) },
   }),
   columnHelper.accessor("careerDetails", {
     header: "지원자 신분",
-    cell: ({ getValue }) => {
-      const careerDetails = getValue();
-      return careerDetails === null ? <EmptyValue /> : CAREER_DETAILS_LABELS[careerDetails];
-    },
+    cell: ({ getValue }) => CAREER_DETAILS_LABELS[getValue()],
   }),
 ]);
 
