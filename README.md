@@ -8,27 +8,27 @@
 | --------------------- | ------------------ | --------------------------------- |
 | `apps/www`            | `@ject/www`        | 공식 홈페이지 (Next.js 16)        |
 | `apps/admin`          | `@ject/admin`      | 백오피스 (Vite SPA)               |
-| `packages/config`     | `@ject/config`     | 공유 ESLint, tsconfig 설정        |
+| `packages/config`     | `@ject/config`     | 공유 oxlint, tsconfig 설정        |
 | `packages/api-client` | `@ject/api-client` | openapi-fetch 기반 API 클라이언트 |
 | `packages/api-types`  | `@ject/api-types`  | OpenAPI 스펙에서 생성한 타입      |
 | `packages/styles`     | `@ject/styles`     | JDS 스타일 진입점과 테마 매핑     |
 
 ## 기술 스택
 
-| 영역            | 도구                              |
-| --------------- | --------------------------------- |
-| 런타임          | mise (Node 22, pnpm 11)           |
-| 모노레포        | pnpm workspaces, Turborepo        |
-| 공식 홈페이지   | Next.js 16 (App Router), React 19 |
-| 백오피스        | Vite 8, React 19, react-router 7  |
-| 디자인 시스템   | JDS (`@jects/jds`)                |
-| 스타일링        | Tailwind CSS v4                   |
-| 서버 상태       | TanStack Query 5                  |
-| 클라이언트 상태 | Zustand 5                         |
-| 폼, 검증        | React Hook Form 7, Zod 4          |
-| 린트, 포맷      | ESLint (flat config), Prettier 3  |
-| E2E             | Playwright (`apps/www`)           |
-| Git 훅          | lefthook                          |
+| 영역              | 도구                              |
+| ----------------- | --------------------------------- |
+| 런타임            | mise (Node 22, pnpm 11)           |
+| 모노레포          | pnpm workspaces, Turborepo        |
+| 공식 홈페이지     | Next.js 16 (App Router), React 19 |
+| 백오피스          | Vite 8, React 19, react-router 7  |
+| 디자인 시스템     | JDS (`@jects/jds`)                |
+| 스타일링          | Tailwind CSS v4                   |
+| 서버 상태         | TanStack Query 5                  |
+| 클라이언트 상태   | Zustand 5                         |
+| 폼, 검증          | React Hook Form 7, Zod 4          |
+| Linter, Formatter | oxlint, oxfmt                     |
+| E2E               | Playwright (`apps/www`)           |
+| Git 훅            | lefthook                          |
 
 ## 사전 준비
 
@@ -73,8 +73,8 @@ pnpm e2e --filter=@ject/www
 | -------------------- | ------------------------------- |
 | `pnpm dev`           | 개발 서버 실행                  |
 | `pnpm build`         | 프로덕션 빌드                   |
-| `pnpm lint`          | ESLint 검사                     |
-| `pnpm lint:fix`      | ESLint 자동 수정                |
+| `pnpm lint`          | oxlint 검사                     |
+| `pnpm lint:fix`      | oxlint 자동 수정                |
 | `pnpm typecheck`     | 타입 검사                       |
 | `pnpm e2e`           | Playwright E2E 실행             |
 | `pnpm e2e:install`   | Playwright 브라우저 설치        |
@@ -82,8 +82,8 @@ pnpm e2e --filter=@ject/www
 | `pnpm gen:api:fetch` | 서버에서 스펙 스냅샷 갱신       |
 | `pnpm gen:errors`    | 서버 저장소에서 에러 코드 생성  |
 | `pnpm gen:theme`     | JDS 토큰에서 Tailwind 테마 생성 |
-| `pnpm format`        | Prettier 적용                   |
-| `pnpm format:check`  | Prettier 검사 (수정 없음)       |
+| `pnpm format`        | oxfmt 적용                      |
+| `pnpm format:check`  | oxfmt 검사 (수정 없음)          |
 | `pnpm clean`         | 빌드 산출물 제거                |
 
 ## 문서
