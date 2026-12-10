@@ -13,6 +13,8 @@
     "typecheck": "turbo run typecheck",
     "e2e": "turbo run e2e",
     "e2e:install": "pnpm --filter=@ject/www e2e:install",
+    "storybook": "turbo run storybook",
+    "build-storybook": "turbo run build-storybook",
     "gen:api": "pnpm --filter=@ject/api-types gen",
     "gen:api:fetch": "pnpm --filter=@ject/api-types fetch-spec",
     "gen:errors": "pnpm --filter=@ject/api-types gen:errors",
