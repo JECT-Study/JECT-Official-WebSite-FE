@@ -22,9 +22,13 @@ export const EMPTY_STATE_CONTENT = {
     header: "공고 목록을 불러오지 못했어요",
     body: LOAD_ERROR_BODY,
   },
-  appliesEmpty: {
+  submittedAppliesEmpty: {
     header: "제출 완료된 지원서가 없습니다",
     body: "지원서가 제출되면 확인할 수 있어요.",
+  },
+  draftAppliesEmpty: {
+    header: "임시 저장된 지원서가 없습니다",
+    body: "지원서가 임시 저장되면 확인할 수 있어요.",
   },
   appliesFilteredEmpty: {
     header: "선택한 조건에 맞는 지원서가 없습니다",

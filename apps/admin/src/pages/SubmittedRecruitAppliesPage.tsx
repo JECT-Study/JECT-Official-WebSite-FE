@@ -15,7 +15,6 @@ import {
 import type { OnChangeFn, RowSelectionState } from "@tanstack/react-table";
 import { useParams } from "react-router-dom";
 
-import type { SubmittedAppliesCondition } from "@/apis/apply/api";
 import { applyMutationKeys, applyQueries } from "@/apis/apply/queries";
 import type { SelectionResult, SubmittedApply } from "@/apis/apply/schemas";
 import { queryClient } from "@/apis/queryClient";
@@ -25,6 +24,7 @@ import { SubmittedApplyDrawer } from "@/components/apply/submitted-apply-drawer/
 import { WaitlistOrderModal } from "@/components/apply/waitlist-order-modal/WaitlistOrderModal";
 import { deselectRows } from "@/components/common/data-table";
 import { Filter } from "@/components/common/filter/Filter";
+import { toFilterOptions } from "@/components/common/filter/toFilterOptions";
 import type { FilterField, FilterValues } from "@/components/common/filter/types";
 import { useFilterSearchParams } from "@/components/common/filter/useFilterSearchParams";
 import { ListToolbar } from "@/components/common/list-toolbar/ListToolbar";
@@ -61,24 +61,16 @@ const SELECTION_RESULT_BUTTONS: SelectionResultButton[] = [
   { selectionResult: "FAILED", hierarchy: "secondary", variant: "outlined" },
 ];
 
-const toOptions = (labels: Record<string, string>) =>
-  Object.entries(labels).map(([value, label]) => ({ value, label }));
-
 const FILTER_FIELDS = [
-  { id: "careerDetails", label: "지원자 신분", options: toOptions(CAREER_DETAILS_LABELS) },
-  { id: "selectionResults", label: "합격 여부", options: toOptions(SELECTION_RESULT_LABELS) },
+  { id: "careerDetails", label: "지원자 신분", options: toFilterOptions(CAREER_DETAILS_LABELS) },
+  { id: "selectionResults", label: "합격 여부", options: toFilterOptions(SELECTION_RESULT_LABELS) },
 ] as const satisfies readonly FilterField[];
 
-// 옵션 값이 FILTER_FIELDS에서 오므로 각 필드의 타입으로 좁힌다.
-type SubmittedAppliesFilterValues = Pick<
-  SubmittedAppliesCondition,
-  "careerDetails" | "selectionResults"
->;
-
 // 칩만 추가하고 고르지 않은 필터는 조건에서 빼야 같은 쿼리 키로 유지된다.
-function toFilterCondition(filterValues: FilterValues<typeof FILTER_FIELDS>) {
-  const { careerDetails, selectionResults } = filterValues as SubmittedAppliesFilterValues;
-
+function toFilterCondition({
+  careerDetails,
+  selectionResults,
+}: FilterValues<typeof FILTER_FIELDS>) {
   return {
     careerDetails: careerDetails?.length ? careerDetails : undefined,
     selectionResults: selectionResults?.length ? selectionResults : undefined,
@@ -125,7 +117,7 @@ function ApplyList({
   }
 
   if (!loading.isLoading && isEmpty) {
-    return <EmptyState {...EMPTY_STATE_CONTENT.appliesEmpty} />;
+    return <EmptyState {...EMPTY_STATE_CONTENT.submittedAppliesEmpty} />;
   }
 
   return (
@@ -179,7 +171,7 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
     ...applyQueries.submittedApplies(condition),
     // 필터를 바꾸는 동안 전체 개수를 유지하려고 이전 결과를 남긴다. 목록은 로딩 화면을 표시한다.
     placeholderData: keepPreviousData,
-    meta: { refetchErrorToast: TOAST_CONTENT.loadSubmittedAppliesFailed },
+    meta: { refetchErrorToast: TOAST_CONTENT.loadAppliesFailed },
   });
 
   const listLoading = useDelayedLoading(isPending || isPlaceholderData);
