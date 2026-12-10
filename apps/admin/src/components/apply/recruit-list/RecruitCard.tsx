@@ -6,7 +6,6 @@ import { Link } from "react-router-dom";
 import type { ApplyManagementRecruit } from "@/apis/recruit/schemas";
 import { TextSkeleton } from "@/components/common/text-skeleton/TextSkeleton";
 import { JOB_FAMILY_BADGES } from "@/constants/jobFamily";
-import { routeTo } from "@/constants/routes";
 import { parseDate, parseKstDate } from "@/utils/date";
 
 interface RouterLinkProps extends Omit<ComponentPropsWithoutRef<"a">, "href"> {
@@ -55,7 +54,7 @@ interface RecruitCardLayoutProps {
   badges: ReactNode;
   period: ReactNode;
   applyCount: ReactNode;
-  results: ReactNode;
+  results?: ReactNode;
   href?: string;
 }
 
@@ -70,7 +69,7 @@ function RecruitCardLayout({
   const metaItems = [
     { label: "모집 기간", value: period },
     { label: "지원서", value: applyCount },
-    { label: "합/불/예비", value: results },
+    ...(results === undefined ? [] : [{ label: "합/불/예비", value: results }]),
   ];
 
   return (
@@ -99,11 +98,12 @@ function RecruitCardLayout({
 
 interface RecruitCardProps {
   recruit: ApplyManagementRecruit;
+  href: string;
+  showResults: boolean;
 }
 
-export function RecruitCard({ recruit }: RecruitCardProps) {
+export function RecruitCard({ recruit, href, showResults }: RecruitCardProps) {
   const {
-    recruitId,
     title,
     jobFamily,
     startDate,
@@ -128,14 +128,19 @@ export function RecruitCard({ recruit }: RecruitCardProps) {
         </>
       }
       period={formatPeriod(startDate, endDate)}
+      // TODO: 응답에 임시 저장 지원서 수가 추가되면 임시 저장 공고에는 그 값을 표시한다.
       applyCount={submittedApplyCount}
-      results={`${passedCount}/${failedCount}/${waitlistedCount}`}
-      href={routeTo.submittedRecruitApplies(recruitId)}
+      results={showResults ? `${passedCount}/${failedCount}/${waitlistedCount}` : undefined}
+      href={href}
     />
   );
 }
 
-export function RecruitCardSkeleton() {
+interface RecruitCardSkeletonProps {
+  showResults: boolean;
+}
+
+export function RecruitCardSkeleton({ showResults }: RecruitCardSkeletonProps) {
   return (
     <RecruitCardLayout
       title={<TextSkeleton width={280} />}
@@ -147,7 +152,7 @@ export function RecruitCardSkeleton() {
       }
       period={<TextSkeleton width={104} />}
       applyCount={<TextSkeleton width={16} />}
-      results={<TextSkeleton width={40} />}
+      results={showResults ? <TextSkeleton width={40} /> : undefined}
     />
   );
 }
