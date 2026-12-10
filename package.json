@@ -18,8 +18,8 @@
     "gen:errors": "pnpm --filter=@ject/api-types gen:errors",
     "gen:theme": "pnpm --filter=@ject/styles gen",
     "clean": "turbo run clean",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "prepare": "lefthook install"
   },
   "devDependencies": {
