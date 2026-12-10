@@ -1,17 +1,21 @@
 import { useLayoutEffect, useRef } from "react";
 
-import type { FilterField, FilterOptionValue, FilterValues } from "./Filter.types";
-import { normalizeFilterValues } from "./Filter.utils";
-import FilterAddButton from "./FilterAddButton";
-import FilterChip from "./FilterChip";
+import { FilterAddButton } from "./FilterAddButton";
+import { FilterChip } from "./FilterChip";
+import { normalizeFilterValues, normalizeRawFilterValues } from "./normalizeFilterValues";
+import type { FilterField, FilterValues, RawFilterValues } from "./types";
 
-interface FilterProps {
-  fields: FilterField[];
-  values: FilterValues;
-  onValuesChange: (values: FilterValues) => void;
+interface FilterProps<TFields extends readonly FilterField[]> {
+  fields: TFields;
+  values: FilterValues<TFields>;
+  onValuesChange: (values: FilterValues<TFields>) => void;
 }
 
-export default function Filter({ fields, values, onValuesChange }: FilterProps) {
+export function Filter<const TFields extends readonly FilterField[]>({
+  fields,
+  values,
+  onValuesChange,
+}: FilterProps<TFields>) {
   const chipRefs = useRef(new Map<string, HTMLButtonElement>());
   const addButtonRef = useRef<HTMLButtonElement>(null);
   const pendingFocusRef = useRef<{
@@ -19,10 +23,13 @@ export default function Filter({ fields, values, onValuesChange }: FilterProps) 
     nextFieldId: string | undefined;
   } | null>(null);
 
+  // 필드 구성을 알 수 없어 FilterValues를 계산할 수 없으므로 RawFilterValues로 다룬다.
+  const rawValues = values as RawFilterValues;
+
   // 칩이 빠지고 필터 추가 버튼이 활성화된 뒤에 포커스해야 해서, 부모가 제거를 반영한 렌더링 후에 옮긴다.
   useLayoutEffect(() => {
     const pending = pendingFocusRef.current;
-    if (pending === null || pending.removedFieldId in values) return;
+    if (pending === null || pending.removedFieldId in rawValues) return;
     pendingFocusRef.current = null;
     const target = pending.nextFieldId
       ? chipRefs.current.get(pending.nextFieldId)
@@ -30,7 +37,7 @@ export default function Filter({ fields, values, onValuesChange }: FilterProps) 
     target?.focus();
   });
 
-  const normalizedValues = normalizeFilterValues(fields, values);
+  const normalizedValues = normalizeRawFilterValues(fields, rawValues);
 
   const addedFields = Object.keys(normalizedValues)
     .map((fieldId) => fields.find((field) => field.id === fieldId))
@@ -38,12 +45,16 @@ export default function Filter({ fields, values, onValuesChange }: FilterProps) 
 
   const addableFields = fields.filter((field) => !(field.id in normalizedValues));
 
-  const changeValues = (nextValues: FilterValues) => {
+  const changeValues = (nextValues: RawFilterValues) => {
     onValuesChange(normalizeFilterValues(fields, nextValues));
   };
 
   const handleAddFilter = (fieldId: string) => {
-    changeValues({ ...normalizedValues, [fieldId]: [] });
+    const field = fields.find((field) => field.id === fieldId);
+    changeValues({
+      ...normalizedValues,
+      [fieldId]: field?.selectionMode === "single" ? null : [],
+    });
   };
 
   const handleRemoveFilter = (fieldId: string) => {
@@ -57,8 +68,8 @@ export default function Filter({ fields, values, onValuesChange }: FilterProps) 
     );
   };
 
-  const handleChangeOptions = (fieldId: string, selected: FilterOptionValue[]) => {
-    changeValues({ ...normalizedValues, [fieldId]: selected });
+  const handleChangeValue = (fieldId: string, value: RawFilterValues[string]) => {
+    changeValues({ ...normalizedValues, [fieldId]: value });
   };
 
   // 마지막 필터를 추가하면 트리거가 비활성화되어 Radix의 포커스 복귀가 실패하므로 마지막 칩으로 옮긴다.
@@ -79,8 +90,8 @@ export default function Filter({ fields, values, onValuesChange }: FilterProps) 
             else chipRefs.current.delete(field.id);
           }}
           field={field}
-          selected={normalizedValues[field.id] ?? []}
-          onChange={(selected) => handleChangeOptions(field.id, selected)}
+          value={normalizedValues[field.id] ?? null}
+          onChange={(value) => handleChangeValue(field.id, value)}
           onRemove={() => handleRemoveFilter(field.id)}
         />
       ))}

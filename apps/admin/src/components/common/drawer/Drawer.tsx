@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode, RefObject } from "react";
 
 import { LocalNavigation } from "@jects/jds";
 import { Dialog } from "radix-ui";
@@ -11,10 +11,19 @@ interface DrawerProps {
   headerAction?: ReactNode;
   onOpenChange: (open: boolean) => void;
   children: ReactNode;
+  /** 드로어를 연 요소가 사라지거나 비활성화되어 포커스를 돌려줄 수 없을 때 대신 포커스한다. */
+  fallbackFocusRef?: RefObject<HTMLElement | null>;
 }
 
-export function Drawer({ open, title, headerAction, onOpenChange, children }: DrawerProps) {
-  const openerFocus = useDialogOpenerFocus();
+export function Drawer({
+  open,
+  title,
+  headerAction,
+  onOpenChange,
+  children,
+  fallbackFocusRef,
+}: DrawerProps) {
+  const openerFocus = useDialogOpenerFocus(fallbackFocusRef);
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>

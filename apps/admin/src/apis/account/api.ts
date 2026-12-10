@@ -1,5 +1,4 @@
 import { httpClient } from "@/apis/httpClient";
-import { pageableQuerySerializer } from "@/apis/pageable";
 import { ACCOUNT_PAGE_SIZE, type AccountRole, type AccountStatus } from "@/constants/account";
 
 import { accountPageSchema } from "./schemas";
@@ -7,21 +6,20 @@ import { accountPageSchema } from "./schemas";
 export interface AccountListParams {
   roles: AccountRole[];
   statuses: AccountStatus[];
-  /** 서버 기준으로 0부터 센다. */
-  page: number;
+  cursor?: number;
 }
 
 export const accountApi = {
-  getAccounts: async ({ roles, statuses, page }: AccountListParams) => {
+  getAccounts: async ({ roles, statuses, cursor }: AccountListParams) => {
     const { data } = await httpClient.GET("/admin/accounts", {
       params: {
         query: {
           ...(roles.length > 0 && { roles }),
           ...(statuses.length > 0 && { statuses }),
-          pageable: { page, size: ACCOUNT_PAGE_SIZE },
+          cursor,
+          size: ACCOUNT_PAGE_SIZE,
         },
       },
-      querySerializer: pageableQuerySerializer,
     });
 
     return accountPageSchema.parse(data);

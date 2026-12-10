@@ -4,21 +4,16 @@ import { BlockButton, Select } from "@jects/jds";
 // JDS에 Popover가 추가되면 그쪽으로 교체한다.
 import { Popover } from "radix-ui";
 
-import type { FilterField } from "./Filter.types";
+import type { FilterField } from "./types";
 
 interface FilterAddButtonProps {
   ref?: Ref<HTMLButtonElement>;
-  fields: FilterField[];
+  fields: readonly FilterField[];
   onAdd: (fieldId: string) => void;
   onCloseAutoFocus?: (event: Event) => void;
 }
 
-export default function FilterAddButton({
-  ref,
-  fields,
-  onAdd,
-  onCloseAutoFocus,
-}: FilterAddButtonProps) {
+export function FilterAddButton({ ref, fields, onAdd, onCloseAutoFocus }: FilterAddButtonProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   const handleAdd = (fieldId: string) => {

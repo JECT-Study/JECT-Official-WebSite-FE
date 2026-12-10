@@ -4,10 +4,11 @@ import { BlockButton } from "@jects/jds";
 import { useFormContext, useFormState } from "react-hook-form";
 
 interface StepSubmitButtonProps {
-  disabled: boolean;
+  disabled?: boolean;
+  loading: boolean;
 }
 
-export function StepSubmitButton({ disabled }: StepSubmitButtonProps) {
+export function StepSubmitButton({ disabled = false, loading }: StepSubmitButtonProps) {
   const { control } = useFormContext();
   const { isValid } = useFormState({ control });
 
@@ -19,6 +20,7 @@ export function StepSubmitButton({ disabled }: StepSubmitButtonProps) {
       suffixIcon="arrow-right"
       className="self-start"
       disabled={disabled || !isValid}
+      loading={loading}
     >
       다음 단계로 진행하기
     </BlockButton>

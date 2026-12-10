@@ -1,11 +1,6 @@
-import type { DialogProps } from "@jects/jds";
+import type { DialogContent } from "@ject/ui/dialog";
 
 import { JECT_EMAIL } from "@/constants/links";
-
-export interface DialogContent extends Pick<DialogProps, "header" | "body"> {
-  primaryLabel: string;
-  secondaryLabel?: string;
-}
 
 export const DIALOG_CONTENT = {
   recruitClosed: {

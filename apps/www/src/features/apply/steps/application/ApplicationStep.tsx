@@ -3,6 +3,8 @@
 import { useRouter } from "next/navigation";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { hasErrorCode } from "@ject/api-client";
+import { showDialog } from "@ject/ui/dialog";
 import { BlockButton } from "@jects/jds";
 import { useIsMutating, useMutation, useSuspenseQueries } from "@tanstack/react-query";
 import { FormProvider, useForm } from "react-hook-form";
@@ -12,12 +14,10 @@ import { applyMutationKeys, applyQueries } from "@/apis/apply/queries";
 import { DIALOG_CONTENT } from "@/constants/dialog";
 import { routeTo } from "@/constants/routes";
 import { TOAST_CONTENT } from "@/constants/toast";
-import { hasErrorCode } from "@/errors/hasErrorCode";
 import { isRecruitClosedError } from "@/errors/isRecruitClosedError";
 import { ApplyStepLayout } from "@/features/apply/ApplyStepLayout";
 import { useLeaveConfirm } from "@/hooks/apply/useLeaveConfirm";
 import { useSaveTempApplicationMutation } from "@/hooks/apply/useSaveTempApplicationMutation";
-import { showDialog } from "@/stores/dialogStore";
 import { showToast } from "@/utils/showToast";
 
 import { ApplicationField } from "./ApplicationField";
@@ -57,7 +57,6 @@ export function ApplicationStep({ recruitId, onNext }: ApplicationStepProps) {
       applyApi.submitApplication(recruitId, request),
   });
   const isUploading = useIsMutating({ mutationKey: applyMutationKeys.uploadPortfolio() }) > 0;
-  const isPending = saveTempMutation.isPending || submitMutation.isPending || isUploading;
 
   const moveToGuide = () => router.replace(routeTo.applyGuide(recruitId));
 
@@ -73,13 +72,11 @@ export function ApplicationStep({ recruitId, onNext }: ApplicationStepProps) {
         },
         onError: (error) => {
           if (isRecruitClosedError(error)) {
-            void showDialog(DIALOG_CONTENT.recruitClosed, { closeOnInteractOutside: false }).then(
-              (action) => {
-                if (action === "primary") {
-                  moveToGuide();
-                }
+            void showDialog(DIALOG_CONTENT.recruitClosed).then((action) => {
+              if (action === "primary") {
+                moveToGuide();
               }
-            );
+            });
             return;
           }
 
@@ -104,24 +101,20 @@ export function ApplicationStep({ recruitId, onNext }: ApplicationStepProps) {
       onSuccess: onNext,
       onError: (error) => {
         if (hasErrorCode(error, "APPLY-2")) {
-          void showDialog(DIALOG_CONTENT.alreadySubmitted, { closeOnInteractOutside: false }).then(
-            (action) => {
-              if (action === "primary") {
-                moveToGuide();
-              }
+          void showDialog(DIALOG_CONTENT.alreadySubmitted).then((action) => {
+            if (action === "primary") {
+              moveToGuide();
             }
-          );
+          });
           return;
         }
 
         if (isRecruitClosedError(error)) {
-          void showDialog(DIALOG_CONTENT.recruitClosed, { closeOnInteractOutside: false }).then(
-            (action) => {
-              if (action === "primary") {
-                moveToGuide();
-              }
+          void showDialog(DIALOG_CONTENT.recruitClosed).then((action) => {
+            if (action === "primary") {
+              moveToGuide();
             }
-          );
+          });
           return;
         }
 
@@ -168,7 +161,8 @@ export function ApplicationStep({ recruitId, onNext }: ApplicationStepProps) {
               hierarchy="secondary"
               variant="outlined"
               size="md"
-              disabled={isPending}
+              disabled={submitMutation.isPending || isUploading}
+              loading={saveTempMutation.isPending}
               onClick={handleSaveTemp}
             >
               임시 저장하기
@@ -177,7 +171,8 @@ export function ApplicationStep({ recruitId, onNext }: ApplicationStepProps) {
               type="submit"
               hierarchy="accent"
               size="md"
-              disabled={isPending || !isValid}
+              disabled={saveTempMutation.isPending || isUploading || !isValid}
+              loading={submitMutation.isPending}
             >
               지원서 제출하기
             </BlockButton>

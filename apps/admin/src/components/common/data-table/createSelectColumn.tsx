@@ -1,13 +1,15 @@
 import { Checkbox } from "@jects/jds";
 import type { RowData } from "@tanstack/react-table";
 
-import type { DataTableColumnHelper } from "./DataTable.features";
+import type { DataTableColumnHelper } from "./createDataTableFeatures";
+
+export const SELECT_COLUMN_ID = "select";
 
 export function createSelectColumn<TData extends RowData>(
   columnHelper: DataTableColumnHelper<TData>
 ) {
   return columnHelper.display({
-    id: "select",
+    id: SELECT_COLUMN_ID,
     header: ({ table }) => (
       <Checkbox
         size="lg"

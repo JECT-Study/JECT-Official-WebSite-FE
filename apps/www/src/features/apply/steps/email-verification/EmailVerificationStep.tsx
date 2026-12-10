@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { hasErrorCode } from "@ject/api-client";
+import { showDialog } from "@ject/ui/dialog";
 import { LabelButton } from "@jects/jds";
 import { useMutation } from "@tanstack/react-query";
 import { FormProvider, useForm } from "react-hook-form";
@@ -13,7 +15,6 @@ import { AUTH_CODE_VALID_SECONDS } from "@/constants/auth";
 import { DIALOG_CONTENT } from "@/constants/dialog";
 import { routeTo } from "@/constants/routes";
 import { TOAST_CONTENT } from "@/constants/toast";
-import { hasErrorCode } from "@/errors/hasErrorCode";
 import { ApplyStepLayout } from "@/features/apply/ApplyStepLayout";
 import { AuthCodeField } from "@/features/apply/AuthCodeField";
 import { EmailField } from "@/features/apply/EmailField";
@@ -21,7 +22,6 @@ import { PinField } from "@/features/apply/PinField";
 import { StepSubmitButton } from "@/features/apply/StepSubmitButton";
 import { useRegisterApplicantMutation } from "@/hooks/applicant/useRegisterApplicantMutation";
 import { useAuthCodeVerification } from "@/hooks/auth/useAuthCodeVerification";
-import { showDialog } from "@/stores/dialogStore";
 import { showToast } from "@/utils/showToast";
 
 import { emailVerificationFormSchema, type EmailVerificationFormValues } from "./schemas";
@@ -158,7 +158,10 @@ export function EmailVerificationStep({ recruitId, onNext }: EmailVerificationSt
             )}
           </div>
 
-          <StepSubmitButton disabled={!verification.isVerified || registerMutation.isPending} />
+          <StepSubmitButton
+            disabled={!verification.isVerified}
+            loading={registerMutation.isPending}
+          />
         </form>
       </FormProvider>
     </ApplyStepLayout>
