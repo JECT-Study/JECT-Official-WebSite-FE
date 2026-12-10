@@ -25,7 +25,9 @@ interface DataColumnMeta {
 }
 
 export type DataTableColumnMeta<TData> =
-  ControlColumnMeta | TitleColumnMeta<TData> | DataColumnMeta;
+  | ControlColumnMeta
+  | TitleColumnMeta<TData>
+  | DataColumnMeta;
 
 export interface DataTableReorderOptions<TData> {
   /**
