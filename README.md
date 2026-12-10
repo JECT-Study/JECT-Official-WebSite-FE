@@ -27,6 +27,7 @@
 | 클라이언트 상태 | Zustand 5                         |
 | 폼, 검증        | React Hook Form 7, Zod 4          |
 | 린트, 포맷      | ESLint (flat config), Prettier 3  |
+| 컴포넌트 문서   | Storybook 11 (`apps/admin`)       |
 | E2E             | Playwright (`apps/www`)           |
 | Git 훅          | lefthook                          |
 
@@ -58,6 +59,12 @@ pnpm dev --filter=@ject/www
 pnpm dev --filter=@ject/admin
 ```
 
+백오피스 컴포넌트 문서는 스토리북으로 확인합니다. 6006번 포트를 사용합니다.
+
+```bash
+pnpm storybook --filter=@ject/admin
+```
+
 E2E 실행 전에는 Playwright 브라우저를 설치합니다.
 
 ```bash
@@ -69,22 +76,24 @@ pnpm e2e --filter=@ject/www
 
 루트에서 실행하면 Turborepo가 각 워크스페이스로 전달합니다.
 
-| 명령                 | 설명                            |
-| -------------------- | ------------------------------- |
-| `pnpm dev`           | 개발 서버 실행                  |
-| `pnpm build`         | 프로덕션 빌드                   |
-| `pnpm lint`          | ESLint 검사                     |
-| `pnpm lint:fix`      | ESLint 자동 수정                |
-| `pnpm typecheck`     | 타입 검사                       |
-| `pnpm e2e`           | Playwright E2E 실행             |
-| `pnpm e2e:install`   | Playwright 브라우저 설치        |
-| `pnpm gen:api`       | 스냅샷에서 API 타입 생성        |
-| `pnpm gen:api:fetch` | 서버에서 스펙 스냅샷 갱신       |
-| `pnpm gen:errors`    | 서버 저장소에서 에러 코드 생성  |
-| `pnpm gen:theme`     | JDS 토큰에서 Tailwind 테마 생성 |
-| `pnpm format`        | Prettier 적용                   |
-| `pnpm format:check`  | Prettier 검사 (수정 없음)       |
-| `pnpm clean`         | 빌드 산출물 제거                |
+| 명령                   | 설명                            |
+| ---------------------- | ------------------------------- |
+| `pnpm dev`             | 개발 서버 실행                  |
+| `pnpm build`           | 프로덕션 빌드                   |
+| `pnpm lint`            | ESLint 검사                     |
+| `pnpm lint:fix`        | ESLint 자동 수정                |
+| `pnpm typecheck`       | 타입 검사                       |
+| `pnpm e2e`             | Playwright E2E 실행             |
+| `pnpm e2e:install`     | Playwright 브라우저 설치        |
+| `pnpm storybook`       | 스토리북 실행                   |
+| `pnpm build-storybook` | 스토리북 빌드                   |
+| `pnpm gen:api`         | 스냅샷에서 API 타입 생성        |
+| `pnpm gen:api:fetch`   | 서버에서 스펙 스냅샷 갱신       |
+| `pnpm gen:errors`      | 서버 저장소에서 에러 코드 생성  |
+| `pnpm gen:theme`       | JDS 토큰에서 Tailwind 테마 생성 |
+| `pnpm format`          | Prettier 적용                   |
+| `pnpm format:check`    | Prettier 검사 (수정 없음)       |
+| `pnpm clean`           | 빌드 산출물 제거                |
 
 ## 문서
 

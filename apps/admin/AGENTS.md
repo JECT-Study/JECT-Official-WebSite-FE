@@ -7,8 +7,10 @@
 ## 명령
 
 ```bash
-pnpm dev --filter=@ject/admin      # 개발 서버 (http://localhost:5173)
+pnpm dev --filter=@ject/admin            # 개발 서버 (http://localhost:5173)
 pnpm build --filter=@ject/admin
+pnpm storybook --filter=@ject/admin      # 스토리북 (http://localhost:6006)
+pnpm build-storybook --filter=@ject/admin
 ```
 
 앱 디렉토리 안에서는 필터 없이 실행할 수 있습니다.
@@ -44,6 +46,33 @@ src/
   스크린리더용 이름과 안내문(`aria-label`, 라이브 리전 문구 등)은 따로 작성하지 않습니다.
 - **검색 엔진 차단**: `index.html`의 `<meta name="robots" content="noindex, nofollow">`를
   제거하지 않습니다.
+
+## 스토리북
+
+컴포넌트 문서는 Storybook으로 작성합니다. 설정은 `.storybook/`에 있으며, 앱의
+`vite.config.ts`와 `globals.css`를 그대로 사용하므로 `@/` 경로와 Tailwind 유틸리티를 앱과
+동일하게 사용할 수 있습니다.
+
+스토리북은 옵션이나 상태가 다양하거나 동작 규칙이 복잡해 별도의 사용 안내가 필요한 컴포넌트에만
+작성합니다. 한 화면에서만 사용하고 별도로 안내할 내용이 없는 컴포넌트는 작성하지 않습니다.
+
+- **위치와 이름**: 컴포넌트 디렉토리에 `<컴포넌트>.stories.tsx`와 `<컴포넌트>.mdx` 파일을
+  생성합니다.
+- **스토리 작성**: `#.storybook/preview`에서 `preview`를 가져와 `preview.meta()`와
+  `meta.story()`로 작성합니다.
+- **title**: `components/` 아래의 디렉토리 경로와 컴포넌트 이름을 조합합니다. 예를 들어
+  `Common/DataTable`과 같이 작성합니다.
+- **훅을 사용하는 스토리**: `render: function Render() {}`처럼 대문자로 시작하는 이름의
+  함수로 작성합니다. 화살표 함수로 작성하면 `react-hooks` 규칙에 위배됩니다.
+- **Provider**: `.storybook/preview`에는 Provider를 추가하지 않습니다. TanStack Query, 라우터,
+  토스트 등이 필요한 컴포넌트는 해당 스토리의 decorator로 감쌉니다.
+- **예시 데이터**: `구성원 1`, `010-1234-0001`처럼 실제 개인 정보로 오인할 수 없는 가상의
+  값을 사용합니다.
+
+MDX 문서는 설명, 사용법, API, 예시 순서로 작성합니다. 각 예시에는 `<Canvas>`를 사용해 해당
+스토리를 연결합니다. API는 마크다운 테이블로 작성할 수 있습니다.
+
+작성 예시는 `src/components/common/data-table/DataTable.mdx`를 참고합니다.
 
 ## 환경변수
 
