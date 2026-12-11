@@ -18,14 +18,14 @@
     "gen:errors": "pnpm --filter=@ject/api-types gen:errors",
     "gen:theme": "pnpm --filter=@ject/styles gen",
     "clean": "turbo run clean",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "prepare": "lefthook install"
   },
   "devDependencies": {
     "lefthook": "^2.1.10",
-    "prettier": "^3.9.6",
-    "prettier-plugin-tailwindcss": "^0.8.1",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
     "turbo": "^2.8.21"
   }
 }

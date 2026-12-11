@@ -83,6 +83,7 @@ export function Footer() {
         <Divider />
         <div className="flex flex-wrap items-start gap-x-16 gap-y-8">
           <span className="text-label-xs font-label-subtle text-object-alternative">
+            {/* oxlint-disable-next-line react/purity -- 서버에서만 렌더링되므로 하이드레이션 불일치가 발생하지 않는다. */}
             © {new Date().getFullYear()} JECT. All rights reserved.
           </span>
           <div className="flex flex-wrap items-start gap-x-16 gap-y-8">

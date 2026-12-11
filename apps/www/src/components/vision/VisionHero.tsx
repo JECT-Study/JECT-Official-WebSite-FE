@@ -34,6 +34,7 @@ export function VisionHero() {
           data-theme="dark"
           className="absolute right-[calc(167.5cqw/12.6)] bottom-[calc(34cqw/12.6)] translate-x-1/2 font-body text-[calc(15cqw/12.6)] leading-[1.6] font-body-normal whitespace-nowrap text-object-neutral select-none"
         >
+          {/* oxlint-disable-next-line react/purity -- 서버에서만 렌더링되므로 하이드레이션 불일치가 발생하지 않는다. */}
           © {new Date().getFullYear()} JECT. All rights reserved.
         </p>
       </div>
