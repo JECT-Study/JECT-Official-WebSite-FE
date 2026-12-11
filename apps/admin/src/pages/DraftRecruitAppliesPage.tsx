@@ -10,6 +10,7 @@ import { useParams } from "react-router-dom";
 
 import { applyMutationKeys, applyQueries } from "@/apis/apply/queries";
 import type { DraftApply } from "@/apis/apply/schemas";
+import { DraftApplyDrawer } from "@/components/apply/apply-drawer/DraftApplyDrawer";
 import { DraftAppliesTable } from "@/components/apply/draft-applies-table/DraftAppliesTable";
 import { deselectRows } from "@/components/common/data-table";
 import { Filter } from "@/components/common/filter/Filter";
@@ -59,6 +60,7 @@ interface DraftApplyListProps {
   onRetry: () => void;
   rowSelection: RowSelectionState;
   onRowSelectionChange: OnChangeFn<RowSelectionState>;
+  onRowClick: (apply: DraftApply) => void;
 }
 
 function DraftApplyList({
@@ -74,6 +76,7 @@ function DraftApplyList({
   onRetry,
   rowSelection,
   onRowSelectionChange,
+  onRowClick,
 }: DraftApplyListProps) {
   if (!loading.isLoading && isError) {
     return <LoadErrorState {...EMPTY_STATE_CONTENT.appliesLoadFailed} onRetry={onRetry} />;
@@ -93,6 +96,7 @@ function DraftApplyList({
         applies={applies}
         rowSelection={rowSelection}
         onRowSelectionChange={onRowSelectionChange}
+        onRowClick={onRowClick}
         loading={loading}
         skeletonRowCount={PAGE_SIZE}
       />
@@ -174,6 +178,10 @@ function DraftRecruitApplies({ recruitId }: DraftRecruitAppliesProps) {
     });
   };
 
+  // 닫힘 애니메이션 동안 내용을 유지하도록 닫아도 id는 남긴다.
+  const [openedApplyId, setOpenedApplyId] = useState<number | null>(null);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+
   if (hasErrorCode(error, "RECRUIT-1")) return <NotFoundPage />;
 
   return (
@@ -242,9 +250,20 @@ function DraftRecruitApplies({ recruitId }: DraftRecruitAppliesProps) {
             }}
             rowSelection={rowSelection}
             onRowSelectionChange={setRowSelection}
+            onRowClick={(apply) => {
+              setOpenedApplyId(apply.applyId);
+              setIsDrawerOpen(true);
+            }}
           />
         </div>
       </PageSection>
+      <DraftApplyDrawer
+        key={openedApplyId}
+        applyId={openedApplyId}
+        open={isDrawerOpen}
+        onClose={() => setIsDrawerOpen(false)}
+        fallbackFocusRef={listRef}
+      />
     </>
   );
 }

@@ -23,8 +23,8 @@ import { EditingActions, ViewingActions } from "./HeaderActions";
 import {
   submittedApplyFormSchema,
   type SubmittedApplyFormValues,
-  toEditApplyRequest,
-  toFormValues,
+  toSubmittedEditApplyRequest,
+  toSubmittedFormValues,
 } from "./schemas";
 
 interface FallbackStateProps {
@@ -59,7 +59,7 @@ export function SubmittedApplyDrawer({
   const isDeleted = hasErrorCode(error, "APPLY-1");
   const form = useForm<SubmittedApplyFormValues>({
     resolver: zodResolver(submittedApplyFormSchema),
-    values: data && toFormValues(data),
+    values: data && toSubmittedFormValues(data),
     // 편집 중 재조회되어도 사용자가 수정한 값은 덮어쓰지 않는다.
     // form.reset()에도 적용되므로 편집을 끝낼 때는 끄고 호출한다.
     resetOptions: { keepDirtyValues: true },
@@ -80,7 +80,7 @@ export function SubmittedApplyDrawer({
     void showDialog(DIALOG_CONTENT.saveApply, {
       onPrimaryClick: () =>
         editApply(
-          { applyId, body: toEditApplyRequest(values) },
+          { applyId, body: toSubmittedEditApplyRequest(values) },
           {
             onSuccess: () => {
               form.reset(values, { keepDirtyValues: false });
