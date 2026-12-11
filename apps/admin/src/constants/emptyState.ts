@@ -54,6 +54,14 @@ export const EMPTY_STATE_CONTENT = {
     header: "예비 합격자 목록을 불러오지 못했어요",
     body: LOAD_ERROR_BODY,
   },
+  membersEmpty: {
+    header: "등록된 구성원이 없습니다",
+    body: "구성원을 추가하면 확인할 수 있어요.",
+  },
+  membersLoadFailed: {
+    header: "구성원 목록을 불러오지 못했어요",
+    body: LOAD_ERROR_BODY,
+  },
   accountsEmpty: {
     body: "조건에 맞는 계정이 없습니다.",
   },
