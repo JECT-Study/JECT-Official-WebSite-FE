@@ -31,10 +31,8 @@ export function Filter<const TFields extends readonly FilterField[]>({
     const pending = pendingFocusRef.current;
     if (pending === null || pending.removedFieldId in rawValues) return;
     pendingFocusRef.current = null;
-    const target = pending.nextFieldId
-      ? chipRefs.current.get(pending.nextFieldId)
-      : addButtonRef.current;
-    target?.focus();
+    const nextChip = pending.nextFieldId ? chipRefs.current.get(pending.nextFieldId) : undefined;
+    (nextChip ?? addButtonRef.current)?.focus();
   });
 
   const normalizedValues = normalizeRawFilterValues(fields, rawValues);
