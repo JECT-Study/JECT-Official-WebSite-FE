@@ -2,6 +2,7 @@ import { keepPreviousData, useInfiniteQuery, useQuery } from "@tanstack/react-qu
 
 import { memberApi, type SemesterMembersCondition } from "@/apis/member/api";
 import { memberQueries } from "@/apis/member/queries";
+import type { Team } from "@/apis/member/schemas";
 import { semesterQueries } from "@/apis/semester/queries";
 import type { Semester } from "@/apis/semester/schemas";
 import { Filter } from "@/components/common/filter/Filter";
@@ -51,14 +52,28 @@ const ENUM_FILTER_FIELDS = [
   },
 ] as const satisfies readonly FilterField[];
 
-function createFilterFields(semesters: Semester[] = []) {
+function createSemesterField(semesters: Semester[] = []) {
+  return {
+    id: "semesterId",
+    label: "기수",
+    selectionMode: "single",
+    options: semesters.map(({ id, name }) => ({ value: id, label: name })),
+  } as const satisfies FilterField;
+}
+
+function createTeamField(teams: Team[] = []) {
+  return {
+    id: "teamId",
+    label: "팀",
+    selectionMode: "single",
+    options: teams.map(({ teamId, teamName }) => ({ value: teamId, label: teamName })),
+  } as const satisfies FilterField;
+}
+
+function createFilterFields(semesters?: Semester[], teams?: Team[]) {
   return [
-    {
-      id: "semesterId",
-      label: "기수",
-      selectionMode: "single",
-      options: semesters.map(({ id, name }) => ({ value: id, label: name })),
-    },
+    createSemesterField(semesters),
+    createTeamField(teams),
     ...ENUM_FILTER_FIELDS,
   ] as const satisfies readonly FilterField[];
 }
@@ -66,28 +81,61 @@ function createFilterFields(semesters: Semester[] = []) {
 type MembersFilterValues = FilterValues<ReturnType<typeof createFilterFields>>;
 
 function toFilterCondition(filterValues: MembersFilterValues) {
-  const { semesterId, jobFamily, recruitTypeDetail, activityStatus } = filterValues;
+  const { semesterId, teamId, jobFamily, recruitTypeDetail, activityStatus } = filterValues;
 
   return {
     semesterId: semesterId ?? undefined,
+    teamId: teamId ?? undefined,
     jobFamily: jobFamily ?? undefined,
     recruitTypeDetail: recruitTypeDetail ?? undefined,
     activityStatus: activityStatus ?? undefined,
   } satisfies SemesterMembersCondition;
 }
 
-export default function MembersPage() {
+function useMembersFilter() {
   const { data: semesters, isPending: isSemestersPending } = useQuery(semesterQueries.list());
-  const filterFields = createFilterFields(semesters);
-  const [filterValues, setFilterValues] = useFilterSearchParams(filterFields);
-  const filterCondition = toFilterCondition(filterValues);
+  const [{ semesterId }] = useFilterSearchParams([createSemesterField(semesters)]);
+  const { data: teams, isPending: isTeamsPending } = useQuery(
+    memberQueries.teams(semesterId ?? null)
+  );
+  const fields = createFilterFields(semesters, teams);
+  const [values, setValues] = useFilterSearchParams(fields);
+  const hasSemester = semesterId != null;
+  const waitsForTeams = hasSemester && "teamId" in values && isTeamsPending;
+
+  const changeValues = (nextValues: MembersFilterValues) => {
+    if (nextValues.semesterId === values.semesterId) {
+      setValues(nextValues);
+      return;
+    }
+
+    if (nextValues.semesterId == null) {
+      const { teamId, ...restValues } = nextValues;
+      setValues(restValues);
+      return;
+    }
+
+    setValues("teamId" in nextValues ? { ...nextValues, teamId: null } : nextValues);
+  };
+
+  return {
+    fields: hasSemester ? fields : fields.filter(({ id }) => id !== "teamId"),
+    values,
+    onValuesChange: changeValues,
+    condition: toFilterCondition(values),
+    isReady: !isSemestersPending && !waitsForTeams,
+  };
+}
+
+export default function MembersPage() {
+  const filter = useMembersFilter();
   const query = useInfiniteQuery({
-    ...memberQueries.semesterList({ size: MEMBER_PAGE_SIZE, ...filterCondition }),
+    ...memberQueries.semesterList({ size: MEMBER_PAGE_SIZE, ...filter.condition }),
     placeholderData: keepPreviousData,
-    enabled: !isSemestersPending,
+    enabled: filter.isReady,
     meta: { refetchErrorToast: TOAST_CONTENT.loadMembersFailed },
   });
-  const isFiltered = Object.values(filterCondition).some((value) => value !== undefined);
+  const isFiltered = Object.values(filter.condition).some((value) => value !== undefined);
 
   return (
     <>
@@ -96,9 +144,13 @@ export default function MembersPage() {
         query={query}
         deleteMembers={memberApi.deleteSemesterMembers}
         isFiltered={isFiltered}
-        selectionResetKey={JSON.stringify(filterCondition)}
+        selectionResetKey={JSON.stringify(filter.condition)}
         filter={
-          <Filter fields={filterFields} values={filterValues} onValuesChange={setFilterValues} />
+          <Filter
+            fields={filter.fields}
+            values={filter.values}
+            onValuesChange={filter.onValuesChange}
+          />
         }
       >
         {(tableProps) => <SemesterMembersTable {...tableProps} />}
