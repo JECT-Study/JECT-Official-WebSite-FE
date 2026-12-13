@@ -1,4 +1,4 @@
-import { infiniteQueryOptions } from "@tanstack/react-query";
+import { infiniteQueryOptions, queryOptions, skipToken } from "@tanstack/react-query";
 
 import {
   type MakersMembersParams,
@@ -33,6 +33,11 @@ export const memberQueries = {
         memberApi.getSupportersMembers({ ...condition, cursor: pageParam }),
       initialPageParam: undefined as number | undefined,
       getNextPageParam: (lastPage) => (lastPage.hasNext ? lastPage.nextCursor : undefined),
+    }),
+  teams: (semesterId: number | null) =>
+    queryOptions({
+      queryKey: [...memberQueries.all(), "teams", semesterId],
+      queryFn: semesterId == null ? skipToken : () => memberApi.getTeams(semesterId),
     }),
 };
 

@@ -7,6 +7,7 @@ import {
   makersMemberPageSchema,
   semesterMemberPageSchema,
   supportersMemberPageSchema,
+  teamsSchema,
 } from "./schemas";
 
 export type SemesterMembersCondition = NonNullable<
@@ -44,6 +45,14 @@ export const memberApi = {
     });
 
     return supportersMemberPageSchema.parse(data);
+  },
+
+  getTeams: async (semesterId: number) => {
+    const { data } = await httpClient.GET("/admin/members/semester/teams", {
+      params: { query: { semesterId } },
+    });
+
+    return teamsSchema.parse(data);
   },
 
   deleteSemesterMembers: async (memberActivityIds: number[]) => {
