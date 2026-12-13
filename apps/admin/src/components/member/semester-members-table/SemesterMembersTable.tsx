@@ -5,6 +5,7 @@ import {
   createDataTableColumnHelper,
   DataTable,
   EmptyValue,
+  NoteCell,
   useDataTable,
 } from "@/components/common/data-table";
 import { JobFamilyBadge } from "@/components/member/job-family-badge/JobFamilyBadge";
@@ -33,7 +34,6 @@ const jobFamilyColumn = columnHelper.accessor("jobFamily", {
 
 const mobileColumns = columnHelper.columns([nameColumn, jobFamilyColumn]);
 
-// TODO: 목록 응답에 비고가 추가되면 비고 열을 추가한다.
 const columns = columnHelper.columns([
   nameColumn,
   jobFamilyColumn,
@@ -51,9 +51,14 @@ const columns = columnHelper.columns([
       return experiencePeriod ? EXPERIENCE_PERIOD_LABELS[experiencePeriod] : <EmptyValue />;
     },
   }),
-  columnHelper.accessor("status", {
+  columnHelper.accessor("activityStatus", {
     header: "활동 상태",
     cell: ({ getValue }) => ACTIVITY_STATUS_LABELS[getValue()],
+  }),
+  columnHelper.accessor("memo", {
+    header: "비고",
+    meta: { skeletonShape: { width: 20, height: 20, radius: "4" } },
+    cell: ({ getValue }) => <NoteCell hasNote={Boolean(getValue())} />,
   }),
 ]);
 

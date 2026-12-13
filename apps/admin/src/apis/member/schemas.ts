@@ -29,7 +29,8 @@ const semesterMemberSchema = z.object({
   phoneNumber: z.string().nullable(),
   careerDetails: careerDetailsSchema.nullable(),
   experiencePeriod: experiencePeriodSchema.nullable(),
-  status: activityStatusSchema,
+  activityStatus: activityStatusSchema,
+  memo: z.string().nullable(),
 }) satisfies z.ZodType<Schemas["SearchMemberSemesterResponse"]>;
 
 const makersMemberSchema = z.object({
