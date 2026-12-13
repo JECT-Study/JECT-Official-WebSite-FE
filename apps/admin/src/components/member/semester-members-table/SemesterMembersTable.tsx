@@ -51,7 +51,7 @@ const columns = columnHelper.columns([
       return experiencePeriod ? EXPERIENCE_PERIOD_LABELS[experiencePeriod] : <EmptyValue />;
     },
   }),
-  columnHelper.accessor("status", {
+  columnHelper.accessor("activityStatus", {
     header: "활동 상태",
     cell: ({ getValue }) => ACTIVITY_STATUS_LABELS[getValue()],
   }),
