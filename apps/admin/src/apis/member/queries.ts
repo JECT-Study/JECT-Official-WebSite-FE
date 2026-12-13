@@ -35,3 +35,7 @@ export const memberQueries = {
       getNextPageParam: (lastPage) => (lastPage.hasNext ? lastPage.nextCursor : undefined),
     }),
 };
+
+export const memberMutationKeys = {
+  deleteMembers: () => [...memberQueries.all(), "deleteMembers"] as const,
+};

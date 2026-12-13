@@ -1,13 +1,26 @@
-import { type ReactNode, useMemo, useRef } from "react";
+import { type ReactNode, useMemo, useRef, useState } from "react";
 
-import { EmptyState } from "@jects/jds";
-import type { InfiniteData, UseInfiniteQueryResult } from "@tanstack/react-query";
+import { showDialog } from "@ject/ui/dialog";
+import { BlockButton, EmptyState } from "@jects/jds";
+import { useMediaQueryFlags } from "@jects/jds/hooks";
+import {
+  type InfiniteData,
+  type UseInfiniteQueryResult,
+  useIsMutating,
+} from "@tanstack/react-query";
+import type { OnChangeFn, RowSelectionState } from "@tanstack/react-table";
 
+import { memberMutationKeys } from "@/apis/member/queries";
+import { deselectRows } from "@/components/common/data-table";
 import { ListToolbar } from "@/components/common/list-toolbar/ListToolbar";
+import { SelectionCount } from "@/components/common/list-toolbar/SelectionCount";
 import { LoadErrorState } from "@/components/common/load-error-state/LoadErrorState";
 import { LoadMoreButton } from "@/components/common/load-more-button/LoadMoreButton";
 import { PageSection } from "@/components/layout/PageSection";
+import { DIALOG_CONTENT } from "@/constants/dialog";
 import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
+import { MEMBER_PAGE_SIZE } from "@/constants/member";
+import { useDeleteMembersMutation } from "@/hooks/member/useDeleteMembersMutation";
 import { type DelayedLoading, useDelayedLoading } from "@/hooks/useDelayedLoading";
 
 interface MemberPage<TMember> {
@@ -15,17 +28,29 @@ interface MemberPage<TMember> {
   totalCount: number;
 }
 
+export interface MemberTableProps<TMember> {
+  members: TMember[];
+  loading: DelayedLoading;
+  skeletonRowCount: number;
+  rowSelection: RowSelectionState;
+  onRowSelectionChange: OnChangeFn<RowSelectionState>;
+}
+
 interface MemberListSectionProps<TMember> {
   query: UseInfiniteQueryResult<InfiniteData<MemberPage<TMember>>>;
+  deleteMembers: (memberActivityIds: number[]) => Promise<number>;
   filter?: ReactNode;
   isFiltered?: boolean;
-  children: (members: TMember[], loading: DelayedLoading) => ReactNode;
+  selectionResetKey?: string;
+  children: (tableProps: MemberTableProps<TMember>) => ReactNode;
 }
 
 export function MemberListSection<TMember>({
   query,
+  deleteMembers,
   filter,
   isFiltered = false,
+  selectionResetKey,
   children,
 }: MemberListSectionProps<TMember>) {
   const {
@@ -39,11 +64,34 @@ export function MemberListSection<TMember>({
     fetchNextPage,
     refetch,
   } = query;
+  const { isDesktop } = useMediaQueryFlags();
   const listLoading = useDelayedLoading(isPending || isPlaceholderData);
   const listRef = useRef<HTMLDivElement>(null);
+  const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
+  const [prevSelectionResetKey, setPrevSelectionResetKey] = useState(selectionResetKey);
+  const { mutateAsync: deleteSelectedMembers } = useDeleteMembersMutation(deleteMembers);
+  const isDeleting = useIsMutating({ mutationKey: memberMutationKeys.deleteMembers() }) > 0;
   const members = useMemo(() => data?.pages.flatMap((page) => page.content) ?? [], [data]);
   const totalCount = data?.pages.at(-1)?.totalCount;
   const isEmpty = data?.pages[0].content.length === 0;
+  const selectedIds = Object.keys(rowSelection).map(Number);
+  const showsSelectionActions = isDesktop && selectedIds.length > 0;
+
+  if (selectionResetKey !== prevSelectionResetKey) {
+    setPrevSelectionResetKey(selectionResetKey);
+    setRowSelection({});
+  }
+
+  const openDeleteDialog = () => {
+    const ids = selectedIds;
+    void showDialog(DIALOG_CONTENT.deleteMembers, {
+      onPrimaryClick: () =>
+        deleteSelectedMembers(ids, {
+          onSuccess: () => setRowSelection((prev) => deselectRows(prev, ids)),
+        }),
+      fallbackFocusRef: listRef,
+    });
+  };
 
   const handleRetry = () => {
     listRef.current?.focus();
@@ -56,7 +104,25 @@ export function MemberListSection<TMember>({
 
   return (
     <PageSection title="구성원 목록">
-      <ListToolbar totalCount={totalCount} filter={filter} />
+      <ListToolbar
+        totalCount={totalCount}
+        filter={filter}
+        actions={
+          showsSelectionActions && (
+            <BlockButton
+              feedback="destructive"
+              size="sm"
+              prefixIcon="trash"
+              disabled={isDeleting}
+              onClick={openDeleteDialog}
+            >
+              삭제
+            </BlockButton>
+          )
+        }
+      >
+        {showsSelectionActions && <SelectionCount count={selectedIds.length} />}
+      </ListToolbar>
       <div ref={listRef} tabIndex={-1} className="flex flex-col items-center gap-10 outline-none">
         {!listLoading.isLoading && !data ? (
           isError && (
@@ -70,7 +136,13 @@ export function MemberListSection<TMember>({
           />
         ) : (
           <>
-            {children(members, listLoading)}
+            {children({
+              members,
+              loading: listLoading,
+              skeletonRowCount: MEMBER_PAGE_SIZE,
+              rowSelection,
+              onRowSelectionChange: setRowSelection,
+            })}
             {!listLoading.isVisible && hasNextPage && (
               <LoadMoreButton
                 isFetching={isFetching}

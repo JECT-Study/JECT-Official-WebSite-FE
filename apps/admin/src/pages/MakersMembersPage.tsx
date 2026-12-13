@@ -1,5 +1,6 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 
+import { memberApi } from "@/apis/member/api";
 import { memberQueries } from "@/apis/member/queries";
 import { MakersMembersTable } from "@/components/member/makers-members-table/MakersMembersTable";
 import { MemberListSection } from "@/components/member/member-list-section/MemberListSection";
@@ -16,14 +17,8 @@ export default function MakersMembersPage() {
   return (
     <>
       <title>{PAGE_TITLE.makerMembers}</title>
-      <MemberListSection query={query}>
-        {(members, loading) => (
-          <MakersMembersTable
-            members={members}
-            loading={loading}
-            skeletonRowCount={MEMBER_PAGE_SIZE}
-          />
-        )}
+      <MemberListSection query={query} deleteMembers={memberApi.deleteMakersMembers}>
+        {(tableProps) => <MakersMembersTable {...tableProps} />}
       </MemberListSection>
     </>
   );

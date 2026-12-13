@@ -1,6 +1,6 @@
 import { keepPreviousData, useInfiniteQuery, useQuery } from "@tanstack/react-query";
 
-import type { SemesterMembersCondition } from "@/apis/member/api";
+import { memberApi, type SemesterMembersCondition } from "@/apis/member/api";
 import { memberQueries } from "@/apis/member/queries";
 import { semesterQueries } from "@/apis/semester/queries";
 import type { Semester } from "@/apis/semester/schemas";
@@ -94,18 +94,14 @@ export default function MembersPage() {
       <title>{PAGE_TITLE.members}</title>
       <MemberListSection
         query={query}
+        deleteMembers={memberApi.deleteSemesterMembers}
         isFiltered={isFiltered}
+        selectionResetKey={JSON.stringify(filterCondition)}
         filter={
           <Filter fields={filterFields} values={filterValues} onValuesChange={setFilterValues} />
         }
       >
-        {(members, loading) => (
-          <SemesterMembersTable
-            members={members}
-            loading={loading}
-            skeletonRowCount={MEMBER_PAGE_SIZE}
-          />
-        )}
+        {(tableProps) => <SemesterMembersTable {...tableProps} />}
       </MemberListSection>
     </>
   );
