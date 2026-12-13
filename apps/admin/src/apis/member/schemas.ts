@@ -1,4 +1,4 @@
-import type { components } from "@ject/api-types/admin";
+import type { components, operations } from "@ject/api-types/admin";
 import { z } from "zod";
 
 import { careerDetailsSchema, experiencePeriodSchema } from "@/apis/apply/schemas";
@@ -75,6 +75,11 @@ export const makersMemberPageSchema = createMemberPageSchema(
 export const supportersMemberPageSchema = createMemberPageSchema(
   supportersMemberSchema
 ) satisfies z.ZodType<Schemas["CursorPageResponseMemberSupportersListResponse"]>;
+
+type DeletedMembersCount =
+  operations["deleteAdminMemberSemesterList"]["responses"][200]["content"]["*/*"]["data"];
+
+export const deletedMembersCountSchema = z.number() satisfies z.ZodType<DeletedMembersCount>;
 
 export type ActivityStatus = z.infer<typeof activityStatusSchema>;
 export type RecruitTypeDetail = z.infer<typeof recruitTypeDetailSchema>;

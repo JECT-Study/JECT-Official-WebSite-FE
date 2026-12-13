@@ -3,6 +3,7 @@ import type { operations } from "@ject/api-types/admin";
 import { httpClient } from "@/apis/httpClient";
 
 import {
+  deletedMembersCountSchema,
   makersMemberPageSchema,
   semesterMemberPageSchema,
   supportersMemberPageSchema,
@@ -43,5 +44,29 @@ export const memberApi = {
     });
 
     return supportersMemberPageSchema.parse(data);
+  },
+
+  deleteSemesterMembers: async (memberActivityIds: number[]) => {
+    const { data } = await httpClient.DELETE("/admin/members/semester", {
+      body: { memberActivityIds },
+    });
+
+    return deletedMembersCountSchema.parse(data);
+  },
+
+  deleteMakersMembers: async (memberActivityIds: number[]) => {
+    const { data } = await httpClient.DELETE("/admin/members/makers", {
+      body: { memberActivityIds },
+    });
+
+    return deletedMembersCountSchema.parse(data);
+  },
+
+  deleteSupportersMembers: async (memberActivityIds: number[]) => {
+    const { data } = await httpClient.DELETE("/admin/members/supporters", {
+      body: { memberActivityIds },
+    });
+
+    return deletedMembersCountSchema.parse(data);
   },
 } as const;
