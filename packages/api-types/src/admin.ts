@@ -204,7 +204,7 @@ export interface paths {
         post: operations["createAdminMemberSupporters"];
         /**
          * 운영 서포터즈 구성원 일괄 삭제
-         * @description 선택한 운영 서포터즈 구성원을 일괄 삭제합니다. 유효하지 않은 ID가 있으면 전체 요청이 실패합니다.
+         * @description 선택한 운영 서포터즈 구성원을 일괄 삭제합니다. 다른 유형이나 중복 ID가 포함되면 실패하며, 없거나 삭제된 ID는 건너뛰고 삭제 개수를 반환합니다.
          */
         delete: operations["deleteAdminMemberSupportersList"];
         options?: never;
@@ -232,7 +232,7 @@ export interface paths {
         post: operations["createAdminMemberSemester"];
         /**
          * 일반 구성원 일괄 삭제
-         * @description 선택한 일반 구성원을 일괄 삭제합니다.
+         * @description 선택한 일반 구성원을 일괄 삭제하고 삭제 개수를 반환합니다.
          */
         delete: operations["deleteAdminMemberSemesterList"];
         options?: never;
@@ -260,7 +260,7 @@ export interface paths {
         post: operations["createAdminMemberMakers"];
         /**
          * 메이커스팀 구성원 일괄 삭제
-         * @description 선택한 메이커스팀 구성원을 일괄 삭제합니다. 유효하지 않은 ID가 있으면 전체 요청이 실패합니다.
+         * @description 선택한 메이커스팀 구성원을 일괄 삭제합니다. 다른 유형이나 중복 ID가 포함되면 실패하며, 없거나 삭제된 ID는 건너뛰고 삭제 개수를 반환합니다.
          */
         delete: operations["deleteAdminMemberMakersList"];
         options?: never;
@@ -733,6 +733,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/members/semester/teams": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 기수별 팀 목록 조회
+         * @description 기수에 속한 팀 목록을 조회합니다.
+         */
+        get: operations["getTeams"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/mails/targets": {
         parameters: {
             query?: never;
@@ -835,6 +855,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/change-histories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 변경이력 목록 조회
+         * @description 도메인으로 변경이력을 최신순으로 조회합니다. 대상 ID를 지정하면 해당 대상의 이력만 조회합니다.
+         */
+        get: operations["searchChangeHistories"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/applies/temp-saved": {
         parameters: {
             query?: never;
@@ -867,6 +907,26 @@ export interface paths {
          * @description 모집 공고 제목과 제출완료 지원서 목록을 커서 기반으로 조회합니다. 지원자 신분과 선정 결과를 다중 필터링할 수 있습니다.
          */
         get: operations["searchSubmittedApplies"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin-auth/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 현재 인증정보 조회
+         * @description 현재 로그인한 백오피스 계정의 이름과 관리자 여부를 조회합니다.
+         */
+        get: operations["getAdminAuth"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1040,7 +1100,6 @@ export interface components {
             name: string;
             phoneNumber: string;
             email: string;
-            memberType: components["schemas"]["MemberType"];
             jobFamily: components["schemas"]["JobFamily"];
             recruitTypeDetail: components["schemas"]["RecruitTypeDetail"];
             activityStatus: components["schemas"]["ActivityStatus"];
@@ -1051,8 +1110,6 @@ export interface components {
             activityCertNumber?: string;
             memo?: string;
         };
-        /** @enum {string} */
-        MemberType: "SEMESTER" | "MAKERS" | "SUPPORTERS";
         CreateMemberSemesterRequest: {
             name: string;
             email: string;
@@ -1298,7 +1355,7 @@ export interface components {
              * @description 활동 증명서 번호
              * @example JECT-SEMESTER-001
              */
-            certNumber?: string | null;
+            activityCertNumber?: string | null;
             /**
              * @description 1차 활동 리뷰
              * @example https://example.com/review/1
@@ -1321,11 +1378,11 @@ export interface components {
             participationStatus?: components["schemas"]["ParticipationStatus"];
         };
         /**
-         * @description 행사 참여 상태. null이면 미지정 처리
+         * @description EVENT: ATTENDED·ABSENT, SURVEY: PARTICIPATED·NOT_PARTICIPATED. null이면 미지정 처리
          * @example ATTENDED
          * @enum {string|null}
          */
-        ParticipationStatus: "ATTENDED" | "ABSENT" | "ATTENDED" | "ABSENT" | null;
+        ParticipationStatus: "ATTENDED" | "ABSENT" | "PARTICIPATED" | "NOT_PARTICIPATED" | "ATTENDED" | "ABSENT" | "PARTICIPATED" | "NOT_PARTICIPATED" | null;
         /** @description 메이커스팀 구성원 수정 요청. 전달하지 않은 항목은 기존 값 유지 */
         UpdateMemberMakersRequest: {
             /**
@@ -1523,6 +1580,8 @@ export interface components {
             activityCertNumber: string | null;
             memo: string | null;
         };
+        /** @enum {string} */
+        MemberType: "SEMESTER" | "MAKERS" | "SUPPORTERS";
         CursorPageResponseSearchMemberSemesterResponse: {
             content: components["schemas"]["SearchMemberSemesterResponse"][];
             /** Format: int32 */
@@ -1541,7 +1600,8 @@ export interface components {
             phoneNumber: string | null;
             careerDetails: components["schemas"]["CareerDetails"] | null;
             experiencePeriod: components["schemas"]["ExperiencePeriod"] | null;
-            status: components["schemas"]["ActivityStatus"];
+            activityStatus: components["schemas"]["ActivityStatus"];
+            memo: string | null;
         };
         EventParticipationResponse: {
             /** Format: int64 */
@@ -1565,7 +1625,7 @@ export interface components {
             memo: string | null;
             semester: components["schemas"]["Semester"];
             team: components["schemas"]["Team"] | null;
-            certNumber: string | null;
+            activityCertNumber: string | null;
             firstReview: string | null;
             secondReview: string | null;
             events: components["schemas"]["EventParticipationResponse"][];
@@ -1577,6 +1637,11 @@ export interface components {
             semesterName: string;
         };
         Team: {
+            /** Format: int64 */
+            teamId: number;
+            teamName: string;
+        };
+        TeamResponse: {
             /** Format: int64 */
             teamId: number;
             teamName: string;
@@ -1822,6 +1887,44 @@ export interface components {
             sorted?: boolean;
             unsorted?: boolean;
         };
+        /**
+         * @description 변경이력 도메인
+         * @example MEMBER
+         * @enum {string}
+         */
+        ChangeHistoryDomain: "MEMBER" | "ADMIN_ACCOUNT" | "APPLY";
+        /** @enum {string} */
+        AuditActorType: "USER" | "SYSTEM";
+        ChangeHistoryResponse: {
+            /** Format: int64 */
+            id: number;
+            domain: string;
+            targetId: string | null;
+            actionType: string;
+            changedAt: string;
+            actorType: components["schemas"]["AuditActorType"];
+            /** Format: int64 */
+            actorId: number | null;
+            actorName: string | null;
+        };
+        PageChangeHistoryResponse: {
+            /** Format: int64 */
+            totalElements: number;
+            /** Format: int32 */
+            totalPages: number;
+            first?: boolean;
+            last: boolean;
+            /** Format: int32 */
+            size: number;
+            content: components["schemas"]["ChangeHistoryResponse"][];
+            /** Format: int32 */
+            number: number;
+            sort?: components["schemas"]["SortObject"];
+            /** Format: int32 */
+            numberOfElements: number;
+            pageable?: components["schemas"]["PageableObject"];
+            empty?: boolean;
+        };
         AdminApplyDetailResponse: {
             /** Format: int64 */
             applyId: number;
@@ -1966,7 +2069,7 @@ export interface components {
         /** @description 구성원 일괄 삭제 요청 */
         DeleteMembersRequest: {
             /**
-             * @description 삭제할 구성원 활동 ID 목록
+             * @description 삭제할 구성원 활동 ID 목록(중복 불가)
              * @example [
              *       1,
              *       2,
@@ -2500,10 +2603,11 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
+                    "*/*": {
                         /** @example SUCCESS */
                         status: string;
-                        data: Record<string, never> | null;
+                        /** Format: int32 */
+                        data: number;
                         /**
                          * Format: date-time
                          * @example 2025-08-08T14:10:32.123
@@ -2524,7 +2628,7 @@ export interface operations {
                 recruitTypeDetail?: components["schemas"]["RecruitTypeDetail"];
                 careerDetails?: components["schemas"]["CareerDetails"];
                 teamId?: number;
-                status?: components["schemas"]["ActivityStatus"];
+                activityStatus?: components["schemas"]["ActivityStatus"];
             };
             header?: never;
             path?: never;
@@ -2604,10 +2708,11 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
+                    "*/*": {
                         /** @example SUCCESS */
                         status: string;
-                        data: Record<string, never> | null;
+                        /** Format: int32 */
+                        data: number;
                         /**
                          * Format: date-time
                          * @example 2025-08-08T14:10:32.123
@@ -2702,10 +2807,11 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
+                    "*/*": {
                         /** @example SUCCESS */
                         status: string;
-                        data: Record<string, never> | null;
+                        /** Format: int32 */
+                        data: number;
                         /**
                          * Format: date-time
                          * @example 2025-08-08T14:10:32.123
@@ -3755,6 +3861,37 @@ export interface operations {
             };
         };
     };
+    getTeams: {
+        parameters: {
+            query: {
+                semesterId: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        /** @example SUCCESS */
+                        status: string;
+                        data: components["schemas"]["TeamResponse"][];
+                        /**
+                         * Format: date-time
+                         * @example 2025-08-08T14:10:32.123
+                         */
+                        timestamp: string;
+                    };
+                };
+            };
+        };
+    };
     searchTargets: {
         parameters: {
             query: {
@@ -3920,6 +4057,47 @@ export interface operations {
             };
         };
     };
+    searchChangeHistories: {
+        parameters: {
+            query: {
+                /**
+                 * @description 변경이력 도메인
+                 * @example MEMBER
+                 */
+                domain: components["schemas"]["ChangeHistoryDomain"];
+                /**
+                 * @description 변경 대상 ID (미지정 시 도메인 전체 이력 조회)
+                 * @example 563
+                 */
+                targetId?: string;
+                pageable: components["schemas"]["Pageable"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        /** @example SUCCESS */
+                        status: string;
+                        data: components["schemas"]["PageChangeHistoryResponse"];
+                        /**
+                         * Format: date-time
+                         * @example 2025-08-08T14:10:32.123
+                         */
+                        timestamp: string;
+                    };
+                };
+            };
+        };
+    };
     searchTempSavedApplies: {
         parameters: {
             query: {
@@ -3972,6 +4150,35 @@ export interface operations {
                         /** @example SUCCESS */
                         status: string;
                         data: components["schemas"]["ApplyListResponseSubmittedApplyResponse"];
+                        /**
+                         * Format: date-time
+                         * @example 2025-08-08T14:10:32.123
+                         */
+                        timestamp: string;
+                    };
+                };
+            };
+        };
+    };
+    getAdminAuth: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        /** @example SUCCESS */
+                        status: string;
+                        data: components["schemas"]["AdminLoginResponse"];
                         /**
                          * Format: date-time
                          * @example 2025-08-08T14:10:32.123
