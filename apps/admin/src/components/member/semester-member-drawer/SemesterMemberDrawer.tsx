@@ -138,7 +138,12 @@ export function SemesterMemberDrawer({
                 semesterId={data.semester.semesterId}
                 team={data.team}
               />
-              <ActivityFields isEditing={drawer.isEditing} />
+              <ActivityFields
+                isEditing={drawer.isEditing}
+                memberActivityId={memberActivityId}
+                events={data.events}
+                surveys={data.surveys}
+              />
             </fieldset>
           </form>
         </FormProvider>

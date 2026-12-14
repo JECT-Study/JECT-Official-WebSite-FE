@@ -47,6 +47,30 @@ export const DIALOG_CONTENT = {
     secondaryLabel: "취소",
     destructive: true,
   },
+  deleteSemesterEventField: {
+    header: "필드를 삭제합니다",
+    body: "작성한 필드명은 저장되지 않아요.",
+    primaryLabel: "삭제",
+    secondaryLabel: "계속 작성",
+  },
+  changeSemester: {
+    header: "기수를 변경합니다",
+    body: "편집 중인 내용은 저장되지 않아요.",
+    primaryLabel: "변경",
+    secondaryLabel: "취소",
+  },
+  changeSemesterEventType: {
+    header: "탭을 변경합니다",
+    body: "편집 중인 내용은 저장되지 않아요.",
+    primaryLabel: "변경",
+    secondaryLabel: "취소",
+  },
+  leaveSemesterEvents: {
+    header: "수정 중인 내용이 저장되지 않습니다",
+    body: "나가시겠습니까?",
+    primaryLabel: "나가기",
+    secondaryLabel: "취소",
+  },
   saveApply: {
     header: "변경사항을 저장합니다",
     body: "저장하면 수정한 내용이 반영돼요.",

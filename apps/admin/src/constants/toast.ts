@@ -89,6 +89,39 @@ export const TOAST_CONTENT = {
     variant: "destructive",
     title: "이미 사용 중인 이메일이에요",
   },
+  eventParticipationEdited: {
+    variant: "positive",
+    title: "변경사항을 저장했어요",
+  },
+  eventParticipationOutdated: {
+    variant: "destructive",
+    title: "행사 목록이 변경되었어요",
+    description: "참여 여부를 다시 선택해주세요.",
+  },
+  editEventParticipationFailed: {
+    variant: "destructive",
+    title: "참여 여부를 저장하지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
+  loadSemesterEventsFailed: {
+    variant: "destructive",
+    title: "행사 목록을 불러오지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
+  semesterEventsEdited: {
+    variant: "positive",
+    title: "변경사항을 저장했어요",
+  },
+  semesterEventsOutdated: {
+    variant: "destructive",
+    title: "행사 목록이 변경되었어요",
+    description: "목록을 다시 편집해주세요.",
+  },
+  editSemesterEventsFailed: {
+    variant: "destructive",
+    title: "행사 목록을 저장하지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
   memberDeleted: {
     variant: "positive",
     title: "구성원을 삭제했어요",

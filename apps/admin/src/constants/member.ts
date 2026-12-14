@@ -1,4 +1,9 @@
-import type { ActivityStatus, MakersTeam, RecruitTypeDetail } from "@/apis/member/schemas";
+import type {
+  ActivityStatus,
+  MakersTeam,
+  ParticipationStatus,
+  RecruitTypeDetail,
+} from "@/apis/member/schemas";
 import type { JobFamily } from "@/apis/schemas";
 
 export const MEMBER_PAGE_SIZE = 30;
@@ -40,4 +45,21 @@ export const RECRUIT_TYPE_DETAIL_LABELS: Record<RecruitTypeDetail, string> = {
 export const MAKERS_TEAM_LABELS: Record<MakersTeam, string> = {
   TEAM_1: "1팀",
   TEAM_2: "2팀",
+};
+
+export const EVENT_PARTICIPATION_STATUSES = [
+  "ATTENDED",
+  "ABSENT",
+] as const satisfies readonly ParticipationStatus[];
+
+export const SURVEY_PARTICIPATION_STATUSES = [
+  "PARTICIPATED",
+  "NOT_PARTICIPATED",
+] as const satisfies readonly ParticipationStatus[];
+
+export const PARTICIPATION_STATUS_LABELS: Record<ParticipationStatus, string> = {
+  ATTENDED: "참석",
+  ABSENT: "미참석",
+  PARTICIPATED: "참여",
+  NOT_PARTICIPATED: "미참여",
 };

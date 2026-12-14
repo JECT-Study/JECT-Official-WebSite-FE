@@ -40,6 +40,7 @@ interface MemberListSectionProps<TMember> {
   query: UseInfiniteQueryResult<InfiniteData<MemberPage<TMember>>>;
   deleteMembers: (memberActivityIds: number[]) => Promise<number>;
   filter?: ReactNode;
+  actions?: ReactNode;
   isFiltered?: boolean;
   selectionResetKey?: string;
   listRef: RefObject<HTMLDivElement | null>;
@@ -50,6 +51,7 @@ export function MemberListSection<TMember>({
   query,
   deleteMembers,
   filter,
+  actions,
   isFiltered = false,
   selectionResetKey,
   listRef,
@@ -104,7 +106,7 @@ export function MemberListSection<TMember>({
   };
 
   return (
-    <PageSection title="구성원 목록">
+    <PageSection title="구성원 목록" actions={actions}>
       <ListToolbar
         totalCount={totalCount}
         filter={filter}
