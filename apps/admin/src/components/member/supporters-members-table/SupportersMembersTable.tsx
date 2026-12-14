@@ -55,13 +55,18 @@ function getMemberRowId(member: SupportersMember) {
   return String(member.memberActivityId);
 }
 
+interface SupportersMembersTableProps extends MemberTableProps<SupportersMember> {
+  onRowClick: (member: SupportersMember) => void;
+}
+
 export function SupportersMembersTable({
   members,
   loading,
   skeletonRowCount,
   rowSelection,
   onRowSelectionChange,
-}: MemberTableProps<SupportersMember>) {
+  onRowClick,
+}: SupportersMembersTableProps) {
   const { isMobile, isDesktop } = useMediaQueryFlags();
 
   const table = useDataTable({
@@ -71,6 +76,7 @@ export function SupportersMembersTable({
     selection: isDesktop
       ? { rowSelection, onRowSelectionChange, canSelect: () => !loading.isLoading }
       : undefined,
+    rowClick: { onRowClick },
   });
 
   return <DataTable table={table} loading={loading} skeletonRowCount={skeletonRowCount} />;
