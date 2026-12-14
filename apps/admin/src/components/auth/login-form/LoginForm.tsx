@@ -4,12 +4,12 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ApiError } from "@ject/api-client";
 import { type ErrorCode, isErrorCode } from "@ject/api-types/errors";
 import { BlockButton, IconButton, TextField } from "@jects/jds";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 
 import { authApi } from "@/apis/auth/api";
+import { authQueries } from "@/apis/auth/queries";
 import { TOAST_CONTENT, type ToastContent } from "@/constants/toast";
-import { useAuthStore } from "@/stores/authStore";
 import { showToast } from "@/utils/showToast";
 
 import { loginFormSchema, type LoginFormValues } from "./schemas";
@@ -22,6 +22,7 @@ const LOGIN_ERROR_TOASTS: Partial<Record<ErrorCode, ToastContent>> = {
 };
 
 export function LoginForm() {
+  const queryClient = useQueryClient();
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const {
     register,
@@ -33,7 +34,7 @@ export function LoginForm() {
   });
   const { mutate, isPending } = useMutation({
     mutationFn: authApi.login,
-    onSuccess: ({ isAdmin }) => useAuthStore.getState().login({ isAdmin }),
+    onSuccess: (authInfo) => queryClient.setQueryData(authQueries.info().queryKey, authInfo),
     onError: (error) => {
       const code = error instanceof ApiError && isErrorCode(error.status) ? error.status : null;
       showToast((code && LOGIN_ERROR_TOASTS[code]) ?? TOAST_CONTENT.loginFailed);

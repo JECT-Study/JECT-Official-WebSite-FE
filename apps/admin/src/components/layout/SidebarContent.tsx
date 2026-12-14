@@ -8,7 +8,6 @@ import { authApi } from "@/apis/auth/api";
 import { findActiveLink, NAVIGATION_SECTIONS } from "@/constants/navigation";
 import { ROUTES } from "@/constants/routes";
 import { TOAST_CONTENT } from "@/constants/toast";
-import { useAuthStore } from "@/stores/authStore";
 import { showToast } from "@/utils/showToast";
 
 import { SidebarLinkItem } from "./SidebarLinkItem";
@@ -19,7 +18,6 @@ export function SidebarContent() {
   const { mutate: logout, isPending } = useMutation({
     mutationFn: authApi.logout,
     onSuccess: () => {
-      useAuthStore.getState().logout();
       // 라우터로 이동하면 ProtectedRoute나 GuestRoute가 먼저 반응해 다른 경로로 보낸다.
       window.location.replace(ROUTES.login);
     },
