@@ -40,6 +40,13 @@ export const DIALOG_CONTENT = {
     primaryLabel: "계속 편집",
     secondaryLabel: "편집 취소",
   },
+  deleteMember: {
+    header: "구성원을 삭제합니다",
+    body: "삭제 후에는 되돌릴 수 없으니 유의해주세요.",
+    primaryLabel: "삭제",
+    secondaryLabel: "취소",
+    destructive: true,
+  },
   saveApply: {
     header: "변경사항을 저장합니다",
     body: "저장하면 수정한 내용이 반영돼요.",

@@ -2,6 +2,7 @@ import { type RefObject, useEffect, useMemo } from "react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { hasErrorCode } from "@ject/api-client";
+import { showDialog } from "@ject/ui/dialog";
 import { DropdownMenu } from "@jects/jds";
 import { useQuery } from "@tanstack/react-query";
 import { FormProvider, useForm } from "react-hook-form";
@@ -16,6 +17,7 @@ import { useEditableDrawer } from "@/components/common/drawer/useEditableDrawer"
 import { ViewingActions } from "@/components/common/drawer/ViewingActions";
 import { DIALOG_CONTENT } from "@/constants/dialog";
 import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
+import { useDeleteSemesterMemberMutation } from "@/hooks/member/useDeleteSemesterMemberMutation";
 import { useEditSemesterMemberMutation } from "@/hooks/member/useEditSemesterMemberMutation";
 import { useDelayedLoading } from "@/hooks/useDelayedLoading";
 
@@ -56,7 +58,8 @@ export function SemesterMemberDrawer({
     resetOptions: { keepDirtyValues: true },
   });
   const { mutateAsync: editMember, isPending: isSaving } = useEditSemesterMemberMutation();
-  const isViewingActionsDisabled = !data || detailLoading.isLoading || isDeleted;
+  const { mutateAsync: deleteMember, isPending: isDeleting } = useDeleteSemesterMemberMutation();
+  const isViewingActionsDisabled = !data || detailLoading.isLoading || isDeleted || isDeleting;
 
   const drawer = useEditableDrawer({
     form,
@@ -71,6 +74,19 @@ export function SemesterMemberDrawer({
   useEffect(() => {
     if (isDeleted) void queryClient.invalidateQueries({ queryKey: memberQueries.lists() });
   }, [isDeleted, errorUpdatedAt]);
+
+  const openDeleteDialog = () => {
+    void showDialog(DIALOG_CONTENT.deleteMember, {
+      onPrimaryClick: () =>
+        deleteMember(memberActivityId, {
+          onSuccess: onClose,
+          onError: (error) => {
+            if (isMemberDeletedError(error)) onClose();
+          },
+        }),
+      fallbackFocusRef: drawer.editButtonRef,
+    });
+  };
 
   return (
     <Drawer
@@ -96,6 +112,15 @@ export function SemesterMemberDrawer({
             <MoreActionsMenu disabled={isViewingActionsDisabled}>
               <DropdownMenu.Button prefixIcon="clock-3" prefixIconVisible>
                 변경 이력
+              </DropdownMenu.Button>
+              <DropdownMenu.Button
+                prefixIcon="trash"
+                prefixIconVisible
+                // JDS 메뉴 항목에 색상을 지정할 수 있는 옵션이 없으므로 아이콘과 레이블에 직접 지정한다.
+                className="*:text-feedback-destructive-neutral"
+                onSelect={openDeleteDialog}
+              >
+                삭제
               </DropdownMenu.Button>
             </MoreActionsMenu>
           </ViewingActions>
