@@ -111,7 +111,9 @@ const accountColumns = columnHelper.columns([
   }),
 ]);
 
-const getAccountRowId = (account: Account) => String(account.id);
+function getAccountRowId(account: Account) {
+  return String(account.id);
+}
 
 export default function AccountsPage() {
   const isAdmin = useAuthStore((state) => state.isAdmin);

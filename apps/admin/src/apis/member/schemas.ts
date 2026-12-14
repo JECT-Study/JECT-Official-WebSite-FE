@@ -62,14 +62,15 @@ const supportersMemberSchema = z.object({
   memo: z.string().nullable(),
 }) satisfies z.ZodType<Schemas["MemberSupportersListResponse"]>;
 
-const createMemberPageSchema = <TMember extends z.ZodType>(memberSchema: TMember) =>
-  z.object({
+function createMemberPageSchema<TMember extends z.ZodType>(memberSchema: TMember) {
+  return z.object({
     content: z.array(memberSchema),
     size: z.number(),
     hasNext: z.boolean(),
     nextCursor: z.number().nullable(),
     totalCount: z.number(),
   });
+}
 
 export const semesterMemberPageSchema = createMemberPageSchema(
   semesterMemberSchema

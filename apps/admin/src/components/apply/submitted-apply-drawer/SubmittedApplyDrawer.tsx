@@ -29,7 +29,9 @@ import {
   toFormValues,
 } from "./schemas";
 
-const isApplyDeletedError = (error: unknown) => hasErrorCode(error, "APPLY-1");
+function isApplyDeletedError(error: unknown) {
+  return hasErrorCode(error, "APPLY-1");
+}
 
 interface SubmittedApplyDrawerProps {
   applyId: number;

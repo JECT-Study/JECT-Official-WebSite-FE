@@ -3,7 +3,9 @@ import { useSearchParams } from "react-router-dom";
 import { normalizeFilterValues, toFilterValueArray } from "./normalizeFilterValues";
 import type { FilterField, FilterOptionValue, FilterValues, RawFilterValues } from "./types";
 
-const toParam = (value: FilterOptionValue) => String(value).toLowerCase();
+function toParam(value: FilterOptionValue) {
+  return String(value).toLowerCase();
+}
 
 // 칩만 추가하고 선택하지 않은 필터는 빈 값(`?fieldId=`)으로 남겨 칩을 유지한다.
 function parseFilterValues<const TFields extends readonly FilterField[]>(

@@ -24,7 +24,9 @@ const columns = columnHelper.columns([
   }),
 ]);
 
-const getApplyRowId = (apply: DraftApply) => String(apply.applyId);
+function getApplyRowId(apply: DraftApply) {
+  return String(apply.applyId);
+}
 
 interface DraftAppliesTableProps {
   applies: DraftApply[];

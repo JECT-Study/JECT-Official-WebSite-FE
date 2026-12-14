@@ -1,7 +1,8 @@
 import type { FilterField, FilterOptionValue, FilterValues, RawFilterValues } from "./types";
 
-export const toFilterValueArray = (value: RawFilterValues[string]) =>
-  value == null ? [] : Array.isArray(value) ? value : [value];
+export function toFilterValueArray(value: RawFilterValues[string]) {
+  return value == null ? [] : Array.isArray(value) ? value : [value];
+}
 
 export function normalizeRawFilterValues(
   fields: readonly FilterField[],

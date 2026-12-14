@@ -17,7 +17,9 @@ export const MAX_EMAIL_LENGTH = 30;
 export const MAX_ACTIVITY_CERT_NUMBER_LENGTH = 20;
 export const MAX_REVIEW_LENGTH = 255;
 
-const maxLengthMessage = (maxLength: number) => `${maxLength}자 이하로 입력해주세요.`;
+function maxLengthMessage(maxLength: number) {
+  return `${maxLength}자 이하로 입력해주세요.`;
+}
 
 export const semesterMemberFormSchema = z.object({
   jobFamily: jobFamilySchema.nullable(),
@@ -53,48 +55,51 @@ export const semesterMemberFormSchema = z.object({
 
 export type SemesterMemberFormValues = z.infer<typeof semesterMemberFormSchema>;
 
-export const createSemesterMemberFormSchema = (member: SemesterMemberDetail) =>
-  semesterMemberFormSchema.refine(
+export function createSemesterMemberFormSchema(member: SemesterMemberDetail) {
+  return semesterMemberFormSchema.refine(
     ({ interestedDomains }) =>
       member.interestedDomains.length === 0 || interestedDomains.length > 0,
     { message: "관심 도메인을 1개 이상 선택해주세요.", path: ["interestedDomains"] }
   );
+}
 
-export const toSemesterMemberFormValues = (
-  member: SemesterMemberDetail
-): SemesterMemberFormValues => ({
-  jobFamily: member.jobFamily,
-  recruitTypeDetail: member.recruitTypeDetail,
-  semesterName: member.semester.semesterName,
-  name: member.name ?? "",
-  phoneNumber: member.phoneNumber ?? "",
-  email: member.email,
-  careerDetails: member.careerDetails,
-  activityStatus: member.activityStatus,
-  region: member.region,
-  experiencePeriod: member.experiencePeriod,
-  interestedDomains: member.interestedDomains,
-  teamId: member.team?.teamId ?? null,
-  activityCertNumber: member.activityCertNumber ?? "",
-  memo: member.memo ?? "",
-  firstReview: member.firstReview ?? "",
-  secondReview: member.secondReview ?? "",
-});
+export function toSemesterMemberFormValues(member: SemesterMemberDetail): SemesterMemberFormValues {
+  return {
+    jobFamily: member.jobFamily,
+    recruitTypeDetail: member.recruitTypeDetail,
+    semesterName: member.semester.semesterName,
+    name: member.name ?? "",
+    phoneNumber: member.phoneNumber ?? "",
+    email: member.email,
+    careerDetails: member.careerDetails,
+    activityStatus: member.activityStatus,
+    region: member.region,
+    experiencePeriod: member.experiencePeriod,
+    interestedDomains: member.interestedDomains,
+    teamId: member.team?.teamId ?? null,
+    activityCertNumber: member.activityCertNumber ?? "",
+    memo: member.memo ?? "",
+    firstReview: member.firstReview ?? "",
+    secondReview: member.secondReview ?? "",
+  };
+}
 
-export const toEditSemesterMemberRequest = (
+export function toEditSemesterMemberRequest(
   values: SemesterMemberFormValues
-): EditSemesterMemberRequest => ({
-  name: values.name,
-  phoneNumber: values.phoneNumber,
-  email: values.email,
-  careerDetails: values.careerDetails ?? undefined,
-  activityStatus: values.activityStatus,
-  region: values.region ?? undefined,
-  experiencePeriod: values.experiencePeriod ?? undefined,
-  interestedDomains: values.interestedDomains.length > 0 ? values.interestedDomains : undefined,
-  teamId: values.teamId ?? undefined,
-  activityCertNumber: values.activityCertNumber,
-  memo: values.memo,
-  firstReview: values.firstReview,
-  secondReview: values.secondReview,
-});
+): EditSemesterMemberRequest {
+  return {
+    name: values.name,
+    phoneNumber: values.phoneNumber,
+    email: values.email,
+    careerDetails: values.careerDetails ?? undefined,
+    activityStatus: values.activityStatus,
+    region: values.region ?? undefined,
+    experiencePeriod: values.experiencePeriod ?? undefined,
+    interestedDomains: values.interestedDomains.length > 0 ? values.interestedDomains : undefined,
+    teamId: values.teamId ?? undefined,
+    activityCertNumber: values.activityCertNumber,
+    memo: values.memo,
+    firstReview: values.firstReview,
+    secondReview: values.secondReview,
+  };
+}
