@@ -10,7 +10,7 @@ import type { FilterField, FilterValues } from "@/components/common/filter/types
 import { useFilterSearchParams } from "@/components/common/filter/useFilterSearchParams";
 import { MemberListSection } from "@/components/member/member-list-section/MemberListSection";
 import { SemesterMembersTable } from "@/components/member/semester-members-table/SemesterMembersTable";
-import { JOB_FAMILY_BADGES } from "@/constants/jobFamily";
+import { JOB_FAMILY_LABELS } from "@/constants/jobFamily";
 import {
   ACTIVITY_STATUS_LABELS,
   MEMBER_PAGE_SIZE,
@@ -21,34 +21,26 @@ import {
 } from "@/constants/member";
 import { PAGE_TITLE } from "@/constants/pageTitle";
 import { TOAST_CONTENT } from "@/constants/toast";
+import { toOptions } from "@/utils/toOptions";
 
 const ENUM_FILTER_FIELDS = [
   {
     id: "jobFamily",
     label: "포지션",
     selectionMode: "single",
-    options: SEMESTER_MEMBER_JOB_FAMILIES.map((jobFamily) => ({
-      value: jobFamily,
-      label: JOB_FAMILY_BADGES[jobFamily].label,
-    })),
+    options: toOptions(SEMESTER_MEMBER_JOB_FAMILIES, JOB_FAMILY_LABELS),
   },
   {
     id: "recruitTypeDetail",
     label: "모집 단위",
     selectionMode: "single",
-    options: RECRUIT_TYPE_DETAILS.map((detail) => ({
-      value: detail,
-      label: RECRUIT_TYPE_DETAIL_LABELS[detail],
-    })),
+    options: toOptions(RECRUIT_TYPE_DETAILS, RECRUIT_TYPE_DETAIL_LABELS),
   },
   {
     id: "activityStatus",
     label: "활동 상태",
     selectionMode: "single",
-    options: SEMESTER_MEMBER_ACTIVITY_STATUSES.map((status) => ({
-      value: status,
-      label: ACTIVITY_STATUS_LABELS[status],
-    })),
+    options: toOptions(SEMESTER_MEMBER_ACTIVITY_STATUSES, ACTIVITY_STATUS_LABELS),
   },
 ] as const satisfies readonly FilterField[];
 
