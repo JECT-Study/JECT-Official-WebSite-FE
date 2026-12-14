@@ -5,6 +5,7 @@ import { httpClient } from "@/apis/httpClient";
 import {
   deletedMembersCountSchema,
   makersMemberPageSchema,
+  semesterMemberDetailSchema,
   semesterMemberPageSchema,
   supportersMemberPageSchema,
   teamsSchema,
@@ -53,6 +54,14 @@ export const memberApi = {
     });
 
     return teamsSchema.parse(data);
+  },
+
+  getSemesterMember: async (memberActivityId: number) => {
+    const { data } = await httpClient.GET("/admin/members/semester/{memberActivityId}", {
+      params: { path: { memberActivityId } },
+    });
+
+    return semesterMemberDetailSchema.parse(data);
   },
 
   deleteSemesterMembers: async (memberActivityIds: number[]) => {
