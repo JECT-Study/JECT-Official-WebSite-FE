@@ -43,20 +43,18 @@ import { TOAST_CONTENT } from "@/constants/toast";
 import { useDeactivateAccountsMutation } from "@/hooks/account/useDeactivateAccountsMutation";
 import { useDelayedLoading } from "@/hooks/useDelayedLoading";
 import { useAuthStore } from "@/stores/authStore";
+import { toOptions } from "@/utils/toOptions";
 
 const ACCOUNT_FILTER_FIELDS = [
   {
     id: "role",
     label: "계정 유형",
-    options: ACCOUNT_ROLES.map((role) => ({ value: role, label: ACCOUNT_ROLE_LABELS[role] })),
+    options: toOptions(ACCOUNT_ROLES, ACCOUNT_ROLE_LABELS),
   },
   {
     id: "status",
     label: "상태",
-    options: ACCOUNT_STATUSES.map((status) => ({
-      value: status,
-      label: ACCOUNT_STATUS_LABELS[status],
-    })),
+    options: toOptions(ACCOUNT_STATUSES, ACCOUNT_STATUS_LABELS),
   },
 ] as const satisfies readonly FilterField[];
 

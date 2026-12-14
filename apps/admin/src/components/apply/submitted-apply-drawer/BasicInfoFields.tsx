@@ -1,6 +1,13 @@
-import { MultiSelectField, SelectField, type SelectOption, Textarea, TextField } from "@jects/jds";
+import { MultiSelectField, SelectField, Textarea, TextField } from "@jects/jds";
 import { Controller, useFormContext } from "react-hook-form";
 
+import {
+  careerDetailsSchema,
+  experiencePeriodSchema,
+  regionSchema,
+  selectionResultSchema,
+} from "@/apis/apply/schemas";
+import { recruitTypeSchema } from "@/apis/schemas";
 import {
   CAREER_DETAILS_LABELS,
   EXPERIENCE_PERIOD_LABELS,
@@ -8,23 +15,25 @@ import {
   REGION_LABELS,
   SELECTION_RESULT_LABELS,
 } from "@/constants/apply";
-import { JOB_FAMILY_BADGES } from "@/constants/jobFamily";
+import { JOB_FAMILIES, JOB_FAMILY_LABELS } from "@/constants/jobFamily";
 import { RECRUIT_TYPE_LABELS } from "@/constants/recruitType";
+import { toOptions } from "@/utils/toOptions";
 
 import { MAX_INTERESTED_DOMAINS, MAX_NOTE_LENGTH, type SubmittedApplyFormValues } from "./schemas";
 
-const toOptions = (labels: Record<string, string>): SelectOption[] =>
-  Object.entries(labels).map(([value, label]) => ({ value, label }));
-
-const JOB_FAMILY_OPTIONS: SelectOption[] = Object.entries(JOB_FAMILY_BADGES).map(
-  ([value, { label }]) => ({ value, label })
+const JOB_FAMILY_OPTIONS = toOptions(JOB_FAMILIES, JOB_FAMILY_LABELS);
+const RECRUIT_TYPE_OPTIONS = toOptions(recruitTypeSchema.options, RECRUIT_TYPE_LABELS);
+const CAREER_DETAILS_OPTIONS = toOptions(careerDetailsSchema.options, CAREER_DETAILS_LABELS);
+const REGION_OPTIONS = toOptions(regionSchema.options, REGION_LABELS);
+const EXPERIENCE_PERIOD_OPTIONS = toOptions(
+  experiencePeriodSchema.options,
+  EXPERIENCE_PERIOD_LABELS
 );
-const RECRUIT_TYPE_OPTIONS = toOptions(RECRUIT_TYPE_LABELS);
-const CAREER_DETAILS_OPTIONS = toOptions(CAREER_DETAILS_LABELS);
-const REGION_OPTIONS = toOptions(REGION_LABELS);
-const EXPERIENCE_PERIOD_OPTIONS = toOptions(EXPERIENCE_PERIOD_LABELS);
-const INTERESTED_DOMAIN_OPTIONS = toOptions(INTERESTED_DOMAIN_LABELS);
-const SELECTION_RESULT_OPTIONS = toOptions(SELECTION_RESULT_LABELS);
+const INTERESTED_DOMAIN_OPTIONS = toOptions(
+  Object.keys(INTERESTED_DOMAIN_LABELS),
+  INTERESTED_DOMAIN_LABELS
+);
+const SELECTION_RESULT_OPTIONS = toOptions(selectionResultSchema.options, SELECTION_RESULT_LABELS);
 
 interface BasicInfoFieldsProps {
   isEditing: boolean;
