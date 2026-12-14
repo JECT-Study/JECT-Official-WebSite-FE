@@ -30,7 +30,9 @@ import {
   toSemesterMemberFormValues,
 } from "./schemas";
 
-const isMemberDeletedError = (error: unknown) => hasErrorCode(error, "MEMBER-16");
+function isMemberDeletedError(error: unknown) {
+  return hasErrorCode(error, "MEMBER-16");
+}
 
 interface SemesterMemberDrawerProps {
   memberActivityId: number;

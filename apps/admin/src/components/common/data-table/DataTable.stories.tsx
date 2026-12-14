@@ -93,7 +93,9 @@ const columns = columnHelper.columns([
   }),
 ]);
 
-const getMemberRowId = (member: Member) => String(member.id);
+function getMemberRowId(member: Member) {
+  return String(member.id);
+}
 
 const meta = preview.meta({
   title: "Common/DataTable",

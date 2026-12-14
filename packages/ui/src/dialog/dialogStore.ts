@@ -27,22 +27,23 @@ const initialState: DialogState = {
 
 let clearTimer: ReturnType<typeof setTimeout> | null = null;
 
-const cancelClear = () => {
+function cancelClear() {
   if (clearTimer) clearTimeout(clearTimer);
   clearTimer = null;
-};
+}
 
-const isPromiseLike = (value: unknown): value is PromiseLike<unknown> =>
-  typeof (value as { then?: unknown } | null | undefined)?.then === "function";
+function isPromiseLike(value: unknown): value is PromiseLike<unknown> {
+  return typeof (value as { then?: unknown } | null | undefined)?.then === "function";
+}
 
 // JDS AlertDialog는 트리거 없이 열면 닫힐 때 포커스를 돌려주지 않아 직접 복원한다.
-const restoreFocus = (
+function restoreFocus(
   opener: HTMLElement | null,
   fallbackFocusRef?: RefObject<HTMLElement | null>
-) => {
+) {
   opener?.focus({ preventScroll: true });
   if (document.activeElement !== opener) fallbackFocusRef?.current?.focus({ preventScroll: true });
-};
+}
 
 export const useDialogStore = create(
   combine(initialState, (set, get) => {
@@ -117,10 +118,13 @@ export const useDialogStore = create(
  * 기다리는 동안 다른 다이얼로그를 열거나 `dismissDialog`로 닫아도 핸들러는 계속 진행된다.
  * 버튼을 누르지 않고 닫히면 `null`로 resolve된다. 바깥 영역 클릭, Esc 키 입력, 다른 다이얼로그 열기, `dismissDialog` 호출이 해당한다.
  */
-export const showDialog = (content: DialogContent, options?: DialogOptions) =>
-  useDialogStore.getState().show(content, options);
+export function showDialog(content: DialogContent, options?: DialogOptions) {
+  return useDialogStore.getState().show(content, options);
+}
 
 /**
  * 진행 중인 핸들러가 있어도 다이얼로그를 닫는다. 대기 중인 `showDialog`의 Promise는 `null`로 resolve된다.
  */
-export const dismissDialog = () => useDialogStore.getState().dismiss();
+export function dismissDialog() {
+  useDialogStore.getState().dismiss();
+}

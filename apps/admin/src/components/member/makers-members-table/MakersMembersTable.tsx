@@ -62,7 +62,9 @@ const columns = columnHelper.columns([
   }),
 ]);
 
-const getMemberRowId = (member: MakersMember) => String(member.memberActivityId);
+function getMemberRowId(member: MakersMember) {
+  return String(member.memberActivityId);
+}
 
 export function MakersMembersTable({
   members,
