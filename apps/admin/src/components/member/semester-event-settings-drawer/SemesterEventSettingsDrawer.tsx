@@ -47,7 +47,12 @@ interface SemesterEventSettingsDrawerProps {
 }
 
 export function SemesterEventSettingsDrawer({ open, onClose }: SemesterEventSettingsDrawerProps) {
-  const { data: semesters } = useQuery({ ...semesterQueries.list(), enabled: open });
+  const {
+    data: semesters,
+    isPending: isSemestersPending,
+    isError: isSemestersError,
+    refetch: refetchSemesters,
+  } = useQuery({ ...semesterQueries.list(), enabled: open });
   const [selectedSemesterId, setSelectedSemesterId] = useState<number | null>(null);
   const semesterId = selectedSemesterId ?? getLatestSemesterId(semesters);
   const [selectedTab, setSelectedTab] = useState<(typeof SEMESTER_EVENT_TABS)[number]>(
@@ -57,11 +62,13 @@ export function SemesterEventSettingsDrawer({ open, onClose }: SemesterEventSett
   const addButtonRef = useRef<HTMLButtonElement>(null);
   const {
     data: savedEvents,
-    isError,
+    isError: isEventsError,
     isFetching,
-    refetch,
+    refetch: refetchEvents,
   } = useQuery({ ...semesterQueries.events(semesterId, selectedTab.type), enabled: open });
-  const eventsLoading = useDelayedLoading(open && !savedEvents && !isError);
+  const eventsLoading = useDelayedLoading(
+    open && (isSemestersPending || (semesterId != null && !savedEvents && !isEventsError))
+  );
   const form = useForm<SemesterEventsFormValues>({
     resolver: zodResolver(semesterEventsFormSchema),
     values: savedEvents && toSemesterEventsFormValues(savedEvents),
@@ -203,10 +210,10 @@ export function SemesterEventSettingsDrawer({ open, onClose }: SemesterEventSett
                 </LabelButton>
               )}
             </div>
-            {isError && (
+            {(isSemestersError || isEventsError) && (
               <LoadErrorState
                 {...EMPTY_STATE_CONTENT.semesterEventsLoadFailed}
-                onRetry={() => void refetch()}
+                onRetry={() => void (isSemestersError ? refetchSemesters() : refetchEvents())}
               />
             )}
             {eventsLoading.isLoading && (
