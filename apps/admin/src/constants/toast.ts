@@ -103,6 +103,11 @@ export const TOAST_CONTENT = {
     title: "참여 여부를 저장하지 못했어요",
     description: RETRY_DESCRIPTION,
   },
+  loadSemesterEventsFailed: {
+    variant: "destructive",
+    title: "행사 목록을 불러오지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
   semesterEventsEdited: {
     variant: "positive",
     title: "변경사항을 저장했어요",

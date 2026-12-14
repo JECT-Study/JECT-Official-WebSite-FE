@@ -12,6 +12,7 @@ import { Drawer } from "@/components/common/drawer/Drawer";
 import { LoadErrorState } from "@/components/common/load-error-state/LoadErrorState";
 import { DIALOG_CONTENT } from "@/constants/dialog";
 import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
+import { TOAST_CONTENT } from "@/constants/toast";
 import { useEditSemesterEventsMutation } from "@/hooks/semester/useEditSemesterEventsMutation";
 import { useDelayedLoading } from "@/hooks/useDelayedLoading";
 import { cn } from "@/utils/cn";
@@ -52,7 +53,11 @@ export function SemesterEventSettingsDrawer({ open, onClose }: SemesterEventSett
     isPending: isSemestersPending,
     isError: isSemestersError,
     refetch: refetchSemesters,
-  } = useQuery({ ...semesterQueries.list(), enabled: open });
+  } = useQuery({
+    ...semesterQueries.list(),
+    enabled: open,
+    meta: { refetchErrorToast: TOAST_CONTENT.loadSemesterEventsFailed },
+  });
   const [selectedSemesterId, setSelectedSemesterId] = useState<number | null>(null);
   const semesterId = selectedSemesterId ?? getLatestSemesterId(semesters);
   const [selectedTab, setSelectedTab] = useState<(typeof SEMESTER_EVENT_TABS)[number]>(
@@ -65,7 +70,11 @@ export function SemesterEventSettingsDrawer({ open, onClose }: SemesterEventSett
     isError: isEventsError,
     isFetching,
     refetch: refetchEvents,
-  } = useQuery({ ...semesterQueries.events(semesterId, selectedTab.type), enabled: open });
+  } = useQuery({
+    ...semesterQueries.events(semesterId, selectedTab.type),
+    enabled: open,
+    meta: { refetchErrorToast: TOAST_CONTENT.loadSemesterEventsFailed },
+  });
   const eventsLoading = useDelayedLoading(
     open && (isSemestersPending || (semesterId != null && !savedEvents && !isEventsError))
   );
@@ -207,7 +216,7 @@ export function SemesterEventSettingsDrawer({ open, onClose }: SemesterEventSett
                 </LabelButton>
               )}
             </div>
-            {(isSemestersError || isEventsError) && (
+            {((isSemestersError && !semesters) || (isEventsError && !savedEvents)) && (
               <LoadErrorState
                 {...EMPTY_STATE_CONTENT.semesterEventsLoadFailed}
                 onRetry={() => void (isSemestersError ? refetchSemesters() : refetchEvents())}
