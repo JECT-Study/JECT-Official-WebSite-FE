@@ -3,20 +3,18 @@ import { type RefObject, useRef, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { hasErrorCode } from "@ject/api-client";
 import { showDialog } from "@ject/ui/dialog";
-import { EmptyState, Spinner } from "@jects/jds";
 import { useQuery } from "@tanstack/react-query";
 import { FormProvider, useForm } from "react-hook-form";
 
 import { applyQueries } from "@/apis/apply/queries";
 import { Drawer } from "@/components/common/drawer/Drawer";
+import { DrawerFallback } from "@/components/common/drawer/DrawerFallback";
 import { EditingActions, ViewingActions } from "@/components/common/drawer/HeaderActions";
-import { LoadErrorState } from "@/components/common/load-error-state/LoadErrorState";
 import { DIALOG_CONTENT } from "@/constants/dialog";
 import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
 import { useDeleteApplyMutation } from "@/hooks/apply/useDeleteApplyMutation";
 import { useEditApplyMutation } from "@/hooks/apply/useEditApplyMutation";
 import { useDelayedLoading } from "@/hooks/useDelayedLoading";
-import { cn } from "@/utils/cn";
 
 import { AnswerFields } from "./AnswerFields";
 import { BasicInfoFields } from "./BasicInfoFields";
@@ -26,19 +24,6 @@ import {
   toEditApplyRequest,
   toFormValues,
 } from "./schemas";
-
-interface FallbackStateProps {
-  error: Error | null;
-  onRetry: () => void;
-}
-
-function FallbackState({ error, onRetry }: FallbackStateProps) {
-  if (!error) return null;
-  if (hasErrorCode(error, "APPLY-1")) {
-    return <EmptyState {...EMPTY_STATE_CONTENT.applyDeleted} />;
-  }
-  return <LoadErrorState {...EMPTY_STATE_CONTENT.applyLoadFailed} onRetry={onRetry} />;
-}
 
 interface SubmittedApplyDrawerProps {
   applyId: number | null;
@@ -162,14 +147,15 @@ export function SubmittedApplyDrawer({
             </fieldset>
           </form>
         </FormProvider>
-      ) : detailLoading.isLoading ? (
-        <div className="flex h-full items-center justify-center">
-          <Spinner size="xl" className={cn(!detailLoading.isVisible && "invisible")} />
-        </div>
       ) : (
-        <div className="px-margin-lg pt-24 tablet:pt-32">
-          <FallbackState error={error} onRetry={() => void refetch()} />
-        </div>
+        <DrawerFallback
+          loading={detailLoading}
+          error={error}
+          isDeleted={isDeleted}
+          deletedMessage={EMPTY_STATE_CONTENT.applyDeleted}
+          loadFailedMessage={EMPTY_STATE_CONTENT.applyLoadFailed}
+          onRetry={() => void refetch()}
+        />
       )}
     </Drawer>
   );
