@@ -123,10 +123,7 @@ export function SemesterEventSettingsDrawer({ open, onClose }: SemesterEventSett
       return;
     }
 
-    editEvents(
-      { semesterId, type: selectedTab.type, ...changes },
-      { onSuccess: () => setIsEditing(false) }
-    );
+    editEvents({ semesterId, type: selectedTab.type, ...changes }, { onSuccess: cancelEditing });
   });
 
   return (
@@ -203,7 +200,7 @@ export function SemesterEventSettingsDrawer({ open, onClose }: SemesterEventSett
                   hierarchy="tertiary"
                   size="md"
                   prefixIcon="pencil"
-                  disabled={!savedEvents || isFetching}
+                  disabled={!savedEvents || isFetching || isEventsError}
                   onClick={() => setIsEditing(true)}
                 >
                   목록 편집
