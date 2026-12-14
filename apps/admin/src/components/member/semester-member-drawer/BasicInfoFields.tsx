@@ -1,5 +1,16 @@
+import { useFormContext } from "react-hook-form";
+
 import { careerDetailsSchema, experiencePeriodSchema, regionSchema } from "@/apis/apply/schemas";
 import type { Team } from "@/apis/member/schemas";
+import { MemberMemoField } from "@/components/member/member-fields/MemberMemoField";
+import { MemberSelectField } from "@/components/member/member-fields/MemberSelectField";
+import { MemberTextField } from "@/components/member/member-fields/MemberTextField";
+import {
+  MAX_ACTIVITY_CERT_NUMBER_LENGTH,
+  MAX_EMAIL_LENGTH,
+  MAX_MEMO_LENGTH,
+  MAX_NAME_LENGTH,
+} from "@/components/member/member-fields/schemas";
 import { CAREER_DETAILS_LABELS, EXPERIENCE_PERIOD_LABELS, REGION_LABELS } from "@/constants/apply";
 import { JOB_FAMILY_LABELS } from "@/constants/jobFamily";
 import {
@@ -12,10 +23,7 @@ import {
 import { toOptions } from "@/utils/toOptions";
 
 import { InterestedDomainsField } from "./InterestedDomainsField";
-import { MemoField } from "./MemoField";
-import { MAX_ACTIVITY_CERT_NUMBER_LENGTH, MAX_EMAIL_LENGTH, MAX_NAME_LENGTH } from "./schemas";
-import { SemesterMemberSelectField } from "./SemesterMemberSelectField";
-import { SemesterMemberTextField } from "./SemesterMemberTextField";
+import type { SemesterMemberFormValues } from "./schemas";
 import { TeamField } from "./TeamField";
 
 const JOB_FAMILY_OPTIONS = toOptions(SEMESTER_MEMBER_JOB_FAMILIES, JOB_FAMILY_LABELS);
@@ -38,10 +46,13 @@ interface BasicInfoFieldsProps {
 }
 
 export function BasicInfoFields({ isEditing, semesterId, team }: BasicInfoFieldsProps) {
+  const { control } = useFormContext<SemesterMemberFormValues>();
+
   return (
     <div className="flex flex-col gap-16 border-b border-stroke-alpha-subtler px-margin-lg pt-8 pb-20">
       <div className="grid grid-cols-1 items-start gap-12 tablet:grid-cols-2">
-        <SemesterMemberSelectField
+        <MemberSelectField
+          control={control}
           name="jobFamily"
           label="포지션"
           placeholder="포지션을 선택해주세요"
@@ -49,7 +60,8 @@ export function BasicInfoFields({ isEditing, semesterId, team }: BasicInfoFields
           readonly
           required
         />
-        <SemesterMemberSelectField
+        <MemberSelectField
+          control={control}
           name="recruitTypeDetail"
           label="모집 단위"
           placeholder="모집 단위를 선택해주세요"
@@ -57,14 +69,16 @@ export function BasicInfoFields({ isEditing, semesterId, team }: BasicInfoFields
           readonly
           required
         />
-        <SemesterMemberTextField
+        <MemberTextField
+          control={control}
           name="semesterName"
           label="기수"
           placeholder="기수를 선택해주세요"
           readonly
           required
         />
-        <SemesterMemberTextField
+        <MemberTextField
+          control={control}
           name="name"
           label="이름"
           placeholder="김젝트"
@@ -72,7 +86,8 @@ export function BasicInfoFields({ isEditing, semesterId, team }: BasicInfoFields
           readonly={!isEditing}
           required
         />
-        <SemesterMemberTextField
+        <MemberTextField
+          control={control}
           name="phoneNumber"
           label="휴대폰 번호"
           placeholder="01012345678"
@@ -80,7 +95,8 @@ export function BasicInfoFields({ isEditing, semesterId, team }: BasicInfoFields
           readonly={!isEditing}
           required
         />
-        <SemesterMemberTextField
+        <MemberTextField
+          control={control}
           name="email"
           label="이메일"
           placeholder="itclubject@ject.kr"
@@ -89,7 +105,8 @@ export function BasicInfoFields({ isEditing, semesterId, team }: BasicInfoFields
           readonly={!isEditing}
           required
         />
-        <SemesterMemberSelectField
+        <MemberSelectField
+          control={control}
           name="careerDetails"
           label="구성원 신분"
           placeholder="구성원 신분을 선택해주세요"
@@ -97,7 +114,8 @@ export function BasicInfoFields({ isEditing, semesterId, team }: BasicInfoFields
           readonly={!isEditing}
           required
         />
-        <SemesterMemberSelectField
+        <MemberSelectField
+          control={control}
           name="activityStatus"
           label="활동 상태"
           placeholder="활동 상태를 선택해주세요"
@@ -105,14 +123,16 @@ export function BasicInfoFields({ isEditing, semesterId, team }: BasicInfoFields
           readonly={!isEditing}
           required
         />
-        <SemesterMemberSelectField
+        <MemberSelectField
+          control={control}
           name="region"
           label="거주 지역"
           placeholder="거주 지역을 선택해주세요"
           options={REGION_OPTIONS}
           readonly={!isEditing}
         />
-        <SemesterMemberSelectField
+        <MemberSelectField
+          control={control}
           name="experiencePeriod"
           label="직무 관련 경험 기간"
           placeholder="직무 관련 경험 기간을 선택해주세요"
@@ -121,7 +141,8 @@ export function BasicInfoFields({ isEditing, semesterId, team }: BasicInfoFields
         />
         <InterestedDomainsField readonly={!isEditing} />
         <TeamField semesterId={semesterId} team={team} readonly={!isEditing} />
-        <SemesterMemberTextField
+        <MemberTextField
+          control={control}
           name="activityCertNumber"
           label="완주증 번호"
           placeholder="완주증 번호를 입력해주세요"
@@ -129,7 +150,12 @@ export function BasicInfoFields({ isEditing, semesterId, team }: BasicInfoFields
           readonly={!isEditing}
         />
       </div>
-      <MemoField readonly={!isEditing} />
+      <MemberMemoField
+        control={control}
+        name="memo"
+        maxLength={MAX_MEMO_LENGTH}
+        readonly={!isEditing}
+      />
     </div>
   );
 }

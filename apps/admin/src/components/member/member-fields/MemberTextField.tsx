@@ -1,21 +1,16 @@
 import type { ComponentProps } from "react";
 
 import { TextField } from "@jects/jds";
-import { useController, useFormContext } from "react-hook-form";
+import {
+  type Control,
+  type FieldPathByValue,
+  type FieldValues,
+  useController,
+} from "react-hook-form";
 
-import type { SemesterMemberFormValues } from "./schemas";
-
-type SemesterMemberTextName =
-  | "semesterName"
-  | "name"
-  | "phoneNumber"
-  | "email"
-  | "activityCertNumber"
-  | "firstReview"
-  | "secondReview";
-
-interface SemesterMemberTextFieldProps {
-  name: SemesterMemberTextName;
+interface MemberTextFieldProps<TValues extends FieldValues> {
+  control: Control<TValues>;
+  name: FieldPathByValue<TValues, string>;
   label: string;
   placeholder: string;
   readonly: boolean;
@@ -25,7 +20,8 @@ interface SemesterMemberTextFieldProps {
   inputMode?: ComponentProps<typeof TextField.Input>["inputMode"];
 }
 
-export function SemesterMemberTextField({
+export function MemberTextField<TValues extends FieldValues>({
+  control,
   name,
   label,
   placeholder,
@@ -34,8 +30,7 @@ export function SemesterMemberTextField({
   maxLength,
   type,
   inputMode,
-}: SemesterMemberTextFieldProps) {
-  const { control } = useFormContext<SemesterMemberFormValues>();
+}: MemberTextFieldProps<TValues>) {
   const {
     field: { ref, value, onChange, onBlur },
     fieldState: { error },

@@ -1,38 +1,41 @@
 import { SelectField, type SelectOption } from "@jects/jds";
-import { useController, useFormContext } from "react-hook-form";
+import {
+  type Control,
+  type FieldPathByValue,
+  type FieldValues,
+  type PathValue,
+  useController,
+} from "react-hook-form";
 
-import type { SemesterMemberFormValues } from "./schemas";
-
-type SemesterMemberSelectName =
-  | "jobFamily"
-  | "recruitTypeDetail"
-  | "careerDetails"
-  | "activityStatus"
-  | "region"
-  | "experiencePeriod";
-
-interface SemesterMemberSelectOption<T extends string> extends SelectOption {
-  value: T;
+interface MemberSelectOption<TValue extends string> extends SelectOption {
+  value: TValue;
 }
 
-interface SemesterMemberSelectFieldProps<T extends SemesterMemberSelectName> {
-  name: T;
+interface MemberSelectFieldProps<
+  TValues extends FieldValues,
+  TName extends FieldPathByValue<TValues, string | null>,
+> {
+  control: Control<TValues>;
+  name: TName;
   label: string;
   placeholder: string;
-  options: SemesterMemberSelectOption<NonNullable<SemesterMemberFormValues[T]>>[];
+  options: MemberSelectOption<Extract<PathValue<TValues, TName>, string>>[];
   readonly: boolean;
   required?: boolean;
 }
 
-export function SemesterMemberSelectField<T extends SemesterMemberSelectName>({
+export function MemberSelectField<
+  TValues extends FieldValues,
+  TName extends FieldPathByValue<TValues, string | null>,
+>({
+  control,
   name,
   label,
   placeholder,
   options,
   readonly,
   required,
-}: SemesterMemberSelectFieldProps<T>) {
-  const { control } = useFormContext<SemesterMemberFormValues>();
+}: MemberSelectFieldProps<TValues, TName>) {
   const {
     field: { ref, value, onChange, onBlur },
     fieldState: { error },

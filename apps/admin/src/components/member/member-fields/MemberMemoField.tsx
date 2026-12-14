@@ -1,18 +1,28 @@
 import { Textarea } from "@jects/jds";
-import { useController, useFormContext } from "react-hook-form";
+import {
+  type Control,
+  type FieldPathByValue,
+  type FieldValues,
+  useController,
+} from "react-hook-form";
 
-import { MAX_MEMO_LENGTH, type SemesterMemberFormValues } from "./schemas";
-
-interface MemoFieldProps {
+interface MemberMemoFieldProps<TValues extends FieldValues> {
+  control: Control<TValues>;
+  name: FieldPathByValue<TValues, string>;
+  maxLength: number;
   readonly: boolean;
 }
 
-export function MemoField({ readonly }: MemoFieldProps) {
-  const { control } = useFormContext<SemesterMemberFormValues>();
+export function MemberMemoField<TValues extends FieldValues>({
+  control,
+  name,
+  maxLength,
+  readonly,
+}: MemberMemoFieldProps<TValues>) {
   const {
-    field: { ref, name, value, onChange, onBlur },
+    field: { ref, value, onChange, onBlur },
     fieldState: { error },
-  } = useController({ name: "memo", control });
+  } = useController({ name, control });
 
   return (
     <Textarea readonly={readonly} status={error ? "error" : "default"}>
@@ -20,7 +30,7 @@ export function MemoField({ readonly }: MemoFieldProps) {
       <Textarea.Control
         ref={ref}
         name={name}
-        maxLength={MAX_MEMO_LENGTH}
+        maxLength={maxLength}
         placeholder="비고를 입력해주세요"
         value={value ?? ""}
         onChange={onChange}
