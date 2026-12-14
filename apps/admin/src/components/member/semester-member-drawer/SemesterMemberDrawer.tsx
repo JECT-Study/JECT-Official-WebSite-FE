@@ -30,7 +30,7 @@ export function SemesterMemberDrawer({
   onClose,
   fallbackFocusRef,
 }: SemesterMemberDrawerProps) {
-  const { data, error, refetch } = useQuery({
+  const { data, error, errorUpdatedAt, refetch } = useQuery({
     ...memberQueries.semesterDetail(memberActivityId),
     enabled: open,
   });
@@ -42,7 +42,7 @@ export function SemesterMemberDrawer({
 
   useEffect(() => {
     if (isDeleted) void queryClient.invalidateQueries({ queryKey: memberQueries.lists() });
-  }, [isDeleted]);
+  }, [isDeleted, errorUpdatedAt]);
 
   return (
     <Drawer
