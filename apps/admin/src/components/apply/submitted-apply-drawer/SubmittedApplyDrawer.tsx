@@ -11,8 +11,8 @@ import { applyQueries } from "@/apis/apply/queries";
 import { Drawer } from "@/components/common/drawer/Drawer";
 import { DrawerFallback } from "@/components/common/drawer/DrawerFallback";
 import {
-  DrawerMoreMenu,
   EditingActions,
+  MoreActionsMenu,
   ViewingActions,
 } from "@/components/common/drawer/HeaderActions";
 import { useEditableDrawer } from "@/components/common/drawer/useEditableDrawer";
@@ -106,7 +106,7 @@ export function SubmittedApplyDrawer({
             editButtonRef={drawer.editButtonRef}
             onEdit={drawer.startEditing}
           >
-            <DrawerMoreMenu disabled={isViewingActionsDisabled}>
+            <MoreActionsMenu disabled={isViewingActionsDisabled}>
               <DropdownMenu.Button prefixIcon="clock-3" prefixIconVisible>
                 변경 이력
               </DropdownMenu.Button>
@@ -119,7 +119,7 @@ export function SubmittedApplyDrawer({
               >
                 삭제
               </DropdownMenu.Button>
-            </DrawerMoreMenu>
+            </MoreActionsMenu>
           </ViewingActions>
         )
       }

@@ -26,12 +26,12 @@ export function ViewingActions({ disabled, editButtonRef, onEdit, children }: Vi
   );
 }
 
-interface DrawerMoreMenuProps {
+interface MoreActionsMenuProps {
   disabled: boolean;
   children: ReactNode;
 }
 
-export function DrawerMoreMenu({ disabled, children }: DrawerMoreMenuProps) {
+export function MoreActionsMenu({ disabled, children }: MoreActionsMenuProps) {
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
