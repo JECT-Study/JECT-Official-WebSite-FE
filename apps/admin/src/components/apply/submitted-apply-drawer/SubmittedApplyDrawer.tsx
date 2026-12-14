@@ -85,7 +85,6 @@ export function SubmittedApplyDrawer({
             onSuccess: () => {
               form.reset(values, { keepDirtyValues: false });
               setIsEditing(false);
-              onClose();
             },
             onError: (error) => {
               if (!hasErrorCode(error, "APPLY-1")) return;
