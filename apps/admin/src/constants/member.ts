@@ -1,6 +1,21 @@
 import type { ActivityStatus, MakersTeam, RecruitTypeDetail } from "@/apis/member/schemas";
+import type { JobFamily } from "@/apis/schemas";
 
 export const MEMBER_PAGE_SIZE = 30;
+
+export const SEMESTER_MEMBER_JOB_FAMILIES = [
+  "FE",
+  "BE",
+  "APP",
+  "PM",
+  "PD",
+] as const satisfies readonly JobFamily[];
+
+export const SEMESTER_MEMBER_ACTIVITY_STATUSES = [
+  "ACTIVE",
+  "COMPLETED",
+  "WITHDRAWN",
+] as const satisfies readonly ActivityStatus[];
 
 export const ACTIVITY_STATUS_LABELS: Record<ActivityStatus, string> = {
   ACTIVE: "활동 중",
@@ -9,6 +24,12 @@ export const ACTIVITY_STATUS_LABELS: Record<ActivityStatus, string> = {
   ENDED: "활동 종료",
   DROPOUT: "중도 이탈",
 };
+
+export const RECRUIT_TYPE_DETAILS = [
+  "REGULAR",
+  "NEW",
+  "REFILL",
+] as const satisfies readonly RecruitTypeDetail[];
 
 export const RECRUIT_TYPE_DETAIL_LABELS: Record<RecruitTypeDetail, string> = {
   REGULAR: "정규 모집",

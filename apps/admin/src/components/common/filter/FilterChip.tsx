@@ -13,9 +13,10 @@ interface FilterChipProps {
   value: RawFilterValues[string];
   onChange: (value: RawFilterValues[string]) => void;
   onRemove: () => void;
+  disabled: boolean;
 }
 
-export function FilterChip({ ref, field, value, onChange, onRemove }: FilterChipProps) {
+export function FilterChip({ ref, field, value, onChange, onRemove, disabled }: FilterChipProps) {
   const [isOpen, setIsOpen] = useState(false);
   const selected = toFilterValueArray(value);
   const options = field.options.map((option) => ({
@@ -38,6 +39,7 @@ export function FilterChip({ ref, field, value, onChange, onRemove }: FilterChip
               ref={ref}
               label={field.label}
               onRemove={onRemove}
+              disabled={disabled}
               valueLabel={field.options
                 .filter((option) => selected.includes(option.value))
                 .map((option) => option.label)}

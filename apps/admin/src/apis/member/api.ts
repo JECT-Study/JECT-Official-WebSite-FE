@@ -3,9 +3,11 @@ import type { operations } from "@ject/api-types/admin";
 import { httpClient } from "@/apis/httpClient";
 
 import {
+  deletedMembersCountSchema,
   makersMemberPageSchema,
   semesterMemberPageSchema,
   supportersMemberPageSchema,
+  teamsSchema,
 } from "./schemas";
 
 export type SemesterMembersCondition = NonNullable<
@@ -43,5 +45,37 @@ export const memberApi = {
     });
 
     return supportersMemberPageSchema.parse(data);
+  },
+
+  getTeams: async (semesterId: number) => {
+    const { data } = await httpClient.GET("/admin/members/semester/teams", {
+      params: { query: { semesterId } },
+    });
+
+    return teamsSchema.parse(data);
+  },
+
+  deleteSemesterMembers: async (memberActivityIds: number[]) => {
+    const { data } = await httpClient.DELETE("/admin/members/semester", {
+      body: { memberActivityIds },
+    });
+
+    return deletedMembersCountSchema.parse(data);
+  },
+
+  deleteMakersMembers: async (memberActivityIds: number[]) => {
+    const { data } = await httpClient.DELETE("/admin/members/makers", {
+      body: { memberActivityIds },
+    });
+
+    return deletedMembersCountSchema.parse(data);
+  },
+
+  deleteSupportersMembers: async (memberActivityIds: number[]) => {
+    const { data } = await httpClient.DELETE("/admin/members/supporters", {
+      body: { memberActivityIds },
+    });
+
+    return deletedMembersCountSchema.parse(data);
   },
 } as const;

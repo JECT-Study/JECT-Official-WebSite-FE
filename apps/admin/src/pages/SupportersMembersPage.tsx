@@ -1,5 +1,6 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 
+import { memberApi } from "@/apis/member/api";
 import { memberQueries } from "@/apis/member/queries";
 import { MemberListSection } from "@/components/member/member-list-section/MemberListSection";
 import { SupportersMembersTable } from "@/components/member/supporters-members-table/SupportersMembersTable";
@@ -16,14 +17,8 @@ export default function SupportersMembersPage() {
   return (
     <>
       <title>{PAGE_TITLE.supporterMembers}</title>
-      <MemberListSection query={query}>
-        {(members, loading) => (
-          <SupportersMembersTable
-            members={members}
-            loading={loading}
-            skeletonRowCount={MEMBER_PAGE_SIZE}
-          />
-        )}
+      <MemberListSection query={query} deleteMembers={memberApi.deleteSupportersMembers}>
+        {(tableProps) => <SupportersMembersTable {...tableProps} />}
       </MemberListSection>
     </>
   );

@@ -63,6 +63,19 @@ export const TOAST_CONTENT = {
     title: "지원서 목록을 불러오지 못했어요",
     description: RETRY_DESCRIPTION,
   },
+  membersDeleted: {
+    variant: "positive",
+    title: "선택한 항목을 삭제했어요",
+  },
+  membersAlreadyDeleted: {
+    variant: "basic",
+    title: "이미 삭제된 구성원이에요",
+  },
+  deleteMembersFailed: {
+    variant: "destructive",
+    title: "구성원을 삭제하지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
   loadMembersFailed: {
     variant: "destructive",
     title: "구성원 목록을 불러오지 못했어요",

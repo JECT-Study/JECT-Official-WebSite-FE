@@ -11,9 +11,16 @@ interface FilterAddButtonProps {
   fields: readonly FilterField[];
   onAdd: (fieldId: string) => void;
   onCloseAutoFocus?: (event: Event) => void;
+  disabled: boolean;
 }
 
-export function FilterAddButton({ ref, fields, onAdd, onCloseAutoFocus }: FilterAddButtonProps) {
+export function FilterAddButton({
+  ref,
+  fields,
+  onAdd,
+  onCloseAutoFocus,
+  disabled,
+}: FilterAddButtonProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   const handleAdd = (fieldId: string) => {
@@ -30,7 +37,7 @@ export function FilterAddButton({ ref, fields, onAdd, onCloseAutoFocus }: Filter
           size="xs"
           variant="hollow"
           prefixIcon="plus"
-          disabled={fields.length === 0}
+          disabled={disabled || fields.length === 0}
         >
           필터 추가
         </BlockButton>

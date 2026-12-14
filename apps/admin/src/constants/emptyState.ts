@@ -58,6 +58,10 @@ export const EMPTY_STATE_CONTENT = {
     header: "등록된 구성원이 없습니다",
     body: "구성원을 추가하면 확인할 수 있어요.",
   },
+  membersFilteredEmpty: {
+    header: "선택한 조건에 맞는 구성원이 없습니다",
+    body: "필터 조건을 바꾸거나 해제해 보세요.",
+  },
   membersLoadFailed: {
     header: "구성원 목록을 불러오지 못했어요",
     body: LOAD_ERROR_BODY,

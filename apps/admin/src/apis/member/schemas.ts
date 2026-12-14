@@ -1,4 +1,4 @@
-import type { components } from "@ject/api-types/admin";
+import type { components, operations } from "@ject/api-types/admin";
 import { z } from "zod";
 
 import { careerDetailsSchema, experiencePeriodSchema } from "@/apis/apply/schemas";
@@ -76,9 +76,24 @@ export const supportersMemberPageSchema = createMemberPageSchema(
   supportersMemberSchema
 ) satisfies z.ZodType<Schemas["CursorPageResponseMemberSupportersListResponse"]>;
 
+const teamSchema = z.object({
+  teamId: z.number(),
+  teamName: z.string(),
+}) satisfies z.ZodType<Schemas["TeamResponse"]>;
+
+type Teams = operations["getTeams"]["responses"][200]["content"]["*/*"]["data"];
+
+export const teamsSchema = z.array(teamSchema) satisfies z.ZodType<Teams>;
+
+type DeletedMembersCount =
+  operations["deleteAdminMemberSemesterList"]["responses"][200]["content"]["*/*"]["data"];
+
+export const deletedMembersCountSchema = z.number() satisfies z.ZodType<DeletedMembersCount>;
+
 export type ActivityStatus = z.infer<typeof activityStatusSchema>;
 export type RecruitTypeDetail = z.infer<typeof recruitTypeDetailSchema>;
 export type MakersTeam = z.infer<typeof makersTeamSchema>;
 export type SemesterMember = z.infer<typeof semesterMemberSchema>;
 export type MakersMember = z.infer<typeof makersMemberSchema>;
 export type SupportersMember = z.infer<typeof supportersMemberSchema>;
+export type Team = z.infer<typeof teamSchema>;

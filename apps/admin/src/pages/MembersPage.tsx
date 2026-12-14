@@ -1,29 +1,162 @@
-import { useInfiniteQuery } from "@tanstack/react-query";
+import { keepPreviousData, useInfiniteQuery, useQuery } from "@tanstack/react-query";
 
+import { memberApi, type SemesterMembersCondition } from "@/apis/member/api";
 import { memberQueries } from "@/apis/member/queries";
+import type { Team } from "@/apis/member/schemas";
+import { semesterQueries } from "@/apis/semester/queries";
+import type { Semester } from "@/apis/semester/schemas";
+import { Filter } from "@/components/common/filter/Filter";
+import type { FilterField, FilterValues } from "@/components/common/filter/types";
+import { useFilterSearchParams } from "@/components/common/filter/useFilterSearchParams";
 import { MemberListSection } from "@/components/member/member-list-section/MemberListSection";
 import { SemesterMembersTable } from "@/components/member/semester-members-table/SemesterMembersTable";
-import { MEMBER_PAGE_SIZE } from "@/constants/member";
+import { JOB_FAMILY_BADGES } from "@/constants/jobFamily";
+import {
+  ACTIVITY_STATUS_LABELS,
+  MEMBER_PAGE_SIZE,
+  RECRUIT_TYPE_DETAIL_LABELS,
+  RECRUIT_TYPE_DETAILS,
+  SEMESTER_MEMBER_ACTIVITY_STATUSES,
+  SEMESTER_MEMBER_JOB_FAMILIES,
+} from "@/constants/member";
 import { PAGE_TITLE } from "@/constants/pageTitle";
 import { TOAST_CONTENT } from "@/constants/toast";
 
+const ENUM_FILTER_FIELDS = [
+  {
+    id: "jobFamily",
+    label: "포지션",
+    selectionMode: "single",
+    options: SEMESTER_MEMBER_JOB_FAMILIES.map((jobFamily) => ({
+      value: jobFamily,
+      label: JOB_FAMILY_BADGES[jobFamily].label,
+    })),
+  },
+  {
+    id: "recruitTypeDetail",
+    label: "모집 단위",
+    selectionMode: "single",
+    options: RECRUIT_TYPE_DETAILS.map((detail) => ({
+      value: detail,
+      label: RECRUIT_TYPE_DETAIL_LABELS[detail],
+    })),
+  },
+  {
+    id: "activityStatus",
+    label: "활동 상태",
+    selectionMode: "single",
+    options: SEMESTER_MEMBER_ACTIVITY_STATUSES.map((status) => ({
+      value: status,
+      label: ACTIVITY_STATUS_LABELS[status],
+    })),
+  },
+] as const satisfies readonly FilterField[];
+
+function createSemesterField(semesters: Semester[] = []) {
+  return {
+    id: "semesterId",
+    label: "기수",
+    selectionMode: "single",
+    options: semesters.map(({ id, name }) => ({ value: id, label: name })),
+  } as const satisfies FilterField;
+}
+
+function createTeamField(teams: Team[] = []) {
+  return {
+    id: "teamId",
+    label: "팀",
+    selectionMode: "single",
+    options: teams.map(({ teamId, teamName }) => ({ value: teamId, label: teamName })),
+  } as const satisfies FilterField;
+}
+
+function createFilterFields(semesters?: Semester[], teams?: Team[]) {
+  return [
+    createSemesterField(semesters),
+    createTeamField(teams),
+    ...ENUM_FILTER_FIELDS,
+  ] as const satisfies readonly FilterField[];
+}
+
+type MembersFilterValues = FilterValues<ReturnType<typeof createFilterFields>>;
+
+function toFilterCondition(filterValues: MembersFilterValues) {
+  const { semesterId, teamId, jobFamily, recruitTypeDetail, activityStatus } = filterValues;
+
+  return {
+    semesterId: semesterId ?? undefined,
+    teamId: teamId ?? undefined,
+    jobFamily: jobFamily ?? undefined,
+    recruitTypeDetail: recruitTypeDetail ?? undefined,
+    activityStatus: activityStatus ?? undefined,
+  } satisfies SemesterMembersCondition;
+}
+
+function useMembersFilter() {
+  const { data: semesters, isPending: isSemestersPending } = useQuery(semesterQueries.list());
+  const [{ semesterId }] = useFilterSearchParams([createSemesterField(semesters)]);
+  const { data: teams, isPending: isTeamsPending } = useQuery(
+    memberQueries.teams(semesterId ?? null)
+  );
+  const fields = createFilterFields(semesters, teams);
+  const [values, setValues] = useFilterSearchParams(fields);
+  const hasSemester = semesterId != null;
+  const isOptionsPending = isSemestersPending || (hasSemester && isTeamsPending);
+  const waitsForTeams = hasSemester && "teamId" in values && isTeamsPending;
+
+  const changeValues = (nextValues: MembersFilterValues) => {
+    if (nextValues.semesterId === values.semesterId) {
+      setValues(nextValues);
+      return;
+    }
+
+    if (nextValues.semesterId == null) {
+      const { teamId, ...restValues } = nextValues;
+      setValues(restValues);
+      return;
+    }
+
+    setValues("teamId" in nextValues ? { ...nextValues, teamId: null } : nextValues);
+  };
+
+  return {
+    fields: hasSemester ? fields : fields.filter(({ id }) => id !== "teamId"),
+    values,
+    onValuesChange: changeValues,
+    disabled: isOptionsPending,
+    condition: toFilterCondition(values),
+    isReady: !isSemestersPending && !waitsForTeams,
+  };
+}
+
 export default function MembersPage() {
+  const filter = useMembersFilter();
   const query = useInfiniteQuery({
-    ...memberQueries.semesterList({ size: MEMBER_PAGE_SIZE }),
+    ...memberQueries.semesterList({ size: MEMBER_PAGE_SIZE, ...filter.condition }),
+    placeholderData: keepPreviousData,
+    enabled: filter.isReady,
     meta: { refetchErrorToast: TOAST_CONTENT.loadMembersFailed },
   });
+  const isFiltered = Object.values(filter.condition).some((value) => value !== undefined);
 
   return (
     <>
       <title>{PAGE_TITLE.members}</title>
-      <MemberListSection query={query}>
-        {(members, loading) => (
-          <SemesterMembersTable
-            members={members}
-            loading={loading}
-            skeletonRowCount={MEMBER_PAGE_SIZE}
+      <MemberListSection
+        query={query}
+        deleteMembers={memberApi.deleteSemesterMembers}
+        isFiltered={isFiltered}
+        selectionResetKey={JSON.stringify(filter.condition)}
+        filter={
+          <Filter
+            fields={filter.fields}
+            values={filter.values}
+            onValuesChange={filter.onValuesChange}
+            disabled={filter.disabled}
           />
-        )}
+        }
+      >
+        {(tableProps) => <SemesterMembersTable {...tableProps} />}
       </MemberListSection>
     </>
   );

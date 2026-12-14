@@ -9,9 +9,9 @@ import {
   useDataTable,
 } from "@/components/common/data-table";
 import { JobFamilyBadge } from "@/components/member/job-family-badge/JobFamilyBadge";
+import type { MemberTableProps } from "@/components/member/member-list-section/MemberListSection";
 import { CAREER_DETAILS_LABELS, EXPERIENCE_PERIOD_LABELS } from "@/constants/apply";
 import { ACTIVITY_STATUS_LABELS } from "@/constants/member";
-import type { DelayedLoading } from "@/hooks/useDelayedLoading";
 import { formatPhoneNumber } from "@/utils/phoneNumber";
 
 const columnHelper = createDataTableColumnHelper<SemesterMember>();
@@ -64,23 +64,22 @@ const columns = columnHelper.columns([
 
 const getMemberRowId = (member: SemesterMember) => String(member.memberActivityId);
 
-interface SemesterMembersTableProps {
-  members: SemesterMember[];
-  loading: DelayedLoading;
-  skeletonRowCount: number;
-}
-
 export function SemesterMembersTable({
   members,
   loading,
   skeletonRowCount,
-}: SemesterMembersTableProps) {
-  const { isMobile } = useMediaQueryFlags();
+  rowSelection,
+  onRowSelectionChange,
+}: MemberTableProps<SemesterMember>) {
+  const { isMobile, isDesktop } = useMediaQueryFlags();
 
   const table = useDataTable({
     data: members,
     columns: isMobile ? mobileColumns : columns,
     getRowId: getMemberRowId,
+    selection: isDesktop
+      ? { rowSelection, onRowSelectionChange, canSelect: () => !loading.isLoading }
+      : undefined,
   });
 
   return <DataTable table={table} loading={loading} skeletonRowCount={skeletonRowCount} />;
