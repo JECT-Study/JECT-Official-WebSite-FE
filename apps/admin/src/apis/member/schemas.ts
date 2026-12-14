@@ -127,6 +127,7 @@ export const semesterMemberDetailSchema = z.object({
 }) satisfies z.ZodType<Schemas["MemberSemesterResponse"]>;
 
 export type ActivityStatus = z.infer<typeof activityStatusSchema>;
+export type ParticipationStatus = z.infer<typeof participationStatusSchema>;
 export type RecruitTypeDetail = z.infer<typeof recruitTypeDetailSchema>;
 export type MakersTeam = z.infer<typeof makersTeamSchema>;
 export type SemesterMember = z.infer<typeof semesterMemberSchema>;
@@ -134,3 +135,4 @@ export type MakersMember = z.infer<typeof makersMemberSchema>;
 export type SupportersMember = z.infer<typeof supportersMemberSchema>;
 export type Team = z.infer<typeof teamSchema>;
 export type SemesterMemberDetail = z.infer<typeof semesterMemberDetailSchema>;
+export type EventParticipation = z.infer<typeof eventParticipationSchema>;

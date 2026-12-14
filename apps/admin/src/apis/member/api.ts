@@ -27,6 +27,10 @@ export type EditSemesterMemberRequest = NonNullable<
   operations["editAdminMemberSemester"]["requestBody"]
 >["content"]["application/json"];
 
+export type EditEventParticipationRequest = NonNullable<
+  operations["editEventParticipation"]["requestBody"]
+>["content"]["application/json"];
+
 export const memberApi = {
   getSemesterMembers: async (condition: SemesterMembersCondition) => {
     const { data } = await httpClient.GET("/admin/members/semester", {
@@ -70,6 +74,13 @@ export const memberApi = {
 
   editSemesterMember: async (memberActivityId: number, body: EditSemesterMemberRequest) => {
     await httpClient.PATCH("/admin/members/semester/{memberActivityId}", {
+      params: { path: { memberActivityId } },
+      body,
+    });
+  },
+
+  editEventParticipation: async (memberActivityId: number, body: EditEventParticipationRequest) => {
+    await httpClient.PATCH("/admin/members/semester/{memberActivityId}/event-participation", {
       params: { path: { memberActivityId } },
       body,
     });
