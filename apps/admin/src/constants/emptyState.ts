@@ -66,6 +66,10 @@ export const EMPTY_STATE_CONTENT = {
     header: "이미 삭제된 구성원입니다",
     body: "목록에서 다른 구성원을 선택해주세요.",
   },
+  semesterEventsLoadFailed: {
+    header: "행사 목록을 불러오지 못했어요",
+    body: LOAD_ERROR_BODY,
+  },
   memberLoadFailed: {
     header: "구성원 정보를 불러오지 못했어요",
     body: LOAD_ERROR_BODY,

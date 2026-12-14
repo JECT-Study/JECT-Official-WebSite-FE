@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 
+import { BlockButton } from "@jects/jds";
 import { keepPreviousData, useInfiniteQuery, useQuery } from "@tanstack/react-query";
 
 import { memberApi, type SemesterMembersCondition } from "@/apis/member/api";
@@ -11,6 +12,7 @@ import { Filter } from "@/components/common/filter/Filter";
 import type { FilterField, FilterValues } from "@/components/common/filter/types";
 import { useFilterSearchParams } from "@/components/common/filter/useFilterSearchParams";
 import { MemberListSection } from "@/components/member/member-list-section/MemberListSection";
+import { SemesterEventSettingsDrawer } from "@/components/member/semester-event-settings-drawer/SemesterEventSettingsDrawer";
 import { SemesterMemberDrawer } from "@/components/member/semester-member-drawer/SemesterMemberDrawer";
 import { SemesterMembersTable } from "@/components/member/semester-members-table/SemesterMembersTable";
 import { JOB_FAMILY_LABELS } from "@/constants/jobFamily";
@@ -128,6 +130,7 @@ export default function MembersPage() {
   const filter = useMembersFilter();
   const [openedMemberActivityId, setOpenedMemberActivityId] = useState<number | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [isEventSettingsOpen, setIsEventSettingsOpen] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const query = useInfiniteQuery({
     ...memberQueries.semesterList({ size: MEMBER_PAGE_SIZE, ...filter.condition }),
@@ -146,6 +149,17 @@ export default function MembersPage() {
         isFiltered={isFiltered}
         selectionResetKey={JSON.stringify(filter.condition)}
         listRef={listRef}
+        actions={
+          <BlockButton
+            hierarchy="accent"
+            variant="outlined"
+            size="sm"
+            prefixIcon="table-of-contents"
+            onClick={() => setIsEventSettingsOpen(true)}
+          >
+            기수별 활동 정보 설정
+          </BlockButton>
+        }
         filter={
           <Filter
             fields={filter.fields}
@@ -174,6 +188,10 @@ export default function MembersPage() {
           fallbackFocusRef={listRef}
         />
       )}
+      <SemesterEventSettingsDrawer
+        open={isEventSettingsOpen}
+        onClose={() => setIsEventSettingsOpen(false)}
+      />
     </>
   );
 }
