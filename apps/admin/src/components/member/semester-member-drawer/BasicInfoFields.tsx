@@ -13,6 +13,7 @@ import { toOptions } from "@/utils/toOptions";
 
 import { InterestedDomainsField } from "./InterestedDomainsField";
 import { MemoField } from "./MemoField";
+import { MAX_ACTIVITY_CERT_NUMBER_LENGTH, MAX_EMAIL_LENGTH, MAX_NAME_LENGTH } from "./schemas";
 import { SemesterMemberSelectField } from "./SemesterMemberSelectField";
 import { SemesterMemberTextField } from "./SemesterMemberTextField";
 import { TeamField } from "./TeamField";
@@ -31,10 +32,12 @@ const EXPERIENCE_PERIOD_OPTIONS = toOptions(
 );
 
 interface BasicInfoFieldsProps {
+  isEditing: boolean;
+  semesterId: number;
   team: Team | null;
 }
 
-export function BasicInfoFields({ team }: BasicInfoFieldsProps) {
+export function BasicInfoFields({ isEditing, semesterId, team }: BasicInfoFieldsProps) {
   return (
     <div className="flex flex-col gap-16 border-b border-stroke-alpha-subtler px-margin-lg pt-8 pb-20">
       <div className="grid grid-cols-1 items-start gap-12 tablet:grid-cols-2">
@@ -43,6 +46,7 @@ export function BasicInfoFields({ team }: BasicInfoFieldsProps) {
           label="포지션"
           placeholder="포지션을 선택해주세요"
           options={JOB_FAMILY_OPTIONS}
+          readonly
           required
         />
         <SemesterMemberSelectField
@@ -50,20 +54,30 @@ export function BasicInfoFields({ team }: BasicInfoFieldsProps) {
           label="모집 단위"
           placeholder="모집 단위를 선택해주세요"
           options={RECRUIT_TYPE_DETAIL_OPTIONS}
+          readonly
           required
         />
         <SemesterMemberTextField
           name="semesterName"
           label="기수"
           placeholder="기수를 선택해주세요"
+          readonly
           required
         />
-        <SemesterMemberTextField name="name" label="이름" placeholder="김젝트" required />
+        <SemesterMemberTextField
+          name="name"
+          label="이름"
+          placeholder="김젝트"
+          maxLength={MAX_NAME_LENGTH}
+          readonly={!isEditing}
+          required
+        />
         <SemesterMemberTextField
           name="phoneNumber"
           label="휴대폰 번호"
           placeholder="01012345678"
           inputMode="numeric"
+          readonly={!isEditing}
           required
         />
         <SemesterMemberTextField
@@ -71,6 +85,8 @@ export function BasicInfoFields({ team }: BasicInfoFieldsProps) {
           label="이메일"
           placeholder="itclubject@ject.kr"
           type="email"
+          maxLength={MAX_EMAIL_LENGTH}
+          readonly={!isEditing}
           required
         />
         <SemesterMemberSelectField
@@ -78,6 +94,7 @@ export function BasicInfoFields({ team }: BasicInfoFieldsProps) {
           label="구성원 신분"
           placeholder="구성원 신분을 선택해주세요"
           options={CAREER_DETAILS_OPTIONS}
+          readonly={!isEditing}
           required
         />
         <SemesterMemberSelectField
@@ -85,6 +102,7 @@ export function BasicInfoFields({ team }: BasicInfoFieldsProps) {
           label="활동 상태"
           placeholder="활동 상태를 선택해주세요"
           options={ACTIVITY_STATUS_OPTIONS}
+          readonly={!isEditing}
           required
         />
         <SemesterMemberSelectField
@@ -92,22 +110,26 @@ export function BasicInfoFields({ team }: BasicInfoFieldsProps) {
           label="거주 지역"
           placeholder="거주 지역을 선택해주세요"
           options={REGION_OPTIONS}
+          readonly={!isEditing}
         />
         <SemesterMemberSelectField
           name="experiencePeriod"
           label="직무 관련 경험 기간"
           placeholder="직무 관련 경험 기간을 선택해주세요"
           options={EXPERIENCE_PERIOD_OPTIONS}
+          readonly={!isEditing}
         />
-        <InterestedDomainsField />
-        <TeamField team={team} />
+        <InterestedDomainsField readonly={!isEditing} />
+        <TeamField semesterId={semesterId} team={team} readonly={!isEditing} />
         <SemesterMemberTextField
           name="activityCertNumber"
           label="완주증 번호"
           placeholder="완주증 번호를 입력해주세요"
+          maxLength={MAX_ACTIVITY_CERT_NUMBER_LENGTH}
+          readonly={!isEditing}
         />
       </div>
-      <MemoField />
+      <MemoField readonly={!isEditing} />
     </div>
   );
 }

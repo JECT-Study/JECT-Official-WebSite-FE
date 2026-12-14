@@ -23,6 +23,10 @@ export type SupportersMembersParams = NonNullable<
   operations["getAdminMemberSupportersList"]["parameters"]["query"]
 >;
 
+export type EditSemesterMemberRequest = NonNullable<
+  operations["editAdminMemberSemester"]["requestBody"]
+>["content"]["application/json"];
+
 export const memberApi = {
   getSemesterMembers: async (condition: SemesterMembersCondition) => {
     const { data } = await httpClient.GET("/admin/members/semester", {
@@ -62,6 +66,19 @@ export const memberApi = {
     });
 
     return semesterMemberDetailSchema.parse(data);
+  },
+
+  editSemesterMember: async (memberActivityId: number, body: EditSemesterMemberRequest) => {
+    await httpClient.PATCH("/admin/members/semester/{memberActivityId}", {
+      params: { path: { memberActivityId } },
+      body,
+    });
+  },
+
+  deleteSemesterMember: async (memberActivityId: number) => {
+    await httpClient.DELETE("/admin/members/semester/{memberActivityId}", {
+      params: { path: { memberActivityId } },
+    });
   },
 
   deleteSemesterMembers: async (memberActivityIds: number[]) => {

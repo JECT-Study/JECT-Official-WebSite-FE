@@ -20,6 +20,7 @@ interface SemesterMemberSelectFieldProps<T extends SemesterMemberSelectName> {
   label: string;
   placeholder: string;
   options: SemesterMemberSelectOption<NonNullable<SemesterMemberFormValues[T]>>[];
+  readonly: boolean;
   required?: boolean;
 }
 
@@ -28,15 +29,17 @@ export function SemesterMemberSelectField<T extends SemesterMemberSelectName>({
   label,
   placeholder,
   options,
+  readonly,
   required,
 }: SemesterMemberSelectFieldProps<T>) {
   const { control } = useFormContext<SemesterMemberFormValues>();
   const {
     field: { ref, value, onChange, onBlur },
+    fieldState: { error },
   } = useController({ name, control });
 
   return (
-    <SelectField readonly required={required}>
+    <SelectField readonly={readonly} required={required} status={error ? "error" : "default"}>
       <SelectField.Label>{label}</SelectField.Label>
       <SelectField.Input
         ref={ref}
@@ -47,6 +50,7 @@ export function SemesterMemberSelectField<T extends SemesterMemberSelectName>({
         onChange={onChange}
         onBlur={onBlur}
       />
+      {error && <SelectField.Helper>{error.message}</SelectField.Helper>}
     </SelectField>
   );
 }
