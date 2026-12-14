@@ -122,6 +122,11 @@ export const TOAST_CONTENT = {
     title: "행사 목록을 저장하지 못했어요",
     description: RETRY_DESCRIPTION,
   },
+  makersActivityAlreadyActive: {
+    variant: "destructive",
+    title: "이미 활동 중인 메이커스 팀 활동이 있어요",
+    description: "기존 활동을 종료한 뒤 다시 시도해주세요.",
+  },
   memberDeleted: {
     variant: "positive",
     title: "구성원을 삭제했어요",
