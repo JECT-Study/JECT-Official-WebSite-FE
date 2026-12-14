@@ -10,12 +10,10 @@ import { FormProvider, useForm } from "react-hook-form";
 import { applyQueries } from "@/apis/apply/queries";
 import { Drawer } from "@/components/common/drawer/Drawer";
 import { DrawerFallback } from "@/components/common/drawer/DrawerFallback";
-import {
-  EditingActions,
-  MoreActionsMenu,
-  ViewingActions,
-} from "@/components/common/drawer/HeaderActions";
+import { EditingActions } from "@/components/common/drawer/EditingActions";
+import { MoreActionsMenu } from "@/components/common/drawer/MoreActionsMenu";
 import { useEditableDrawer } from "@/components/common/drawer/useEditableDrawer";
+import { ViewingActions } from "@/components/common/drawer/ViewingActions";
 import { DIALOG_CONTENT } from "@/constants/dialog";
 import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
 import { useDeleteApplyMutation } from "@/hooks/apply/useDeleteApplyMutation";
