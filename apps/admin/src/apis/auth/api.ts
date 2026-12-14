@@ -16,4 +16,10 @@ export const authApi = {
   logout: async () => {
     await httpClient.POST("/admin-auth/logout");
   },
+
+  getAuthInfo: async () => {
+    const { data } = await httpClient.GET("/admin-auth/me");
+
+    return authInfoSchema.parse(data);
+  },
 } as const;
