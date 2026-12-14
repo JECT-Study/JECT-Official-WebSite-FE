@@ -9,6 +9,7 @@ import { FormProvider, useForm } from "react-hook-form";
 
 import { applyQueries } from "@/apis/apply/queries";
 import { Drawer } from "@/components/common/drawer/Drawer";
+import { EditingActions, ViewingActions } from "@/components/common/drawer/HeaderActions";
 import { LoadErrorState } from "@/components/common/load-error-state/LoadErrorState";
 import { DIALOG_CONTENT } from "@/constants/dialog";
 import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
@@ -19,7 +20,6 @@ import { cn } from "@/utils/cn";
 
 import { AnswerFields } from "./AnswerFields";
 import { BasicInfoFields } from "./BasicInfoFields";
-import { EditingActions, ViewingActions } from "./HeaderActions";
 import {
   submittedApplyFormSchema,
   type SubmittedApplyFormValues,
