@@ -11,14 +11,19 @@ const INTERESTED_DOMAIN_OPTIONS = toOptions(
   INTERESTED_DOMAIN_LABELS
 );
 
-export function InterestedDomainsField() {
+interface InterestedDomainsFieldProps {
+  readonly: boolean;
+}
+
+export function InterestedDomainsField({ readonly }: InterestedDomainsFieldProps) {
   const { control } = useFormContext<SemesterMemberFormValues>();
   const {
     field: { ref, name, value, onChange, onBlur },
+    fieldState: { error },
   } = useController({ name: "interestedDomains", control });
 
   return (
-    <MultiSelectField readonly>
+    <MultiSelectField readonly={readonly} status={error ? "error" : "default"}>
       <MultiSelectField.Label tooltip={`최대 ${MAX_INTERESTED_DOMAINS}개까지 선택`}>
         관심 도메인
       </MultiSelectField.Label>
@@ -27,10 +32,16 @@ export function InterestedDomainsField() {
         name={name}
         options={INTERESTED_DOMAIN_OPTIONS}
         placeholder="관심 도메인을 선택해주세요"
+        maxValues={MAX_INTERESTED_DOMAINS}
         value={value ?? []}
         onChange={onChange}
         onBlur={onBlur}
       />
+      {error && (
+        <MultiSelectField.Footer>
+          <MultiSelectField.Helper>{error.message}</MultiSelectField.Helper>
+        </MultiSelectField.Footer>
+      )}
     </MultiSelectField>
   );
 }

@@ -3,14 +3,19 @@ import { useController, useFormContext } from "react-hook-form";
 
 import { MAX_MEMO_LENGTH, type SemesterMemberFormValues } from "./schemas";
 
-export function MemoField() {
+interface MemoFieldProps {
+  readonly: boolean;
+}
+
+export function MemoField({ readonly }: MemoFieldProps) {
   const { control } = useFormContext<SemesterMemberFormValues>();
   const {
     field: { ref, name, value, onChange, onBlur },
+    fieldState: { error },
   } = useController({ name: "memo", control });
 
   return (
-    <Textarea readonly>
+    <Textarea readonly={readonly} status={error ? "error" : "default"}>
       <Textarea.Label>비고</Textarea.Label>
       <Textarea.Control
         ref={ref}
@@ -22,6 +27,7 @@ export function MemoField() {
         onBlur={onBlur}
       />
       <Textarea.Footer>
+        {error && <Textarea.Helper>{error.message}</Textarea.Helper>}
         <Textarea.Counter />
       </Textarea.Footer>
     </Textarea>
