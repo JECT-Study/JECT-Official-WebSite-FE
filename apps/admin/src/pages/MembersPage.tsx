@@ -101,6 +101,7 @@ function useMembersFilter() {
   const fields = createFilterFields(semesters, teams);
   const [values, setValues] = useFilterSearchParams(fields);
   const hasSemester = semesterId != null;
+  const isOptionsPending = isSemestersPending || (hasSemester && isTeamsPending);
   const waitsForTeams = hasSemester && "teamId" in values && isTeamsPending;
 
   const changeValues = (nextValues: MembersFilterValues) => {
@@ -122,6 +123,7 @@ function useMembersFilter() {
     fields: hasSemester ? fields : fields.filter(({ id }) => id !== "teamId"),
     values,
     onValuesChange: changeValues,
+    disabled: isOptionsPending,
     condition: toFilterCondition(values),
     isReady: !isSemestersPending && !waitsForTeams,
   };
@@ -150,6 +152,7 @@ export default function MembersPage() {
             fields={filter.fields}
             values={filter.values}
             onValuesChange={filter.onValuesChange}
+            disabled={filter.disabled}
           />
         }
       >

@@ -9,12 +9,14 @@ interface FilterProps<TFields extends readonly FilterField[]> {
   fields: TFields;
   values: FilterValues<TFields>;
   onValuesChange: (values: FilterValues<TFields>) => void;
+  disabled?: boolean;
 }
 
 export function Filter<const TFields extends readonly FilterField[]>({
   fields,
   values,
   onValuesChange,
+  disabled = false,
 }: FilterProps<TFields>) {
   const chipRefs = useRef(new Map<string, HTMLButtonElement>());
   const addButtonRef = useRef<HTMLButtonElement>(null);
@@ -44,6 +46,7 @@ export function Filter<const TFields extends readonly FilterField[]>({
   const addableFields = fields.filter((field) => !(field.id in normalizedValues));
 
   const changeValues = (nextValues: RawFilterValues) => {
+    if (disabled) return;
     onValuesChange(normalizeFilterValues(fields, nextValues));
   };
 
@@ -91,6 +94,7 @@ export function Filter<const TFields extends readonly FilterField[]>({
           value={normalizedValues[field.id] ?? null}
           onChange={(value) => handleChangeValue(field.id, value)}
           onRemove={() => handleRemoveFilter(field.id)}
+          disabled={disabled}
         />
       ))}
       <FilterAddButton
@@ -98,6 +102,7 @@ export function Filter<const TFields extends readonly FilterField[]>({
         fields={addableFields}
         onAdd={handleAddFilter}
         onCloseAutoFocus={handleAddButtonCloseAutoFocus}
+        disabled={disabled}
       />
     </div>
   );
