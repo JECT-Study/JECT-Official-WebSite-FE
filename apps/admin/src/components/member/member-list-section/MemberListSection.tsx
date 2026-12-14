@@ -1,4 +1,4 @@
-import { type ReactNode, useMemo, useRef, useState } from "react";
+import { type ReactNode, type RefObject, useMemo, useState } from "react";
 
 import { showDialog } from "@ject/ui/dialog";
 import { BlockButton, EmptyState } from "@jects/jds";
@@ -42,6 +42,7 @@ interface MemberListSectionProps<TMember> {
   filter?: ReactNode;
   isFiltered?: boolean;
   selectionResetKey?: string;
+  listRef: RefObject<HTMLDivElement | null>;
   children: (tableProps: MemberTableProps<TMember>) => ReactNode;
 }
 
@@ -51,6 +52,7 @@ export function MemberListSection<TMember>({
   filter,
   isFiltered = false,
   selectionResetKey,
+  listRef,
   children,
 }: MemberListSectionProps<TMember>) {
   const {
@@ -66,7 +68,6 @@ export function MemberListSection<TMember>({
   } = query;
   const { isDesktop } = useMediaQueryFlags();
   const listLoading = useDelayedLoading(isPending || isPlaceholderData);
-  const listRef = useRef<HTMLDivElement>(null);
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
   const [prevSelectionResetKey, setPrevSelectionResetKey] = useState(selectionResetKey);
   const { mutateAsync: deleteSelectedMembers } = useDeleteMembersMutation(deleteMembers);

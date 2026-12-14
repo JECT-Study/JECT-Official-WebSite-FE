@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { type RefObject, useEffect } from "react";
 
 import { hasErrorCode } from "@ject/api-client";
 import { useQuery } from "@tanstack/react-query";
@@ -21,12 +21,14 @@ interface SemesterMemberDrawerProps {
   memberActivityId: number;
   open: boolean;
   onClose: () => void;
+  fallbackFocusRef?: RefObject<HTMLElement | null>;
 }
 
 export function SemesterMemberDrawer({
   memberActivityId,
   open,
   onClose,
+  fallbackFocusRef,
 }: SemesterMemberDrawerProps) {
   const { data, error, refetch } = useQuery({
     ...memberQueries.semesterDetail(memberActivityId),
@@ -49,6 +51,7 @@ export function SemesterMemberDrawer({
         if (!open) onClose();
       }}
       title="일반 구성원"
+      fallbackFocusRef={fallbackFocusRef}
     >
       {data && !isDeleted && !detailLoading.isLoading ? (
         <FormProvider {...form}>

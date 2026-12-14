@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { keepPreviousData, useInfiniteQuery, useQuery } from "@tanstack/react-query";
 
@@ -128,6 +128,7 @@ export default function MembersPage() {
   const filter = useMembersFilter();
   const [openedMemberActivityId, setOpenedMemberActivityId] = useState<number | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const listRef = useRef<HTMLDivElement>(null);
   const query = useInfiniteQuery({
     ...memberQueries.semesterList({ size: MEMBER_PAGE_SIZE, ...filter.condition }),
     placeholderData: keepPreviousData,
@@ -144,6 +145,7 @@ export default function MembersPage() {
         deleteMembers={memberApi.deleteSemesterMembers}
         isFiltered={isFiltered}
         selectionResetKey={JSON.stringify(filter.condition)}
+        listRef={listRef}
         filter={
           <Filter
             fields={filter.fields}
@@ -169,6 +171,7 @@ export default function MembersPage() {
           memberActivityId={openedMemberActivityId}
           open={isDrawerOpen}
           onClose={() => setIsDrawerOpen(false)}
+          fallbackFocusRef={listRef}
         />
       )}
     </>
