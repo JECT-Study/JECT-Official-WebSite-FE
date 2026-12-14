@@ -1,4 +1,4 @@
-import { infiniteQueryOptions, queryOptions, skipToken } from "@tanstack/react-query";
+import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
 
 import { applyApi, type DraftAppliesCondition, type SubmittedAppliesCondition } from "./api";
 
@@ -33,10 +33,10 @@ export const applyQueries = {
       getNextPageParam: (lastPage) => (lastPage.hasNext ? lastPage.nextCursor : undefined),
     }),
   details: () => [...applyQueries.all(), "detail"] as const,
-  detail: (applyId: number | null) =>
+  detail: (applyId: number) =>
     queryOptions({
       queryKey: [...applyQueries.details(), applyId],
-      queryFn: applyId === null ? skipToken : () => applyApi.getApply(applyId),
+      queryFn: () => applyApi.getApply(applyId),
     }),
   waitlistOrders: (recruitId: number) =>
     queryOptions({

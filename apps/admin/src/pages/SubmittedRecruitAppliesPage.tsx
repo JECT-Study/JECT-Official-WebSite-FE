@@ -374,13 +374,15 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
           />
         </div>
       </PageSection>
-      <SubmittedApplyDrawer
-        key={openedApplyId}
-        applyId={openedApplyId}
-        open={isDrawerOpen}
-        onClose={() => setIsDrawerOpen(false)}
-        fallbackFocusRef={listRef}
-      />
+      {openedApplyId !== null && (
+        <SubmittedApplyDrawer
+          key={openedApplyId}
+          applyId={openedApplyId}
+          open={isDrawerOpen}
+          onClose={() => setIsDrawerOpen(false)}
+          fallbackFocusRef={listRef}
+        />
+      )}
       <WaitlistOrderModal
         recruitId={recruitId}
         open={isWaitlistOrderModalOpen}

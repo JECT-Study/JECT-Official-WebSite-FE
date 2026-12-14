@@ -32,7 +32,7 @@ import {
 const isApplyDeletedError = (error: unknown) => hasErrorCode(error, "APPLY-1");
 
 interface SubmittedApplyDrawerProps {
-  applyId: number | null;
+  applyId: number;
   open: boolean;
   onClose: () => void;
   fallbackFocusRef?: RefObject<HTMLElement | null>;
@@ -63,16 +63,12 @@ export function SubmittedApplyDrawer({
     saveDialogContent: DIALOG_CONTENT.saveApply,
     discardDialogContent: DIALOG_CONTENT.discardApplyChanges,
     isSaving,
-    onSave: (values) =>
-      applyId === null
-        ? Promise.resolve()
-        : editApply({ applyId, body: toEditApplyRequest(values) }),
+    onSave: (values) => editApply({ applyId, body: toEditApplyRequest(values) }),
     onClose,
     isDeletedError: isApplyDeletedError,
   });
 
   const openDeleteDialog = () => {
-    if (applyId === null) return;
     void showDialog(DIALOG_CONTENT.deleteApply, {
       onPrimaryClick: () =>
         deleteApply(applyId, {
