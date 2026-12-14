@@ -22,6 +22,20 @@ export const makersTeamSchema = z.enum(["TEAM_1", "TEAM_2"]) satisfies z.ZodType
   Schemas["MakersTeam"]
 >;
 
+export const availabilitySchema = z.enum([
+  "UNAVAILABLE",
+  "CONSIDER_LATER",
+  "AVAILABLE_BY_TOPIC",
+  "HIGHLY_AVAILABLE",
+]) satisfies z.ZodType<Schemas["Availability"]>;
+
+export const careerLevelSchema = z.enum([
+  "UNDER_1_YEAR",
+  "JUNIOR",
+  "MIDDLE",
+  "SENIOR",
+]) satisfies z.ZodType<Schemas["CareerLevel"]>;
+
 const participationStatusSchema = z.enum([
   "ATTENDED",
   "ABSENT",
@@ -126,7 +140,33 @@ export const semesterMemberDetailSchema = z.object({
   surveys: z.array(eventParticipationSchema),
 }) satisfies z.ZodType<Schemas["MemberSemesterResponse"]>;
 
+export const makersMemberDetailSchema = z.object({
+  memberActivityId: z.number(),
+  name: z.string().nullable(),
+  email: z.string(),
+  phoneNumber: z.string().nullable(),
+  jobFamily: jobFamilySchema.nullable(),
+  careerDetails: careerDetailsSchema.nullable(),
+  makersTeam: makersTeamSchema.nullable(),
+  recruitTypeDetail: recruitTypeDetailSchema,
+  region: regionSchema.nullable(),
+  interestedDomains: z.array(z.string()),
+  experiencePeriod: experiencePeriodSchema.nullable(),
+  mentoringAvailability: availabilitySchema.nullable(),
+  projectSupplementAvailability: availabilitySchema.nullable(),
+  speakerAvailability: availabilitySchema.nullable(),
+  careerLevel: careerLevelSchema.nullable(),
+  activityStatus: activityStatusSchema,
+  skills: z.string().nullable(),
+  company: z.string().nullable(),
+  expertTopics: z.string().nullable(),
+  activityCertNumber: z.string().nullable(),
+  memo: z.string().nullable(),
+}) satisfies z.ZodType<Schemas["MemberMakersDetailResponse"]>;
+
 export type ActivityStatus = z.infer<typeof activityStatusSchema>;
+export type Availability = z.infer<typeof availabilitySchema>;
+export type CareerLevel = z.infer<typeof careerLevelSchema>;
 export type ParticipationStatus = z.infer<typeof participationStatusSchema>;
 export type RecruitTypeDetail = z.infer<typeof recruitTypeDetailSchema>;
 export type MakersTeam = z.infer<typeof makersTeamSchema>;
@@ -135,4 +175,5 @@ export type MakersMember = z.infer<typeof makersMemberSchema>;
 export type SupportersMember = z.infer<typeof supportersMemberSchema>;
 export type Team = z.infer<typeof teamSchema>;
 export type SemesterMemberDetail = z.infer<typeof semesterMemberDetailSchema>;
+export type MakersMemberDetail = z.infer<typeof makersMemberDetailSchema>;
 export type EventParticipation = z.infer<typeof eventParticipationSchema>;

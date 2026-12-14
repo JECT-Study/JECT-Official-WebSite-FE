@@ -4,6 +4,7 @@ import { httpClient } from "@/apis/httpClient";
 
 import {
   deletedMembersCountSchema,
+  makersMemberDetailSchema,
   makersMemberPageSchema,
   semesterMemberDetailSchema,
   semesterMemberPageSchema,
@@ -29,6 +30,10 @@ export type EditSemesterMemberRequest = NonNullable<
 
 export type EditEventParticipationRequest = NonNullable<
   operations["editEventParticipation"]["requestBody"]
+>["content"]["application/json"];
+
+export type EditMakersMemberRequest = NonNullable<
+  operations["editAdminMemberMakers"]["requestBody"]
 >["content"]["application/json"];
 
 export const memberApi = {
@@ -83,6 +88,27 @@ export const memberApi = {
     await httpClient.PATCH("/admin/members/semester/{memberActivityId}/event-participation", {
       params: { path: { memberActivityId } },
       body,
+    });
+  },
+
+  getMakersMember: async (memberActivityId: number) => {
+    const { data } = await httpClient.GET("/admin/members/makers/{memberActivityId}", {
+      params: { path: { memberActivityId } },
+    });
+
+    return makersMemberDetailSchema.parse(data);
+  },
+
+  editMakersMember: async (memberActivityId: number, body: EditMakersMemberRequest) => {
+    await httpClient.PATCH("/admin/members/makers/{memberActivityId}", {
+      params: { path: { memberActivityId } },
+      body,
+    });
+  },
+
+  deleteMakersMember: async (memberActivityId: number) => {
+    await httpClient.DELETE("/admin/members/makers/{memberActivityId}", {
+      params: { path: { memberActivityId } },
     });
   },
 
