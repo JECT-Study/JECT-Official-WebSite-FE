@@ -76,6 +76,23 @@ export const TOAST_CONTENT = {
     title: "구성원을 삭제하지 못했어요",
     description: RETRY_DESCRIPTION,
   },
+  memberEdited: {
+    variant: "positive",
+    title: "변경사항을 저장했어요",
+  },
+  editMemberFailed: {
+    variant: "destructive",
+    title: "구성원 정보를 저장하지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
+  memberEmailDuplicated: {
+    variant: "destructive",
+    title: "이미 사용 중인 이메일이에요",
+  },
+  memberDeleted: {
+    variant: "positive",
+    title: "구성원을 삭제했어요",
+  },
   loadMembersFailed: {
     variant: "destructive",
     title: "구성원 목록을 불러오지 못했어요",
