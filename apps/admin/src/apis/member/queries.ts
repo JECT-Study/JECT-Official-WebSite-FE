@@ -34,6 +34,12 @@ export const memberQueries = {
       initialPageParam: undefined as number | undefined,
       getNextPageParam: (lastPage) => (lastPage.hasNext ? lastPage.nextCursor : undefined),
     }),
+  details: () => [...memberQueries.all(), "detail"] as const,
+  semesterDetail: (memberActivityId: number) =>
+    queryOptions({
+      queryKey: [...memberQueries.details(), "semester", memberActivityId],
+      queryFn: () => memberApi.getSemesterMember(memberActivityId),
+    }),
   teams: (semesterId: number | null) =>
     queryOptions({
       queryKey: [...memberQueries.all(), "teams", semesterId],

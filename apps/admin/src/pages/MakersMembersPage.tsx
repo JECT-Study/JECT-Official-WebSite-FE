@@ -1,3 +1,5 @@
+import { useRef } from "react";
+
 import { useInfiniteQuery } from "@tanstack/react-query";
 
 import { memberApi } from "@/apis/member/api";
@@ -9,6 +11,7 @@ import { PAGE_TITLE } from "@/constants/pageTitle";
 import { TOAST_CONTENT } from "@/constants/toast";
 
 export default function MakersMembersPage() {
+  const listRef = useRef<HTMLDivElement>(null);
   const query = useInfiniteQuery({
     ...memberQueries.makersList({ size: MEMBER_PAGE_SIZE }),
     meta: { refetchErrorToast: TOAST_CONTENT.loadMembersFailed },
@@ -17,7 +20,11 @@ export default function MakersMembersPage() {
   return (
     <>
       <title>{PAGE_TITLE.makerMembers}</title>
-      <MemberListSection query={query} deleteMembers={memberApi.deleteMakersMembers}>
+      <MemberListSection
+        query={query}
+        deleteMembers={memberApi.deleteMakersMembers}
+        listRef={listRef}
+      >
         {(tableProps) => <MakersMembersTable {...tableProps} />}
       </MemberListSection>
     </>

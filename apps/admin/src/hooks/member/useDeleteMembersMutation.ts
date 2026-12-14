@@ -12,7 +12,7 @@ export function useDeleteMembersMutation(
     mutationKey: memberMutationKeys.deleteMembers(),
     mutationFn: deleteMembers,
     onSuccess: async (deletedCount) => {
-      const queryKey = memberQueries.lists();
+      const queryKey = memberQueries.all();
       await queryClient.cancelQueries({ queryKey });
       await queryClient.invalidateQueries({ queryKey });
       if (deletedCount === 0) {

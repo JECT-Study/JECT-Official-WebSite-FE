@@ -1,7 +1,7 @@
 import type { components, operations } from "@ject/api-types/admin";
 import { z } from "zod";
 
-import { careerDetailsSchema, experiencePeriodSchema } from "@/apis/apply/schemas";
+import { careerDetailsSchema, experiencePeriodSchema, regionSchema } from "@/apis/apply/schemas";
 import { jobFamilySchema } from "@/apis/schemas";
 
 type Schemas = components["schemas"];
@@ -21,6 +21,13 @@ export const recruitTypeDetailSchema = z.enum(["REGULAR", "NEW", "REFILL"]) sati
 export const makersTeamSchema = z.enum(["TEAM_1", "TEAM_2"]) satisfies z.ZodType<
   Schemas["MakersTeam"]
 >;
+
+const participationStatusSchema = z.enum([
+  "ATTENDED",
+  "ABSENT",
+  "PARTICIPATED",
+  "NOT_PARTICIPATED",
+]) satisfies z.ZodType<Schemas["ParticipationStatus"]>;
 
 const semesterMemberSchema = z.object({
   memberActivityId: z.number(),
@@ -90,6 +97,34 @@ type DeletedMembersCount =
 
 export const deletedMembersCountSchema = z.number() satisfies z.ZodType<DeletedMembersCount>;
 
+const eventParticipationSchema = z.object({
+  semesterEventId: z.number(),
+  name: z.string(),
+  participationStatus: participationStatusSchema.nullable(),
+}) satisfies z.ZodType<Schemas["EventParticipationResponse"]>;
+
+export const semesterMemberDetailSchema = z.object({
+  memberActivityId: z.number(),
+  name: z.string().nullable(),
+  email: z.string(),
+  phoneNumber: z.string().nullable(),
+  region: regionSchema.nullable(),
+  interestedDomains: z.array(z.string()),
+  jobFamily: jobFamilySchema.nullable(),
+  recruitTypeDetail: recruitTypeDetailSchema,
+  careerDetails: careerDetailsSchema.nullable(),
+  activityStatus: activityStatusSchema,
+  experiencePeriod: experiencePeriodSchema.nullable(),
+  memo: z.string().nullable(),
+  semester: z.object({ semesterId: z.number(), semesterName: z.string() }),
+  team: teamSchema.nullable(),
+  activityCertNumber: z.string().nullable(),
+  firstReview: z.string().nullable(),
+  secondReview: z.string().nullable(),
+  events: z.array(eventParticipationSchema),
+  surveys: z.array(eventParticipationSchema),
+}) satisfies z.ZodType<Schemas["MemberSemesterResponse"]>;
+
 export type ActivityStatus = z.infer<typeof activityStatusSchema>;
 export type RecruitTypeDetail = z.infer<typeof recruitTypeDetailSchema>;
 export type MakersTeam = z.infer<typeof makersTeamSchema>;
@@ -97,3 +132,4 @@ export type SemesterMember = z.infer<typeof semesterMemberSchema>;
 export type MakersMember = z.infer<typeof makersMemberSchema>;
 export type SupportersMember = z.infer<typeof supportersMemberSchema>;
 export type Team = z.infer<typeof teamSchema>;
+export type SemesterMemberDetail = z.infer<typeof semesterMemberDetailSchema>;
