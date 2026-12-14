@@ -8,6 +8,7 @@ import {
   makersMemberPageSchema,
   semesterMemberDetailSchema,
   semesterMemberPageSchema,
+  supportersMemberDetailSchema,
   supportersMemberPageSchema,
   teamsSchema,
 } from "./schemas";
@@ -34,6 +35,10 @@ export type EditEventParticipationRequest = NonNullable<
 
 export type EditMakersMemberRequest = NonNullable<
   operations["editAdminMemberMakers"]["requestBody"]
+>["content"]["application/json"];
+
+export type EditSupportersMemberRequest = NonNullable<
+  operations["editAdminMemberSupporters"]["requestBody"]
 >["content"]["application/json"];
 
 export const memberApi = {
@@ -108,6 +113,27 @@ export const memberApi = {
 
   deleteMakersMember: async (memberActivityId: number) => {
     await httpClient.DELETE("/admin/members/makers/{memberActivityId}", {
+      params: { path: { memberActivityId } },
+    });
+  },
+
+  getSupportersMember: async (memberActivityId: number) => {
+    const { data } = await httpClient.GET("/admin/members/supporters/{memberActivityId}", {
+      params: { path: { memberActivityId } },
+    });
+
+    return supportersMemberDetailSchema.parse(data);
+  },
+
+  editSupportersMember: async (memberActivityId: number, body: EditSupportersMemberRequest) => {
+    await httpClient.PATCH("/admin/members/supporters/{memberActivityId}", {
+      params: { path: { memberActivityId } },
+      body,
+    });
+  },
+
+  deleteSupportersMember: async (memberActivityId: number) => {
+    await httpClient.DELETE("/admin/members/supporters/{memberActivityId}", {
       params: { path: { memberActivityId } },
     });
   },

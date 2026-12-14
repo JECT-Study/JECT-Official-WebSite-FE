@@ -164,6 +164,21 @@ export const makersMemberDetailSchema = z.object({
   memo: z.string().nullable(),
 }) satisfies z.ZodType<Schemas["MemberMakersDetailResponse"]>;
 
+export const supportersMemberDetailSchema = z.object({
+  memberActivityId: z.number(),
+  name: z.string().nullable(),
+  phoneNumber: z.string().nullable(),
+  email: z.string(),
+  memberType: z.enum(["SEMESTER", "MAKERS", "SUPPORTERS"]),
+  jobFamily: jobFamilySchema.nullable(),
+  recruitTypeDetail: recruitTypeDetailSchema,
+  activityStatus: activityStatusSchema,
+  startDate: z.string().nullable(),
+  endDate: z.string().nullable(),
+  activityCertNumber: z.string().nullable(),
+  memo: z.string().nullable(),
+}) satisfies z.ZodType<Schemas["MemberSupportersDetailResponse"]>;
+
 export type ActivityStatus = z.infer<typeof activityStatusSchema>;
 export type Availability = z.infer<typeof availabilitySchema>;
 export type CareerLevel = z.infer<typeof careerLevelSchema>;
@@ -176,4 +191,5 @@ export type SupportersMember = z.infer<typeof supportersMemberSchema>;
 export type Team = z.infer<typeof teamSchema>;
 export type SemesterMemberDetail = z.infer<typeof semesterMemberDetailSchema>;
 export type MakersMemberDetail = z.infer<typeof makersMemberDetailSchema>;
+export type SupportersMemberDetail = z.infer<typeof supportersMemberDetailSchema>;
 export type EventParticipation = z.infer<typeof eventParticipationSchema>;
