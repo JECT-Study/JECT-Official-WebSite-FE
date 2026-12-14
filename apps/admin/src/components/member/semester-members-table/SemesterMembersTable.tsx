@@ -64,13 +64,18 @@ const columns = columnHelper.columns([
 
 const getMemberRowId = (member: SemesterMember) => String(member.memberActivityId);
 
+interface SemesterMembersTableProps extends MemberTableProps<SemesterMember> {
+  onRowClick: (member: SemesterMember) => void;
+}
+
 export function SemesterMembersTable({
   members,
   loading,
   skeletonRowCount,
   rowSelection,
   onRowSelectionChange,
-}: MemberTableProps<SemesterMember>) {
+  onRowClick,
+}: SemesterMembersTableProps) {
   const { isMobile, isDesktop } = useMediaQueryFlags();
 
   const table = useDataTable({
@@ -80,6 +85,7 @@ export function SemesterMembersTable({
     selection: isDesktop
       ? { rowSelection, onRowSelectionChange, canSelect: () => !loading.isLoading }
       : undefined,
+    rowClick: { onRowClick },
   });
 
   return <DataTable table={table} loading={loading} skeletonRowCount={skeletonRowCount} />;

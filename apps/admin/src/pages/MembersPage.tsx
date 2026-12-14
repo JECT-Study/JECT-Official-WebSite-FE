@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import { keepPreviousData, useInfiniteQuery, useQuery } from "@tanstack/react-query";
 
 import { memberApi, type SemesterMembersCondition } from "@/apis/member/api";
@@ -9,6 +11,7 @@ import { Filter } from "@/components/common/filter/Filter";
 import type { FilterField, FilterValues } from "@/components/common/filter/types";
 import { useFilterSearchParams } from "@/components/common/filter/useFilterSearchParams";
 import { MemberListSection } from "@/components/member/member-list-section/MemberListSection";
+import { SemesterMemberDrawer } from "@/components/member/semester-member-drawer/SemesterMemberDrawer";
 import { SemesterMembersTable } from "@/components/member/semester-members-table/SemesterMembersTable";
 import { JOB_FAMILY_LABELS } from "@/constants/jobFamily";
 import {
@@ -123,6 +126,8 @@ function useMembersFilter() {
 
 export default function MembersPage() {
   const filter = useMembersFilter();
+  const [openedMemberActivityId, setOpenedMemberActivityId] = useState<number | null>(null);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const query = useInfiniteQuery({
     ...memberQueries.semesterList({ size: MEMBER_PAGE_SIZE, ...filter.condition }),
     placeholderData: keepPreviousData,
@@ -148,8 +153,24 @@ export default function MembersPage() {
           />
         }
       >
-        {(tableProps) => <SemesterMembersTable {...tableProps} />}
+        {(tableProps) => (
+          <SemesterMembersTable
+            {...tableProps}
+            onRowClick={(member) => {
+              setOpenedMemberActivityId(member.memberActivityId);
+              setIsDrawerOpen(true);
+            }}
+          />
+        )}
       </MemberListSection>
+      {openedMemberActivityId !== null && (
+        <SemesterMemberDrawer
+          key={openedMemberActivityId}
+          memberActivityId={openedMemberActivityId}
+          open={isDrawerOpen}
+          onClose={() => setIsDrawerOpen(false)}
+        />
+      )}
     </>
   );
 }
