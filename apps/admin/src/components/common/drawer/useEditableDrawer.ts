@@ -59,8 +59,8 @@ export function useEditableDrawer<TValues extends FieldValues>({
     });
   };
 
-  const onOpenChange = (open: boolean) => {
-    if (open || isSaving) return;
+  const closeDrawer = () => {
+    if (isSaving) return;
     confirmDiscard(() => {
       resetEditing();
       onClose();
@@ -73,6 +73,6 @@ export function useEditableDrawer<TValues extends FieldValues>({
     startEditing: () => setIsEditing(true),
     cancelEditing: () => confirmDiscard(resetEditing),
     saveEditing: () => void form.handleSubmit(openSaveDialog)(),
-    onOpenChange,
+    closeDrawer,
   };
 }

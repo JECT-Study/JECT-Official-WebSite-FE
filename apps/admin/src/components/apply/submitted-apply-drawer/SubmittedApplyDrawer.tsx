@@ -84,7 +84,9 @@ export function SubmittedApplyDrawer({
   return (
     <Drawer
       open={open}
-      onOpenChange={drawer.onOpenChange}
+      onOpenChange={(open) => {
+        if (!open) drawer.closeDrawer();
+      }}
       title="지원서 정보"
       fallbackFocusRef={fallbackFocusRef}
       headerAction={
