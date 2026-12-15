@@ -50,6 +50,12 @@ export const MAKERS_MEMBER_ACTIVITY_STATUSES = [
   "DROPOUT",
 ] as const satisfies readonly ActivityStatus[];
 
+export const SUPPORTERS_MEMBER_ACTIVITY_STATUSES = [
+  "ACTIVE",
+  "ENDED",
+  "DROPOUT",
+] as const satisfies readonly ActivityStatus[];
+
 export const MAKERS_TEAMS = ["TEAM_1", "TEAM_2"] as const satisfies readonly MakersTeam[];
 
 export const MAKERS_TEAM_LABELS: Record<MakersTeam, string> = {

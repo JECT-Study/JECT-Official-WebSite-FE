@@ -36,3 +36,13 @@ export const activityCertNumberSchema = z
   .max(MAX_ACTIVITY_CERT_NUMBER_LENGTH, maxLengthMessage(MAX_ACTIVITY_CERT_NUMBER_LENGTH));
 
 export const memoSchema = z.string().max(MAX_MEMO_LENGTH, maxLengthMessage(MAX_MEMO_LENGTH));
+
+const DATE_VALUE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+export function isDateValue(value: string) {
+  return DATE_VALUE_PATTERN.test(value);
+}
+
+export const optionalDateSchema = z
+  .string()
+  .refine((value) => value === "" || isDateValue(value), "유효한 날짜를 입력해주세요.");
