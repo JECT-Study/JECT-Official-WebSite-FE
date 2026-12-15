@@ -15,6 +15,12 @@ export function requiredSelect<T extends z.ZodType>(schema: T, message: string) 
   });
 }
 
+export function selectedValue<T extends z.ZodType>(schema: T, message: string) {
+  return schema
+    .nullable()
+    .refine((value): value is NonNullable<z.output<T>> => value !== null, { message });
+}
+
 export const memberNameSchema = z
   .string()
   .min(1, "이름을 입력해주세요.")
