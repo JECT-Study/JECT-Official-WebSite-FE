@@ -19,14 +19,21 @@ interface MemberDateFieldProps<
   name: TName;
   label: string;
   tooltip?: string;
-  readonly: boolean;
+  readonly?: boolean;
   disabled?: boolean;
 }
 
 export function MemberDateField<
   TValues extends FieldValues,
   TName extends FieldPathByValue<TValues, string>,
->({ control, name, label, tooltip, readonly, disabled }: MemberDateFieldProps<TValues, TName>) {
+>({
+  control,
+  name,
+  label,
+  tooltip,
+  readonly = false,
+  disabled,
+}: MemberDateFieldProps<TValues, TName>) {
   const {
     field: { ref, value, onChange, onBlur },
     fieldState: { error },

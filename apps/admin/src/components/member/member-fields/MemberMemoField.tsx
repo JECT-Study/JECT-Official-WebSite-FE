@@ -10,14 +10,14 @@ interface MemberMemoFieldProps<TValues extends FieldValues> {
   control: Control<TValues>;
   name: FieldPathByValue<TValues, string>;
   maxLength: number;
-  readonly: boolean;
+  readonly?: boolean;
 }
 
 export function MemberMemoField<TValues extends FieldValues>({
   control,
   name,
   maxLength,
-  readonly,
+  readonly = false,
 }: MemberMemoFieldProps<TValues>) {
   const {
     field: { ref, value, onChange, onBlur },

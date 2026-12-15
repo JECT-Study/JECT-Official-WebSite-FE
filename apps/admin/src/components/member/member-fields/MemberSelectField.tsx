@@ -20,7 +20,7 @@ interface MemberSelectFieldProps<
   label: string;
   placeholder: string;
   options: MemberSelectOption<Extract<PathValue<TValues, TName>, string>>[];
-  readonly: boolean;
+  readonly?: boolean;
   required?: boolean;
 }
 
@@ -33,7 +33,7 @@ export function MemberSelectField<
   label,
   placeholder,
   options,
-  readonly,
+  readonly = false,
   required,
 }: MemberSelectFieldProps<TValues, TName>) {
   const {

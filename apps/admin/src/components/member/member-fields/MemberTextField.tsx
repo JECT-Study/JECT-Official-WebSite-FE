@@ -13,7 +13,7 @@ interface MemberTextFieldProps<TValues extends FieldValues> {
   name: FieldPathByValue<TValues, string>;
   label: string;
   placeholder: string;
-  readonly: boolean;
+  readonly?: boolean;
   required?: boolean;
   maxLength?: number;
   type?: ComponentProps<typeof TextField.Input>["type"];
@@ -25,7 +25,7 @@ export function MemberTextField<TValues extends FieldValues>({
   name,
   label,
   placeholder,
-  readonly,
+  readonly = false,
   required,
   maxLength,
   type,

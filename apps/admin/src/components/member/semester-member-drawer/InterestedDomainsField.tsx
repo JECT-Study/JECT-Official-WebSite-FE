@@ -12,10 +12,10 @@ const INTERESTED_DOMAIN_OPTIONS = toOptions(
 );
 
 interface InterestedDomainsFieldProps {
-  readonly: boolean;
+  readonly?: boolean;
 }
 
-export function InterestedDomainsField({ readonly }: InterestedDomainsFieldProps) {
+export function InterestedDomainsField({ readonly = false }: InterestedDomainsFieldProps) {
   const { control } = useFormContext<SemesterMemberFormValues>();
   const {
     field: { ref, name, value, onChange, onBlur },

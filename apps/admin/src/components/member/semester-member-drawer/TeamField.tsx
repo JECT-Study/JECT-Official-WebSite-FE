@@ -10,10 +10,10 @@ import type { SemesterMemberFormValues } from "./schemas";
 interface TeamFieldProps {
   semesterId: number;
   team: Team | null;
-  readonly: boolean;
+  readonly?: boolean;
 }
 
-export function TeamField({ semesterId, team, readonly }: TeamFieldProps) {
+export function TeamField({ semesterId, team, readonly = false }: TeamFieldProps) {
   const { control } = useFormContext<SemesterMemberFormValues>();
   const {
     field: { ref, name, value, onChange, onBlur },
