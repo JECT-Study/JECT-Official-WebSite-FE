@@ -44,11 +44,25 @@ export const RECRUIT_TYPE_DETAIL_LABELS: Record<RecruitTypeDetail, string> = {
   REFILL: "충원 모집",
 };
 
+export const MAKERS_MEMBER_JOB_FAMILIES = [
+  "FE",
+  "BE",
+  "PM",
+  "PD",
+] as const satisfies readonly JobFamily[];
+
 export const MAKERS_MEMBER_ACTIVITY_STATUSES = [
   "ACTIVE",
   "ENDED",
   "DROPOUT",
 ] as const satisfies readonly ActivityStatus[];
+
+export const SUPPORTERS_MEMBER_JOB_FAMILIES = [
+  "OPS",
+  "INFRA",
+  "BX",
+  "ER",
+] as const satisfies readonly JobFamily[];
 
 export const SUPPORTERS_MEMBER_ACTIVITY_STATUSES = [
   "ACTIVE",
