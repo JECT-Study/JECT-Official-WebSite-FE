@@ -82,11 +82,11 @@ export const TOAST_CONTENT = {
   },
   makersMemberCreated: {
     variant: "positive",
-    title: "메이커스 팀을 추가했어요",
+    title: "메이커스 팀 구성원을 추가했어요",
   },
   supportersMemberCreated: {
     variant: "positive",
-    title: "운영 서포터즈를 추가했어요",
+    title: "운영 서포터즈 구성원을 추가했어요",
   },
   createMemberFailed: {
     variant: "destructive",
