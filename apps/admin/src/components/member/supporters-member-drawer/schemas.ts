@@ -34,24 +34,33 @@ export const supportersMemberFormSchema = z.object({
 
 export type SupportersMemberFormValues = z.infer<typeof supportersMemberFormSchema>;
 
+interface ActivityPeriod {
+  startDate: string;
+  endDate: string;
+}
+
+function refineActivityPeriod({ startDate, endDate }: ActivityPeriod, ctx: z.RefinementCtx) {
+  if (startDate === "" && endDate !== "") {
+    ctx.addIssue({ code: "custom", message: "활동 시작일을 입력해주세요.", path: ["startDate"] });
+  }
+  if (isDateValue(startDate) && isDateValue(endDate) && endDate < startDate) {
+    ctx.addIssue({
+      code: "custom",
+      message: "활동 종료일은 시작일 이후로 선택해주세요.",
+      path: ["endDate"],
+    });
+  }
+}
+
 export function createSupportersMemberFormSchema(member: SupportersMemberDetail) {
-  return supportersMemberFormSchema.superRefine(({ startDate, endDate }, ctx) => {
-    if (member.startDate && startDate === "") {
+  return supportersMemberFormSchema.superRefine((values, ctx) => {
+    if (member.startDate && values.startDate === "") {
       ctx.addIssue({ code: "custom", message: SAVED_DATE_REQUIRED_MESSAGE, path: ["startDate"] });
     }
-    if (member.endDate && endDate === "") {
+    if (member.endDate && values.endDate === "") {
       ctx.addIssue({ code: "custom", message: SAVED_DATE_REQUIRED_MESSAGE, path: ["endDate"] });
     }
-    if (startDate === "" && endDate !== "") {
-      ctx.addIssue({ code: "custom", message: "활동 시작일을 입력해주세요.", path: ["startDate"] });
-    }
-    if (isDateValue(startDate) && isDateValue(endDate) && endDate < startDate) {
-      ctx.addIssue({
-        code: "custom",
-        message: "활동 종료일은 시작일 이후로 선택해주세요.",
-        path: ["endDate"],
-      });
-    }
+    refineActivityPeriod(values, ctx);
   });
 }
 
