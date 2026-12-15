@@ -1,4 +1,7 @@
+import { useFormContext } from "react-hook-form";
+
 import type { EventParticipation } from "@/apis/member/schemas";
+import { MemberTextField } from "@/components/member/member-fields/MemberTextField";
 import {
   EVENT_PARTICIPATION_STATUSES,
   PARTICIPATION_STATUS_LABELS,
@@ -7,8 +10,7 @@ import {
 import { toOptions } from "@/utils/toOptions";
 
 import { EventParticipationField } from "./EventParticipationField";
-import { MAX_REVIEW_LENGTH } from "./schemas";
-import { SemesterMemberTextField } from "./SemesterMemberTextField";
+import { MAX_REVIEW_LENGTH, type SemesterMemberFormValues } from "./schemas";
 
 const EVENT_PARTICIPATION_OPTIONS = toOptions(
   EVENT_PARTICIPATION_STATUSES,
@@ -32,6 +34,8 @@ export function ActivityFields({
   events,
   surveys,
 }: ActivityFieldsProps) {
+  const { control } = useFormContext<SemesterMemberFormValues>();
+
   return (
     <div className="flex flex-col gap-16 px-margin-lg py-28">
       {events.length > 0 && (
@@ -69,7 +73,8 @@ export function ActivityFields({
       <section className="flex flex-col gap-12">
         <h3 className="text-label-md font-label-bold text-object-bold">활동 리뷰 제출 관리</h3>
         <div className="flex flex-col gap-12">
-          <SemesterMemberTextField
+          <MemberTextField
+            control={control}
             name="firstReview"
             label="1차"
             placeholder="URL을 입력해주세요"
@@ -77,7 +82,8 @@ export function ActivityFields({
             maxLength={MAX_REVIEW_LENGTH}
             readonly={!isEditing}
           />
-          <SemesterMemberTextField
+          <MemberTextField
+            control={control}
             name="secondReview"
             label="2차"
             placeholder="URL을 입력해주세요"

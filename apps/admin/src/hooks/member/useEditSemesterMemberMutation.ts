@@ -26,7 +26,7 @@ export function useEditSemesterMemberMutation() {
     },
     onError: async (error, { memberActivityId }) => {
       if (hasErrorCode(error, "MEMBER-16")) {
-        await invalidateDeletedMember(memberActivityId);
+        await invalidateDeletedMember(memberQueries.semesterDetail(memberActivityId).queryKey);
         showToast(TOAST_CONTENT.membersAlreadyDeleted);
         return;
       }
