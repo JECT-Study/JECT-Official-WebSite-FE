@@ -10,5 +10,7 @@ export const authQueries = {
       queryFn: authApi.getAuthInfo,
       staleTime: Infinity,
       retry: false,
+      retryOnMount: false,
+      refetchOnReconnect: false,
     }),
 };
