@@ -13,6 +13,7 @@ import type { FilterField, FilterValues } from "@/components/common/filter/types
 import { useFilterSearchParams } from "@/components/common/filter/useFilterSearchParams";
 import { MemberListSection } from "@/components/member/member-list-section/MemberListSection";
 import { SemesterEventSettingsDrawer } from "@/components/member/semester-event-settings-drawer/SemesterEventSettingsDrawer";
+import { SemesterMemberCreateDrawer } from "@/components/member/semester-member-create-drawer/SemesterMemberCreateDrawer";
 import { SemesterMemberDrawer } from "@/components/member/semester-member-drawer/SemesterMemberDrawer";
 import { SemesterMembersTable } from "@/components/member/semester-members-table/SemesterMembersTable";
 import { JOB_FAMILY_LABELS } from "@/constants/jobFamily";
@@ -130,6 +131,7 @@ export default function MembersPage() {
   const filter = useMembersFilter();
   const [openedMemberActivityId, setOpenedMemberActivityId] = useState<number | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [isCreateDrawerOpen, setIsCreateDrawerOpen] = useState(false);
   const [isEventSettingsOpen, setIsEventSettingsOpen] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const query = useInfiniteQuery({
@@ -148,6 +150,7 @@ export default function MembersPage() {
         deleteMembers={memberApi.deleteSemesterMembers}
         isFiltered={isFiltered}
         selectionResetKey={JSON.stringify(filter.condition)}
+        onAddMember={() => setIsCreateDrawerOpen(true)}
         listRef={listRef}
         actions={
           <BlockButton
@@ -188,6 +191,10 @@ export default function MembersPage() {
           fallbackFocusRef={listRef}
         />
       )}
+      <SemesterMemberCreateDrawer
+        open={isCreateDrawerOpen}
+        onClose={() => setIsCreateDrawerOpen(false)}
+      />
       <SemesterEventSettingsDrawer
         open={isEventSettingsOpen}
         onClose={() => setIsEventSettingsOpen(false)}

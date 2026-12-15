@@ -4,6 +4,7 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 
 import { memberApi } from "@/apis/member/api";
 import { memberQueries } from "@/apis/member/queries";
+import { MakersMemberCreateDrawer } from "@/components/member/makers-member-create-drawer/MakersMemberCreateDrawer";
 import { MakersMemberDrawer } from "@/components/member/makers-member-drawer/MakersMemberDrawer";
 import { MakersMembersTable } from "@/components/member/makers-members-table/MakersMembersTable";
 import { MemberListSection } from "@/components/member/member-list-section/MemberListSection";
@@ -15,6 +16,7 @@ export default function MakersMembersPage() {
   const listRef = useRef<HTMLDivElement>(null);
   const [openedMemberActivityId, setOpenedMemberActivityId] = useState<number | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [isCreateDrawerOpen, setIsCreateDrawerOpen] = useState(false);
   const query = useInfiniteQuery({
     ...memberQueries.makersList({ size: MEMBER_PAGE_SIZE }),
     meta: { refetchErrorToast: TOAST_CONTENT.loadMembersFailed },
@@ -26,6 +28,7 @@ export default function MakersMembersPage() {
       <MemberListSection
         query={query}
         deleteMembers={memberApi.deleteMakersMembers}
+        onAddMember={() => setIsCreateDrawerOpen(true)}
         listRef={listRef}
       >
         {(tableProps) => (
@@ -47,6 +50,10 @@ export default function MakersMembersPage() {
           fallbackFocusRef={listRef}
         />
       )}
+      <MakersMemberCreateDrawer
+        open={isCreateDrawerOpen}
+        onClose={() => setIsCreateDrawerOpen(false)}
+      />
     </>
   );
 }

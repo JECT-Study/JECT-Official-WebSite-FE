@@ -43,6 +43,7 @@ interface MemberListSectionProps<TMember> {
   actions?: ReactNode;
   isFiltered?: boolean;
   selectionResetKey?: string;
+  onAddMember: () => void;
   listRef: RefObject<HTMLDivElement | null>;
   children: (tableProps: MemberTableProps<TMember>) => ReactNode;
 }
@@ -54,6 +55,7 @@ export function MemberListSection<TMember>({
   actions,
   isFiltered = false,
   selectionResetKey,
+  onAddMember,
   listRef,
   children,
 }: MemberListSectionProps<TMember>) {
@@ -124,7 +126,20 @@ export function MemberListSection<TMember>({
           )
         }
       >
-        {showsSelectionActions && <SelectionCount count={selectedIds.length} />}
+        <div className="flex items-center gap-12">
+          {isDesktop && (
+            <BlockButton
+              hierarchy="primary"
+              variant="solid"
+              size="sm"
+              prefixIcon="plus"
+              onClick={onAddMember}
+            >
+              구성원 추가
+            </BlockButton>
+          )}
+          {showsSelectionActions && <SelectionCount count={selectedIds.length} />}
+        </div>
       </ListToolbar>
       <div ref={listRef} tabIndex={-1} className="flex flex-col items-center gap-10 outline-none">
         {!listLoading.isLoading && !data ? (
