@@ -10,6 +10,8 @@ import type { JobFamily } from "@/apis/schemas";
 
 export const MEMBER_PAGE_SIZE = 30;
 
+export const FIXED_MEMBER_FIELD_TOOLTIP = "해당 항목은 추후 수정 불가";
+
 export const SEMESTER_MEMBER_JOB_FAMILIES = [
   "FE",
   "BE",

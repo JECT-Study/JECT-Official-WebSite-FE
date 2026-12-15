@@ -76,6 +76,19 @@ export const TOAST_CONTENT = {
     title: "구성원을 삭제하지 못했어요",
     description: RETRY_DESCRIPTION,
   },
+  semesterMemberCreated: {
+    variant: "positive",
+    title: "일반 구성원을 추가했어요",
+  },
+  createMemberFailed: {
+    variant: "destructive",
+    title: "구성원을 추가하지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
+  semesterActivityAlreadyExists: {
+    variant: "destructive",
+    title: "이미 선택한 기수에 등록된 구성원이에요",
+  },
   memberEdited: {
     variant: "positive",
     title: "변경사항을 저장했어요",

@@ -28,6 +28,18 @@ export const DIALOG_CONTENT = {
     secondaryLabel: "취소",
     destructive: true,
   },
+  createSemesterMember: {
+    header: "일반 구성원을 추가합니다",
+    body: "상위 3개 항목 이외에는 추가 후에도 수정할 수 있어요.",
+    primaryLabel: "추가",
+    secondaryLabel: "취소",
+  },
+  discardSemesterMemberCreation: {
+    header: "일반 구성원 추가를 취소합니다",
+    body: "입력한 내용은 저장되지 않아요.",
+    primaryLabel: "계속 입력",
+    secondaryLabel: "취소",
+  },
   saveMember: {
     header: "변경사항을 저장합니다",
     body: "저장하면 수정한 내용이 반영돼요.",

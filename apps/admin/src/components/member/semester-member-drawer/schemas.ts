@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import { careerDetailsSchema, experiencePeriodSchema, regionSchema } from "@/apis/apply/schemas";
-import type { EditSemesterMemberRequest } from "@/apis/member/api";
+import type { CreateSemesterMemberRequest, EditSemesterMemberRequest } from "@/apis/member/api";
 import {
   activityStatusSchema,
   recruitTypeDetailSchema,
@@ -16,6 +16,7 @@ import {
   memberPhoneNumberSchema,
   memoSchema,
   requiredSelect,
+  selectedValue,
 } from "@/components/member/member-fields/schemas";
 
 export const MAX_INTERESTED_DOMAINS = 3;
@@ -48,6 +49,54 @@ export function createSemesterMemberFormSchema(member: SemesterMemberDetail) {
       member.interestedDomains.length === 0 || interestedDomains.length > 0,
     { message: "관심 도메인을 1개 이상 선택해주세요.", path: ["interestedDomains"] }
   );
+}
+
+export const semesterMemberCreateFormSchema = semesterMemberFormSchema
+  .omit({ semesterName: true, activityCertNumber: true, firstReview: true, secondReview: true })
+  .extend({
+    jobFamily: selectedValue(jobFamilySchema, "포지션을 선택해주세요."),
+    recruitTypeDetail: selectedValue(recruitTypeDetailSchema, "모집 단위를 선택해주세요."),
+    semesterId: selectedValue(z.number(), "기수를 선택해주세요."),
+    careerDetails: selectedValue(careerDetailsSchema, "구성원 신분을 선택해주세요."),
+    activityStatus: selectedValue(activityStatusSchema, "활동 상태를 선택해주세요."),
+  });
+
+export type SemesterMemberCreateFormValues = z.input<typeof semesterMemberCreateFormSchema>;
+
+export const SEMESTER_MEMBER_CREATE_DEFAULT_VALUES: SemesterMemberCreateFormValues = {
+  jobFamily: null,
+  recruitTypeDetail: null,
+  semesterId: null,
+  name: "",
+  phoneNumber: "",
+  email: "",
+  careerDetails: null,
+  activityStatus: null,
+  region: null,
+  experiencePeriod: null,
+  interestedDomains: [],
+  teamId: null,
+  memo: "",
+};
+
+export function toCreateSemesterMemberRequest(
+  values: z.output<typeof semesterMemberCreateFormSchema>
+): CreateSemesterMemberRequest {
+  return {
+    jobFamily: values.jobFamily,
+    recruitTypeDetail: values.recruitTypeDetail,
+    semesterId: values.semesterId,
+    name: values.name,
+    phoneNumber: values.phoneNumber,
+    email: values.email,
+    careerDetails: values.careerDetails,
+    activityStatus: values.activityStatus,
+    region: values.region ?? undefined,
+    experiencePeriod: values.experiencePeriod ?? undefined,
+    interestedDomains: values.interestedDomains.length > 0 ? values.interestedDomains : undefined,
+    teamId: values.teamId ?? undefined,
+    memo: values.memo || undefined,
+  };
 }
 
 export function toSemesterMemberFormValues(member: SemesterMemberDetail): SemesterMemberFormValues {
