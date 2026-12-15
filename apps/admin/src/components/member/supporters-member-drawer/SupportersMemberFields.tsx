@@ -14,6 +14,7 @@ import {
 import { JOB_FAMILY_LABELS } from "@/constants/jobFamily";
 import {
   ACTIVITY_STATUS_LABELS,
+  FIXED_MEMBER_FIELD_TOOLTIP,
   RECRUIT_TYPE_DETAIL_LABELS,
   RECRUIT_TYPE_DETAILS,
   SUPPORTERS_MEMBER_ACTIVITY_STATUSES,
@@ -32,9 +33,13 @@ const ACTIVITY_STATUS_OPTIONS = toOptions(
 
 interface SupportersMemberFieldsProps {
   isEditing: boolean;
+  isCreating?: boolean;
 }
 
-export function SupportersMemberFields({ isEditing }: SupportersMemberFieldsProps) {
+export function SupportersMemberFields({
+  isEditing,
+  isCreating = false,
+}: SupportersMemberFieldsProps) {
   const { control } = useFormContext<SupportersMemberFormValues>();
   const [startDate, endDate] = useWatch({ control, name: ["startDate", "endDate"] });
 
@@ -79,7 +84,8 @@ export function SupportersMemberFields({ isEditing }: SupportersMemberFieldsProp
           label="포지션"
           placeholder="포지션을 선택해주세요"
           options={JOB_FAMILY_OPTIONS}
-          readonly
+          tooltip={isCreating ? FIXED_MEMBER_FIELD_TOOLTIP : undefined}
+          readonly={!isCreating}
           required
         />
         <MemberSelectField
@@ -88,7 +94,8 @@ export function SupportersMemberFields({ isEditing }: SupportersMemberFieldsProp
           label="모집 단위"
           placeholder="모집 단위를 선택해주세요"
           options={RECRUIT_TYPE_DETAIL_OPTIONS}
-          readonly
+          tooltip={isCreating ? FIXED_MEMBER_FIELD_TOOLTIP : undefined}
+          readonly={!isCreating}
           required
         />
         <MemberSelectField

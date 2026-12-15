@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import type { EditSupportersMemberRequest } from "@/apis/member/api";
+import type { CreateSupportersMemberRequest, EditSupportersMemberRequest } from "@/apis/member/api";
 import {
   activityStatusSchema,
   recruitTypeDetailSchema,
@@ -15,6 +15,7 @@ import {
   memberPhoneNumberSchema,
   memoSchema,
   optionalDateSchema,
+  selectedValue,
 } from "@/components/member/member-fields/schemas";
 
 const SAVED_DATE_REQUIRED_MESSAGE = "저장된 날짜는 비울 수 없어요.";
@@ -62,6 +63,46 @@ export function createSupportersMemberFormSchema(member: SupportersMemberDetail)
     }
     refineActivityPeriod(values, ctx);
   });
+}
+
+export const supportersMemberCreateFormSchema = supportersMemberFormSchema
+  .extend({
+    jobFamily: selectedValue(jobFamilySchema, "포지션을 선택해주세요."),
+    recruitTypeDetail: selectedValue(recruitTypeDetailSchema, "모집 단위를 선택해주세요."),
+    activityStatus: selectedValue(activityStatusSchema, "활동 상태를 선택해주세요."),
+  })
+  .superRefine(refineActivityPeriod);
+
+export type SupportersMemberCreateFormValues = z.input<typeof supportersMemberCreateFormSchema>;
+
+export const SUPPORTERS_MEMBER_CREATE_DEFAULT_VALUES: SupportersMemberCreateFormValues = {
+  name: "",
+  phoneNumber: "",
+  email: "",
+  jobFamily: null,
+  recruitTypeDetail: null,
+  activityStatus: null,
+  activityCertNumber: "",
+  startDate: "",
+  endDate: "",
+  memo: "",
+};
+
+export function toCreateSupportersMemberRequest(
+  values: z.output<typeof supportersMemberCreateFormSchema>
+): CreateSupportersMemberRequest {
+  return {
+    name: values.name,
+    phoneNumber: values.phoneNumber,
+    email: values.email,
+    jobFamily: values.jobFamily,
+    recruitTypeDetail: values.recruitTypeDetail,
+    activityStatus: values.activityStatus,
+    activityCertNumber: values.activityCertNumber || undefined,
+    startDate: values.startDate || undefined,
+    endDate: values.endDate || undefined,
+    memo: values.memo || undefined,
+  };
 }
 
 export function toSupportersMemberFormValues(

@@ -84,6 +84,10 @@ export const TOAST_CONTENT = {
     variant: "positive",
     title: "메이커스 팀을 추가했어요",
   },
+  supportersMemberCreated: {
+    variant: "positive",
+    title: "운영 서포터즈를 추가했어요",
+  },
   createMemberFailed: {
     variant: "destructive",
     title: "구성원을 추가하지 못했어요",

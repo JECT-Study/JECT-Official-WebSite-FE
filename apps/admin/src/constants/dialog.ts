@@ -40,6 +40,12 @@ export const DIALOG_CONTENT = {
     primaryLabel: "추가",
     secondaryLabel: "취소",
   },
+  createSupportersMember: {
+    header: "운영 서포터즈를 추가합니다",
+    body: "필수 정보 외 항목은 추가 후에도 수정할 수 있어요.",
+    primaryLabel: "추가",
+    secondaryLabel: "취소",
+  },
   discardSemesterMemberCreation: {
     header: "일반 구성원 추가를 취소합니다",
     body: "입력한 내용은 저장되지 않아요.",
@@ -48,6 +54,12 @@ export const DIALOG_CONTENT = {
   },
   discardMakersMemberCreation: {
     header: "메이커스 팀 추가를 취소합니다",
+    body: "입력한 내용은 저장되지 않아요.",
+    primaryLabel: "계속 입력",
+    secondaryLabel: "취소",
+  },
+  discardSupportersMemberCreation: {
+    header: "운영 서포터즈 추가를 취소합니다",
     body: "입력한 내용은 저장되지 않아요.",
     primaryLabel: "계속 입력",
     secondaryLabel: "취소",
