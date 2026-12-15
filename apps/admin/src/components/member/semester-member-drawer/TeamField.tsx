@@ -17,7 +17,7 @@ interface TeamFieldProps<
 > {
   control: Control<TValues>;
   name: TName;
-  semesterId: number;
+  semesterId: number | null;
   team: Team | null;
   readonly?: boolean;
 }
@@ -29,14 +29,17 @@ export function TeamField<
   const {
     field: { ref, value, onChange, onBlur },
   } = useController({ name, control });
-  const { data: teams } = useQuery({ ...memberQueries.teams(semesterId), enabled: !readonly });
+  const { data: teams, isPending } = useQuery({
+    ...memberQueries.teams(semesterId),
+    enabled: !readonly,
+  });
   const options = ((!readonly && teams) || (team ? [team] : [])).map(({ teamId, teamName }) => ({
     value: String(teamId),
     label: teamName,
   }));
 
   return (
-    <SelectField readonly={readonly}>
+    <SelectField readonly={readonly} disabled={!readonly && isPending}>
       <SelectField.Label>팀</SelectField.Label>
       <SelectField.Input
         ref={ref}
