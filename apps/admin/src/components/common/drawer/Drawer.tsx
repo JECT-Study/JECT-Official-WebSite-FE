@@ -10,6 +10,7 @@ interface DrawerProps {
   title: string;
   headerAction?: ReactNode;
   onOpenChange: (open: boolean) => void;
+  onCloseComplete?: () => void;
   children: ReactNode;
   /** 드로어를 연 요소가 사라지거나 비활성화되어 포커스를 돌려줄 수 없을 때 대신 포커스한다. */
   fallbackFocusRef?: RefObject<HTMLElement | null>;
@@ -20,6 +21,7 @@ export function Drawer({
   title,
   headerAction,
   onOpenChange,
+  onCloseComplete,
   children,
   fallbackFocusRef,
 }: DrawerProps) {
@@ -33,6 +35,10 @@ export function Drawer({
           aria-label={title}
           onInteractOutside={(event) => event.preventDefault()}
           {...openerFocus}
+          onCloseAutoFocus={(event) => {
+            openerFocus.onCloseAutoFocus(event);
+            onCloseComplete?.();
+          }}
           className="sheet-panel fixed inset-y-0 right-0 z-raised flex w-full max-w-[700px] flex-col bg-surface-standard [--sheet-offset:100%]"
         >
           <div className="border-b border-b-stroke-alpha-subtler px-margin-lg pt-24 pb-8">
