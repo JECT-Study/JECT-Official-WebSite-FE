@@ -15,7 +15,6 @@ import {
   memberNameSchema,
   memberPhoneNumberSchema,
   memoSchema,
-  requiredSelect,
   selectedValue,
 } from "@/components/member/member-fields/schemas";
 
@@ -29,7 +28,7 @@ export const semesterMemberFormSchema = z.object({
   name: memberNameSchema,
   phoneNumber: memberPhoneNumberSchema,
   email: memberEmailSchema,
-  careerDetails: requiredSelect(careerDetailsSchema, "구성원 신분을 선택해주세요."),
+  careerDetails: selectedValue(careerDetailsSchema, "구성원 신분을 선택해주세요."),
   activityStatus: activityStatusSchema,
   region: regionSchema.nullable(),
   experiencePeriod: experiencePeriodSchema.nullable(),
@@ -41,7 +40,7 @@ export const semesterMemberFormSchema = z.object({
   secondReview: z.string().max(MAX_REVIEW_LENGTH, maxLengthMessage(MAX_REVIEW_LENGTH)),
 });
 
-export type SemesterMemberFormValues = z.infer<typeof semesterMemberFormSchema>;
+export type SemesterMemberFormValues = z.input<typeof semesterMemberFormSchema>;
 
 export function createSemesterMemberFormSchema(member: SemesterMemberDetail) {
   return semesterMemberFormSchema.refine(
@@ -57,7 +56,6 @@ export const semesterMemberCreateFormSchema = semesterMemberFormSchema
     jobFamily: selectedValue(jobFamilySchema, "포지션을 선택해주세요."),
     recruitTypeDetail: selectedValue(recruitTypeDetailSchema, "모집 단위를 선택해주세요."),
     semesterId: selectedValue(z.number(), "기수를 선택해주세요."),
-    careerDetails: selectedValue(careerDetailsSchema, "구성원 신분을 선택해주세요."),
     activityStatus: selectedValue(activityStatusSchema, "활동 상태를 선택해주세요."),
   });
 
@@ -121,13 +119,13 @@ export function toSemesterMemberFormValues(member: SemesterMemberDetail): Semest
 }
 
 export function toEditSemesterMemberRequest(
-  values: SemesterMemberFormValues
+  values: z.output<typeof semesterMemberFormSchema>
 ): EditSemesterMemberRequest {
   return {
     name: values.name,
     phoneNumber: values.phoneNumber,
     email: values.email,
-    careerDetails: values.careerDetails ?? undefined,
+    careerDetails: values.careerDetails,
     activityStatus: values.activityStatus,
     region: values.region ?? undefined,
     experiencePeriod: values.experiencePeriod ?? undefined,

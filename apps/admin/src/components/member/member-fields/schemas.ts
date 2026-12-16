@@ -9,12 +9,6 @@ export function maxLengthMessage(maxLength: number) {
   return `${maxLength}자 이하로 입력해주세요.`;
 }
 
-export function requiredSelect<T extends z.ZodType>(schema: T, message: string) {
-  return schema.nullable().superRefine((value, ctx) => {
-    if (value === null) ctx.addIssue({ code: "custom", message });
-  });
-}
-
 export function selectedValue<T extends z.ZodType>(schema: T, message: string) {
   return schema
     .nullable()

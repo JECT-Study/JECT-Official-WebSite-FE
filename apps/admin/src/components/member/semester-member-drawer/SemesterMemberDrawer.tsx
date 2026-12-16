@@ -25,7 +25,6 @@ import { ActivityFields } from "./ActivityFields";
 import { BasicInfoFields } from "./BasicInfoFields";
 import {
   createSemesterMemberFormSchema,
-  type SemesterMemberFormValues,
   toEditSemesterMemberRequest,
   toSemesterMemberFormValues,
 } from "./schemas";
@@ -54,7 +53,7 @@ export function SemesterMemberDrawer({
   const detailLoading = useDelayedLoading(open && !data && !error);
   const isDeleted = isMemberDeletedError(error);
   const resolver = useMemo(() => data && zodResolver(createSemesterMemberFormSchema(data)), [data]);
-  const form = useForm<SemesterMemberFormValues>({
+  const form = useForm({
     resolver,
     values: data && toSemesterMemberFormValues(data),
     resetOptions: { keepDirtyValues: true },

@@ -18,7 +18,6 @@ import {
   memberNameSchema,
   memberPhoneNumberSchema,
   memoSchema,
-  requiredSelect,
   selectedValue,
 } from "@/components/member/member-fields/schemas";
 
@@ -30,11 +29,11 @@ export const makersMemberFormSchema = z.object({
   name: memberNameSchema,
   phoneNumber: memberPhoneNumberSchema,
   email: memberEmailSchema,
-  makersTeam: requiredSelect(makersTeamSchema, "소속을 선택해주세요."),
+  makersTeam: selectedValue(makersTeamSchema, "소속을 선택해주세요."),
   jobFamily: jobFamilySchema.nullable(),
   recruitTypeDetail: recruitTypeDetailSchema,
-  careerDetails: requiredSelect(careerDetailsSchema, "현재 신분을 선택해주세요."),
-  careerLevel: requiredSelect(careerLevelSchema, "경력을 선택해주세요."),
+  careerDetails: selectedValue(careerDetailsSchema, "현재 신분을 선택해주세요."),
+  careerLevel: selectedValue(careerLevelSchema, "경력을 선택해주세요."),
   activityStatus: activityStatusSchema,
   region: regionSchema.nullable(),
   mentoringAvailability: availabilitySchema.nullable(),
@@ -49,14 +48,11 @@ export const makersMemberFormSchema = z.object({
   memo: memoSchema,
 });
 
-export type MakersMemberFormValues = z.infer<typeof makersMemberFormSchema>;
+export type MakersMemberFormValues = z.input<typeof makersMemberFormSchema>;
 
 export const makersMemberCreateFormSchema = makersMemberFormSchema.extend({
-  makersTeam: selectedValue(makersTeamSchema, "소속을 선택해주세요."),
   jobFamily: selectedValue(jobFamilySchema, "포지션을 선택해주세요."),
   recruitTypeDetail: selectedValue(recruitTypeDetailSchema, "모집 단위를 선택해주세요."),
-  careerDetails: selectedValue(careerDetailsSchema, "현재 신분을 선택해주세요."),
-  careerLevel: selectedValue(careerLevelSchema, "경력을 선택해주세요."),
   activityStatus: selectedValue(activityStatusSchema, "활동 상태를 선택해주세요."),
 });
 
@@ -131,14 +127,16 @@ export function toMakersMemberFormValues(member: MakersMemberDetail): MakersMemb
   };
 }
 
-export function toEditMakersMemberRequest(values: MakersMemberFormValues): EditMakersMemberRequest {
+export function toEditMakersMemberRequest(
+  values: z.output<typeof makersMemberFormSchema>
+): EditMakersMemberRequest {
   return {
     name: values.name,
     phoneNumber: values.phoneNumber,
     email: values.email,
-    makersTeam: values.makersTeam ?? undefined,
-    careerDetails: values.careerDetails ?? undefined,
-    careerLevel: values.careerLevel ?? undefined,
+    makersTeam: values.makersTeam,
+    careerDetails: values.careerDetails,
+    careerLevel: values.careerLevel,
     activityStatus: values.activityStatus,
     region: values.region ?? undefined,
     mentoringAvailability: values.mentoringAvailability ?? undefined,
