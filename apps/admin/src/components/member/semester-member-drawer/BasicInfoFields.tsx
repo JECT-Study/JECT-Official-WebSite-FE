@@ -12,13 +12,12 @@ import {
   MAX_NAME_LENGTH,
 } from "@/components/member/member-fields/schemas";
 import { CAREER_DETAILS_LABELS, EXPERIENCE_PERIOD_LABELS, REGION_LABELS } from "@/constants/apply";
-import { JOB_FAMILY_LABELS } from "@/constants/jobFamily";
+import { JOB_FAMILIES, JOB_FAMILY_LABELS } from "@/constants/jobFamily";
 import {
   ACTIVITY_STATUS_LABELS,
   RECRUIT_TYPE_DETAIL_LABELS,
   RECRUIT_TYPE_DETAILS,
   SEMESTER_MEMBER_ACTIVITY_STATUSES,
-  SEMESTER_MEMBER_JOB_FAMILIES,
 } from "@/constants/member";
 import { toOptions } from "@/utils/toOptions";
 
@@ -26,7 +25,7 @@ import { InterestedDomainsField } from "./InterestedDomainsField";
 import type { SemesterMemberFormValues } from "./schemas";
 import { TeamField } from "./TeamField";
 
-const JOB_FAMILY_OPTIONS = toOptions(SEMESTER_MEMBER_JOB_FAMILIES, JOB_FAMILY_LABELS);
+const JOB_FAMILY_OPTIONS = toOptions(JOB_FAMILIES, JOB_FAMILY_LABELS);
 const RECRUIT_TYPE_DETAIL_OPTIONS = toOptions(RECRUIT_TYPE_DETAILS, RECRUIT_TYPE_DETAIL_LABELS);
 const CAREER_DETAILS_OPTIONS = toOptions(careerDetailsSchema.options, CAREER_DETAILS_LABELS);
 const ACTIVITY_STATUS_OPTIONS = toOptions(
