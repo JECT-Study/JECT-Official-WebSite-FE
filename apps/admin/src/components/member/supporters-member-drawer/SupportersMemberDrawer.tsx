@@ -23,7 +23,6 @@ import { useDelayedLoading } from "@/hooks/useDelayedLoading";
 
 import {
   createSupportersMemberFormSchema,
-  type SupportersMemberFormValues,
   toEditSupportersMemberRequest,
   toSupportersMemberFormValues,
 } from "./schemas";
@@ -56,7 +55,7 @@ export function SupportersMemberDrawer({
     () => data && zodResolver(createSupportersMemberFormSchema(data)),
     [data]
   );
-  const form = useForm<SupportersMemberFormValues>({
+  const form = useForm({
     resolver,
     values: data && toSupportersMemberFormValues(data),
     resetOptions: { keepDirtyValues: true },

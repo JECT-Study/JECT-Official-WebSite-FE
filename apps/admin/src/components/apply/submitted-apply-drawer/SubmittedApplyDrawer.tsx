@@ -22,12 +22,7 @@ import { useDelayedLoading } from "@/hooks/useDelayedLoading";
 
 import { AnswerFields } from "./AnswerFields";
 import { BasicInfoFields } from "./BasicInfoFields";
-import {
-  submittedApplyFormSchema,
-  type SubmittedApplyFormValues,
-  toEditApplyRequest,
-  toFormValues,
-} from "./schemas";
+import { submittedApplyFormSchema, toEditApplyRequest, toFormValues } from "./schemas";
 
 function isApplyDeletedError(error: unknown) {
   return hasErrorCode(error, "APPLY-1");
@@ -49,7 +44,7 @@ export function SubmittedApplyDrawer({
   const { data, error, refetch } = useQuery({ ...applyQueries.detail(applyId), enabled: open });
   const detailLoading = useDelayedLoading(open && !data && !error);
   const isDeleted = isApplyDeletedError(error);
-  const form = useForm<SubmittedApplyFormValues>({
+  const form = useForm({
     resolver: zodResolver(submittedApplyFormSchema),
     values: data && toFormValues(data),
     // 편집 중 재조회되어도 사용자가 수정한 값은 덮어쓰지 않는다.

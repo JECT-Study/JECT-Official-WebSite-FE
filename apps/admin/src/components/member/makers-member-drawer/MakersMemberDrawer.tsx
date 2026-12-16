@@ -24,7 +24,6 @@ import { useDelayedLoading } from "@/hooks/useDelayedLoading";
 import { MakersMemberFields } from "./MakersMemberFields";
 import {
   makersMemberFormSchema,
-  type MakersMemberFormValues,
   toEditMakersMemberRequest,
   toMakersMemberFormValues,
 } from "./schemas";
@@ -52,7 +51,7 @@ export function MakersMemberDrawer({
   });
   const detailLoading = useDelayedLoading(open && !data && !error);
   const isDeleted = isMemberDeletedError(error);
-  const form = useForm<MakersMemberFormValues>({
+  const form = useForm({
     resolver: zodResolver(makersMemberFormSchema),
     values: data && toMakersMemberFormValues(data),
     resetOptions: { keepDirtyValues: true },

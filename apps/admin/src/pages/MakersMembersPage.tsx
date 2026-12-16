@@ -24,7 +24,7 @@ export default function MakersMembersPage() {
 
   return (
     <>
-      <title>{PAGE_TITLE.makerMembers}</title>
+      <title>{PAGE_TITLE.makersMembers}</title>
       <MemberListSection
         query={query}
         deleteMembers={memberApi.deleteMakersMembers}

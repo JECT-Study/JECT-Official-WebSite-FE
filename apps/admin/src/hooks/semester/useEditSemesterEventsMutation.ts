@@ -42,10 +42,9 @@ async function editSemesterEvents({
 }
 
 async function invalidateSemesterEvents(semesterId: number) {
-  await Promise.all([
-    queryClient.invalidateQueries({ queryKey: semesterQueries.eventLists(semesterId) }),
-    queryClient.invalidateQueries({ queryKey: memberQueries.details() }),
-  ]);
+  const queryKeys = [semesterQueries.eventLists(semesterId), memberQueries.details()];
+  await Promise.all(queryKeys.map((queryKey) => queryClient.cancelQueries({ queryKey })));
+  await Promise.all(queryKeys.map((queryKey) => queryClient.invalidateQueries({ queryKey })));
 }
 
 export function useEditSemesterEventsMutation() {
