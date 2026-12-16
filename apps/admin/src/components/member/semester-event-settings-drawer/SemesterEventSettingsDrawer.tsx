@@ -93,27 +93,24 @@ export function SemesterEventSettingsDrawer({ open, onClose }: SemesterEventSett
   };
 
   const confirmDiscard = (dialogContent: DialogContent, onDiscard: () => void) => {
-    if (!isDirty) {
-      cancelEditing();
-      onDiscard();
-      return;
-    }
-    void showDialog(dialogContent, {
-      onPrimaryClick: () => {
-        cancelEditing();
-        onDiscard();
-      },
-    });
+    if (!isDirty) return onDiscard();
+    void showDialog(dialogContent, { onPrimaryClick: onDiscard });
   };
 
   const changeSemester = (value: string) => {
-    confirmDiscard(DIALOG_CONTENT.changeSemester, () => setSelectedSemesterId(Number(value)));
+    confirmDiscard(DIALOG_CONTENT.changeSemester, () => {
+      cancelEditing();
+      setSelectedSemesterId(Number(value));
+    });
   };
 
   const changeTab = (value: string) => {
     const nextTab = SEMESTER_EVENT_TABS.find(({ type }) => type === value);
     if (!nextTab) return;
-    confirmDiscard(DIALOG_CONTENT.changeSemesterEventType, () => setSelectedTab(nextTab));
+    confirmDiscard(DIALOG_CONTENT.changeSemesterEventType, () => {
+      cancelEditing();
+      setSelectedTab(nextTab);
+    });
   };
 
   const closeDrawer = () => {
@@ -141,6 +138,7 @@ export function SemesterEventSettingsDrawer({ open, onClose }: SemesterEventSett
       onOpenChange={(open) => {
         if (!open) closeDrawer();
       }}
+      onCloseComplete={cancelEditing}
       title="기수별 활동 정보 설정"
       headerAction={
         <IconButton

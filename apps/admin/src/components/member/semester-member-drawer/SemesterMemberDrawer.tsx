@@ -95,6 +95,7 @@ export function SemesterMemberDrawer({
       onOpenChange={(open) => {
         if (!open) drawer.closeDrawer();
       }}
+      onCloseComplete={drawer.resetEditing}
       title="일반 구성원"
       fallbackFocusRef={fallbackFocusRef}
       headerAction={

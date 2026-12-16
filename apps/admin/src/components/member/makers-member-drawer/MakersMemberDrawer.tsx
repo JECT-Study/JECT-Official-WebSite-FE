@@ -93,6 +93,7 @@ export function MakersMemberDrawer({
       onOpenChange={(open) => {
         if (!open) drawer.closeDrawer();
       }}
+      onCloseComplete={drawer.resetEditing}
       title="메이커스 팀"
       fallbackFocusRef={fallbackFocusRef}
       headerAction={
