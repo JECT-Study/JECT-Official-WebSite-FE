@@ -144,8 +144,7 @@ export function SupportersMemberDrawer({
         <DrawerFallback
           loading={detailLoading}
           error={error}
-          isDeleted={isDeleted}
-          deletedMessage={EMPTY_STATE_CONTENT.memberDeleted}
+          emptyMessage={isDeleted ? EMPTY_STATE_CONTENT.memberDeleted : undefined}
           loadFailedMessage={EMPTY_STATE_CONTENT.memberLoadFailed}
           onRetry={() => void refetch()}
         />

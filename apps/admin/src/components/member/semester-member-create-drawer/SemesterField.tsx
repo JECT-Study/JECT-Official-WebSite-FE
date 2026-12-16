@@ -15,14 +15,14 @@ export function SemesterField({ tooltip }: SemesterFieldProps) {
     field: { ref, name, value, onChange, onBlur },
     fieldState: { error },
   } = useController({ name: "semesterId", control });
-  const { data: semesters, isPending } = useQuery(semesterQueries.list());
+  const { data: semesters } = useQuery(semesterQueries.list());
   const options = (semesters ?? []).map((semester) => ({
     value: String(semester.id),
     label: semester.name,
   }));
 
   return (
-    <SelectField required disabled={isPending} status={error ? "error" : "default"}>
+    <SelectField required status={error ? "error" : "default"}>
       <SelectField.Label tooltip={tooltip}>기수</SelectField.Label>
       <SelectField.Input
         ref={ref}
