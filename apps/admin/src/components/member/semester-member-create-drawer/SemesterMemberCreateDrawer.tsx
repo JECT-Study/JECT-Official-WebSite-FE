@@ -1,3 +1,5 @@
+import type { RefObject } from "react";
+
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FormProvider, useForm } from "react-hook-form";
 
@@ -17,9 +19,14 @@ import { SemesterMemberCreateFields } from "./SemesterMemberCreateFields";
 interface SemesterMemberCreateDrawerProps {
   open: boolean;
   onClose: () => void;
+  fallbackFocusRef?: RefObject<HTMLElement | null>;
 }
 
-export function SemesterMemberCreateDrawer({ open, onClose }: SemesterMemberCreateDrawerProps) {
+export function SemesterMemberCreateDrawer({
+  open,
+  onClose,
+  fallbackFocusRef,
+}: SemesterMemberCreateDrawerProps) {
   const form = useForm({
     resolver: zodResolver(semesterMemberCreateFormSchema),
     defaultValues: SEMESTER_MEMBER_CREATE_DEFAULT_VALUES,
@@ -41,6 +48,7 @@ export function SemesterMemberCreateDrawer({ open, onClose }: SemesterMemberCrea
         if (!open) drawer.closeDrawer();
       }}
       onCloseComplete={drawer.resetForm}
+      fallbackFocusRef={fallbackFocusRef}
       title="일반 구성원"
       headerAction={
         <CreatingActions

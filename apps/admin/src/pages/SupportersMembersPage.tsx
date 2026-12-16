@@ -53,6 +53,7 @@ export default function SupportersMembersPage() {
       <SupportersMemberCreateDrawer
         open={isCreateDrawerOpen}
         onClose={() => setIsCreateDrawerOpen(false)}
+        fallbackFocusRef={listRef}
       />
     </>
   );

@@ -53,6 +53,7 @@ export default function MakersMembersPage() {
       <MakersMemberCreateDrawer
         open={isCreateDrawerOpen}
         onClose={() => setIsCreateDrawerOpen(false)}
+        fallbackFocusRef={listRef}
       />
     </>
   );

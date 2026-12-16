@@ -1,3 +1,5 @@
+import type { RefObject } from "react";
+
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FormProvider, useForm } from "react-hook-form";
 
@@ -16,9 +18,14 @@ import { useCreateMakersMemberMutation } from "@/hooks/member/useCreateMakersMem
 interface MakersMemberCreateDrawerProps {
   open: boolean;
   onClose: () => void;
+  fallbackFocusRef?: RefObject<HTMLElement | null>;
 }
 
-export function MakersMemberCreateDrawer({ open, onClose }: MakersMemberCreateDrawerProps) {
+export function MakersMemberCreateDrawer({
+  open,
+  onClose,
+  fallbackFocusRef,
+}: MakersMemberCreateDrawerProps) {
   const form = useForm({
     resolver: zodResolver(makersMemberCreateFormSchema),
     defaultValues: MAKERS_MEMBER_CREATE_DEFAULT_VALUES,
@@ -40,6 +47,7 @@ export function MakersMemberCreateDrawer({ open, onClose }: MakersMemberCreateDr
         if (!open) drawer.closeDrawer();
       }}
       onCloseComplete={drawer.resetForm}
+      fallbackFocusRef={fallbackFocusRef}
       title="메이커스 팀"
       headerAction={
         <CreatingActions

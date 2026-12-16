@@ -194,6 +194,7 @@ export default function MembersPage() {
       <SemesterMemberCreateDrawer
         open={isCreateDrawerOpen}
         onClose={() => setIsCreateDrawerOpen(false)}
+        fallbackFocusRef={listRef}
       />
       <SemesterEventSettingsDrawer
         open={isEventSettingsOpen}

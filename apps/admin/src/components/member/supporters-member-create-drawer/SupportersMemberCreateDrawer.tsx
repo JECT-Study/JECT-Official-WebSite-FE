@@ -1,3 +1,5 @@
+import type { RefObject } from "react";
+
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FormProvider, useForm } from "react-hook-form";
 
@@ -16,9 +18,14 @@ import { useCreateSupportersMemberMutation } from "@/hooks/member/useCreateSuppo
 interface SupportersMemberCreateDrawerProps {
   open: boolean;
   onClose: () => void;
+  fallbackFocusRef?: RefObject<HTMLElement | null>;
 }
 
-export function SupportersMemberCreateDrawer({ open, onClose }: SupportersMemberCreateDrawerProps) {
+export function SupportersMemberCreateDrawer({
+  open,
+  onClose,
+  fallbackFocusRef,
+}: SupportersMemberCreateDrawerProps) {
   const form = useForm({
     resolver: zodResolver(supportersMemberCreateFormSchema),
     defaultValues: SUPPORTERS_MEMBER_CREATE_DEFAULT_VALUES,
@@ -41,6 +48,7 @@ export function SupportersMemberCreateDrawer({ open, onClose }: SupportersMember
         if (!open) drawer.closeDrawer();
       }}
       onCloseComplete={drawer.resetForm}
+      fallbackFocusRef={fallbackFocusRef}
       title="운영 서포터즈"
       headerAction={
         <CreatingActions
