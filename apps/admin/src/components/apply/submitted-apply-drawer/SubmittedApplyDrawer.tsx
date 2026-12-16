@@ -136,8 +136,7 @@ export function SubmittedApplyDrawer({
         <DrawerFallback
           loading={detailLoading}
           error={error}
-          isDeleted={isDeleted}
-          deletedMessage={EMPTY_STATE_CONTENT.applyDeleted}
+          emptyMessage={isDeleted ? EMPTY_STATE_CONTENT.applyDeleted : undefined}
           loadFailedMessage={EMPTY_STATE_CONTENT.applyLoadFailed}
           onRetry={() => void refetch()}
         />
