@@ -112,6 +112,12 @@ export const memberApi = {
     });
   },
 
+  deleteSemesterMember: async (memberActivityId: number) => {
+    await httpClient.DELETE("/admin/members/semester/{memberActivityId}", {
+      params: { path: { memberActivityId } },
+    });
+  },
+
   getMakersMember: async (memberActivityId: number) => {
     const { data } = await httpClient.GET("/admin/members/makers/{memberActivityId}", {
       params: { path: { memberActivityId } },
@@ -158,12 +164,6 @@ export const memberApi = {
 
   deleteSupportersMember: async (memberActivityId: number) => {
     await httpClient.DELETE("/admin/members/supporters/{memberActivityId}", {
-      params: { path: { memberActivityId } },
-    });
-  },
-
-  deleteSemesterMember: async (memberActivityId: number) => {
-    await httpClient.DELETE("/admin/members/semester/{memberActivityId}", {
       params: { path: { memberActivityId } },
     });
   },
