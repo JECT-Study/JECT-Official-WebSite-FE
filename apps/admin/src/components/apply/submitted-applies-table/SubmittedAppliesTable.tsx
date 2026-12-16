@@ -67,7 +67,9 @@ const columns = columnHelper.columns([
   }),
 ]);
 
-const getApplyRowId = (apply: SubmittedApply) => String(apply.applyId);
+function getApplyRowId(apply: SubmittedApply) {
+  return String(apply.applyId);
+}
 
 interface SubmittedAppliesTableProps {
   applies: SubmittedApply[];

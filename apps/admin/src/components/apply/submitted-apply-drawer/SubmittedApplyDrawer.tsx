@@ -1,47 +1,35 @@
-import { type RefObject, useRef, useState } from "react";
+import type { RefObject } from "react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { hasErrorCode } from "@ject/api-client";
 import { showDialog } from "@ject/ui/dialog";
-import { EmptyState, Spinner } from "@jects/jds";
+import { DropdownMenu } from "@jects/jds";
 import { useQuery } from "@tanstack/react-query";
 import { FormProvider, useForm } from "react-hook-form";
 
 import { applyQueries } from "@/apis/apply/queries";
 import { Drawer } from "@/components/common/drawer/Drawer";
-import { LoadErrorState } from "@/components/common/load-error-state/LoadErrorState";
+import { DrawerFallback } from "@/components/common/drawer/DrawerFallback";
+import { EditingActions } from "@/components/common/drawer/EditingActions";
+import { MoreActionsMenu } from "@/components/common/drawer/MoreActionsMenu";
+import { useEditableDrawer } from "@/components/common/drawer/useEditableDrawer";
+import { ViewingActions } from "@/components/common/drawer/ViewingActions";
 import { DIALOG_CONTENT } from "@/constants/dialog";
 import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
 import { useDeleteApplyMutation } from "@/hooks/apply/useDeleteApplyMutation";
 import { useEditApplyMutation } from "@/hooks/apply/useEditApplyMutation";
 import { useDelayedLoading } from "@/hooks/useDelayedLoading";
-import { cn } from "@/utils/cn";
 
 import { AnswerFields } from "./AnswerFields";
 import { BasicInfoFields } from "./BasicInfoFields";
-import { EditingActions, ViewingActions } from "./HeaderActions";
-import {
-  submittedApplyFormSchema,
-  type SubmittedApplyFormValues,
-  toEditApplyRequest,
-  toFormValues,
-} from "./schemas";
+import { submittedApplyFormSchema, toEditApplyRequest, toFormValues } from "./schemas";
 
-interface FallbackStateProps {
-  error: Error | null;
-  onRetry: () => void;
-}
-
-function FallbackState({ error, onRetry }: FallbackStateProps) {
-  if (!error) return null;
-  if (hasErrorCode(error, "APPLY-1")) {
-    return <EmptyState {...EMPTY_STATE_CONTENT.applyDeleted} />;
-  }
-  return <LoadErrorState {...EMPTY_STATE_CONTENT.applyLoadFailed} onRetry={onRetry} />;
+function isApplyDeletedError(error: unknown) {
+  return hasErrorCode(error, "APPLY-1");
 }
 
 interface SubmittedApplyDrawerProps {
-  applyId: number | null;
+  applyId: number;
   open: boolean;
   onClose: () => void;
   fallbackFocusRef?: RefObject<HTMLElement | null>;
@@ -53,11 +41,10 @@ export function SubmittedApplyDrawer({
   onClose,
   fallbackFocusRef,
 }: SubmittedApplyDrawerProps) {
-  const [isEditing, setIsEditing] = useState(false);
   const { data, error, refetch } = useQuery({ ...applyQueries.detail(applyId), enabled: open });
   const detailLoading = useDelayedLoading(open && !data && !error);
-  const isDeleted = hasErrorCode(error, "APPLY-1");
-  const form = useForm<SubmittedApplyFormValues>({
+  const isDeleted = isApplyDeletedError(error);
+  const form = useForm({
     resolver: zodResolver(submittedApplyFormSchema),
     values: data && toFormValues(data),
     // 편집 중 재조회되어도 사용자가 수정한 값은 덮어쓰지 않는다.
@@ -66,57 +53,28 @@ export function SubmittedApplyDrawer({
   });
   const { mutateAsync: editApply, isPending: isSaving } = useEditApplyMutation();
   const { mutateAsync: deleteApply, isPending: isDeleting } = useDeleteApplyMutation();
-  const { isDirty } = form.formState;
-  // 확인 후 편집 모드가 끝나면 다이얼로그를 연 버튼이 사라지므로 편집 버튼으로 포커스를 돌려준다.
-  const editButtonRef = useRef<HTMLButtonElement>(null);
+  const isViewingActionsDisabled = !data || detailLoading.isLoading || isDeleted || isDeleting;
 
-  const cancelEditing = () => {
-    form.reset(undefined, { keepDirtyValues: false });
-    setIsEditing(false);
-  };
-
-  const openSaveDialog = (values: SubmittedApplyFormValues) => {
-    if (applyId === null) return;
-    void showDialog(DIALOG_CONTENT.saveApply, {
-      onPrimaryClick: () =>
-        editApply(
-          { applyId, body: toEditApplyRequest(values) },
-          {
-            onSuccess: () => {
-              form.reset(values, { keepDirtyValues: false });
-              setIsEditing(false);
-              onClose();
-            },
-            onError: (error) => {
-              if (!hasErrorCode(error, "APPLY-1")) return;
-              cancelEditing();
-              onClose();
-            },
-          }
-        ),
-      fallbackFocusRef: editButtonRef,
-    });
-  };
+  const drawer = useEditableDrawer({
+    form,
+    saveDialogContent: DIALOG_CONTENT.saveApply,
+    discardDialogContent: DIALOG_CONTENT.discardApplyChanges,
+    isSaving,
+    onSave: (values) => editApply({ applyId, body: toEditApplyRequest(values) }),
+    onClose,
+    isDeletedError: isApplyDeletedError,
+  });
 
   const openDeleteDialog = () => {
-    if (applyId === null) return;
     void showDialog(DIALOG_CONTENT.deleteApply, {
       onPrimaryClick: () =>
         deleteApply(applyId, {
           onSuccess: onClose,
           onError: (error) => {
-            if (hasErrorCode(error, "APPLY-1")) onClose();
+            if (isApplyDeletedError(error)) onClose();
           },
         }),
-      fallbackFocusRef: editButtonRef,
-    });
-  };
-
-  const confirmCancel = (onDiscard: () => void) => {
-    if (!isDirty) return onDiscard();
-    void showDialog(DIALOG_CONTENT.discardApplyChanges, {
-      onSecondaryClick: onDiscard,
-      fallbackFocusRef: editButtonRef,
+      fallbackFocusRef: drawer.editButtonRef,
     });
   };
 
@@ -124,28 +82,39 @@ export function SubmittedApplyDrawer({
     <Drawer
       open={open}
       onOpenChange={(open) => {
-        if (open || isSaving) return;
-        confirmCancel(() => {
-          cancelEditing();
-          onClose();
-        });
+        if (!open) drawer.closeDrawer();
       }}
+      onCloseComplete={drawer.resetEditing}
       title="지원서 정보"
       fallbackFocusRef={fallbackFocusRef}
       headerAction={
-        isEditing ? (
+        drawer.isEditing ? (
           <EditingActions
             disabled={isSaving}
-            onCancel={() => confirmCancel(cancelEditing)}
-            onSave={() => void form.handleSubmit(openSaveDialog)()}
+            onCancel={drawer.cancelEditing}
+            onSave={drawer.saveEditing}
           />
         ) : (
           <ViewingActions
-            disabled={!data || detailLoading.isLoading || isDeleted || isDeleting}
-            editButtonRef={editButtonRef}
-            onEdit={() => setIsEditing(true)}
-            onDelete={openDeleteDialog}
-          />
+            disabled={isViewingActionsDisabled}
+            editButtonRef={drawer.editButtonRef}
+            onEdit={drawer.startEditing}
+          >
+            <MoreActionsMenu disabled={isViewingActionsDisabled}>
+              <DropdownMenu.Button prefixIcon="clock-3" prefixIconVisible>
+                변경 이력
+              </DropdownMenu.Button>
+              <DropdownMenu.Button
+                prefixIcon="trash"
+                prefixIconVisible
+                // JDS 메뉴 항목에 색상을 지정할 수 있는 옵션이 없으므로 아이콘과 레이블에 직접 지정한다.
+                className="*:text-feedback-destructive-neutral"
+                onSelect={openDeleteDialog}
+              >
+                삭제
+              </DropdownMenu.Button>
+            </MoreActionsMenu>
+          </ViewingActions>
         )
       }
     >
@@ -154,23 +123,23 @@ export function SubmittedApplyDrawer({
         <FormProvider {...form}>
           <form>
             <fieldset disabled={isSaving} className="min-w-0">
-              <BasicInfoFields isEditing={isEditing} waitlistNumber={data.waitlistNumber} />
+              <BasicInfoFields isEditing={drawer.isEditing} waitlistNumber={data.waitlistNumber} />
               <AnswerFields
-                isEditing={isEditing}
+                isEditing={drawer.isEditing}
                 answers={data.answers}
                 portfolios={data.portfolios}
               />
             </fieldset>
           </form>
         </FormProvider>
-      ) : detailLoading.isLoading ? (
-        <div className="flex h-full items-center justify-center">
-          <Spinner size="xl" className={cn(!detailLoading.isVisible && "invisible")} />
-        </div>
       ) : (
-        <div className="px-margin-lg pt-24 tablet:pt-32">
-          <FallbackState error={error} onRetry={() => void refetch()} />
-        </div>
+        <DrawerFallback
+          loading={detailLoading}
+          error={error}
+          emptyMessage={isDeleted ? EMPTY_STATE_CONTENT.applyDeleted : undefined}
+          loadFailedMessage={EMPTY_STATE_CONTENT.applyLoadFailed}
+          onRetry={() => void refetch()}
+        />
       )}
     </Drawer>
   );

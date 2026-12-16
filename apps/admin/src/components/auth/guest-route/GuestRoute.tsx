@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 
+import { useQuery } from "@tanstack/react-query";
 import { Navigate, useSearchParams } from "react-router-dom";
 
+import { authQueries } from "@/apis/auth/queries";
 import { ROUTES, routeTo } from "@/constants/routes";
-import { useAuthStore } from "@/stores/authStore";
 
 interface GuestRouteProps {
   children: ReactNode;
@@ -22,10 +23,11 @@ function getRedirectPath(redirect: string | null) {
 }
 
 export function GuestRoute({ children }: GuestRouteProps) {
-  const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
+  const { data, isPending } = useQuery(authQueries.info());
   const [searchParams] = useSearchParams();
 
-  if (isLoggedIn) return <Navigate to={getRedirectPath(searchParams.get("redirect"))} replace />;
+  if (isPending) return null;
+  if (data) return <Navigate to={getRedirectPath(searchParams.get("redirect"))} replace />;
 
   return children;
 }

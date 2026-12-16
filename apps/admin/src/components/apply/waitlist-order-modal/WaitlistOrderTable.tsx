@@ -22,7 +22,9 @@ const columns = columnHelper.columns([
   }),
 ]);
 
-const getOrderRowId = (order: WaitlistOrder) => String(order.applyId);
+function getOrderRowId(order: WaitlistOrder) {
+  return String(order.applyId);
+}
 
 interface WaitlistOrderTableProps {
   className?: string;

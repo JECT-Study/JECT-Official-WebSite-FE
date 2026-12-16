@@ -63,6 +63,105 @@ export const TOAST_CONTENT = {
     title: "지원서 목록을 불러오지 못했어요",
     description: RETRY_DESCRIPTION,
   },
+  membersDeleted: {
+    variant: "positive",
+    title: "선택한 항목을 삭제했어요",
+  },
+  membersAlreadyDeleted: {
+    variant: "basic",
+    title: "이미 삭제된 구성원이에요",
+  },
+  deleteMembersFailed: {
+    variant: "destructive",
+    title: "구성원을 삭제하지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
+  semesterMemberCreated: {
+    variant: "positive",
+    title: "일반 구성원을 추가했어요",
+  },
+  makersMemberCreated: {
+    variant: "positive",
+    title: "메이커스 팀 구성원을 추가했어요",
+  },
+  supportersMemberCreated: {
+    variant: "positive",
+    title: "운영 서포터즈 구성원을 추가했어요",
+  },
+  createMemberFailed: {
+    variant: "destructive",
+    title: "구성원을 추가하지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
+  semesterActivityAlreadyExists: {
+    variant: "destructive",
+    title: "이미 선택한 기수에 등록된 구성원이에요",
+  },
+  memberEdited: {
+    variant: "positive",
+    title: "변경사항을 저장했어요",
+  },
+  editMemberFailed: {
+    variant: "destructive",
+    title: "구성원 정보를 저장하지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
+  memberEmailDuplicated: {
+    variant: "destructive",
+    title: "이미 사용 중인 이메일이에요",
+  },
+  eventParticipationEdited: {
+    variant: "positive",
+    title: "변경사항을 저장했어요",
+  },
+  eventParticipationOutdated: {
+    variant: "destructive",
+    title: "행사 목록이 변경되었어요",
+    description: "참여 여부를 다시 선택해주세요.",
+  },
+  editEventParticipationFailed: {
+    variant: "destructive",
+    title: "참여 여부를 저장하지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
+  loadSemesterEventsFailed: {
+    variant: "destructive",
+    title: "행사 목록을 불러오지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
+  semesterEventsEdited: {
+    variant: "positive",
+    title: "변경사항을 저장했어요",
+  },
+  semesterEventsOutdated: {
+    variant: "destructive",
+    title: "행사 목록이 변경되었어요",
+    description: "목록을 다시 편집해주세요.",
+  },
+  editSemesterEventsFailed: {
+    variant: "destructive",
+    title: "행사 목록을 저장하지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
+  makersActivityAlreadyActive: {
+    variant: "destructive",
+    title: "이미 활동 중인 메이커스 팀 활동이 있어요",
+    description: "기존 활동을 종료한 뒤 다시 시도해주세요.",
+  },
+  supportersActivityAlreadyActive: {
+    variant: "destructive",
+    title: "이미 활동 중인 운영 서포터즈 활동이 있어요",
+    description: "기존 활동을 종료한 뒤 다시 시도해주세요.",
+  },
+  memberDeleted: {
+    variant: "positive",
+    title: "구성원을 삭제했어요",
+  },
+  loadMembersFailed: {
+    variant: "destructive",
+    title: "구성원 목록을 불러오지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
   appliesDeleted: (count: number) => ({
     variant: "positive",
     title: `${count}개를 삭제했어요`,

@@ -3,12 +3,13 @@ import { useMemo, useRef, useState } from "react";
 import { hasErrorCode } from "@ject/api-client";
 import { showDialog } from "@ject/ui/dialog";
 import { BlockButton, ContentBadge, EmptyState, type ThemeVariant } from "@jects/jds";
-import { keepPreviousData, useInfiniteQuery, useIsMutating } from "@tanstack/react-query";
+import { keepPreviousData, useInfiniteQuery, useIsMutating, useQuery } from "@tanstack/react-query";
 import type { RowSelectionState } from "@tanstack/react-table";
 
 import type { AccountListParams } from "@/apis/account/api";
 import { accountMutationKeys, accountQueries } from "@/apis/account/queries";
 import type { Account } from "@/apis/account/schemas";
+import { authQueries } from "@/apis/auth/queries";
 import {
   createDataTableColumnHelper,
   DataTable,
@@ -42,21 +43,18 @@ import { PAGE_TITLE } from "@/constants/pageTitle";
 import { TOAST_CONTENT } from "@/constants/toast";
 import { useDeactivateAccountsMutation } from "@/hooks/account/useDeactivateAccountsMutation";
 import { useDelayedLoading } from "@/hooks/useDelayedLoading";
-import { useAuthStore } from "@/stores/authStore";
+import { toOptions } from "@/utils/toOptions";
 
 const ACCOUNT_FILTER_FIELDS = [
   {
     id: "role",
     label: "계정 유형",
-    options: ACCOUNT_ROLES.map((role) => ({ value: role, label: ACCOUNT_ROLE_LABELS[role] })),
+    options: toOptions(ACCOUNT_ROLES, ACCOUNT_ROLE_LABELS),
   },
   {
     id: "status",
     label: "상태",
-    options: ACCOUNT_STATUSES.map((status) => ({
-      value: status,
-      label: ACCOUNT_STATUS_LABELS[status],
-    })),
+    options: toOptions(ACCOUNT_STATUSES, ACCOUNT_STATUS_LABELS),
   },
 ] as const satisfies readonly FilterField[];
 
@@ -113,10 +111,15 @@ const accountColumns = columnHelper.columns([
   }),
 ]);
 
-const getAccountRowId = (account: Account) => String(account.id);
+function getAccountRowId(account: Account) {
+  return String(account.id);
+}
 
 export default function AccountsPage() {
-  const isAdmin = useAuthStore((state) => state.isAdmin);
+  const { data: isAdmin = false } = useQuery({
+    ...authQueries.info(),
+    select: (authInfo) => authInfo.isAdmin,
+  });
   const [filterValues, setFilterValues] = useFilterSearchParams(ACCOUNT_FILTER_FIELDS);
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
   const {

@@ -9,11 +9,10 @@ import type { OnChangeFn, RowSelectionState } from "@tanstack/react-table";
 import { useParams } from "react-router-dom";
 
 import { applyMutationKeys, applyQueries } from "@/apis/apply/queries";
-import type { DraftApply } from "@/apis/apply/schemas";
+import { careerDetailsSchema, type DraftApply } from "@/apis/apply/schemas";
 import { DraftAppliesTable } from "@/components/apply/draft-applies-table/DraftAppliesTable";
 import { deselectRows } from "@/components/common/data-table";
 import { Filter } from "@/components/common/filter/Filter";
-import { toFilterOptions } from "@/components/common/filter/toFilterOptions";
 import type { FilterField, FilterValues } from "@/components/common/filter/types";
 import { useFilterSearchParams } from "@/components/common/filter/useFilterSearchParams";
 import { ListToolbar } from "@/components/common/list-toolbar/ListToolbar";
@@ -32,11 +31,16 @@ import { type DelayedLoading, useDelayedLoading } from "@/hooks/useDelayedLoadin
 import NotFoundPage from "@/pages/NotFoundPage";
 import { cn } from "@/utils/cn";
 import { parseIdParam } from "@/utils/parseIdParam";
+import { toOptions } from "@/utils/toOptions";
 
 const PAGE_SIZE = 30;
 
 const FILTER_FIELDS = [
-  { id: "careerDetails", label: "지원자 신분", options: toFilterOptions(CAREER_DETAILS_LABELS) },
+  {
+    id: "careerDetails",
+    label: "지원자 신분",
+    options: toOptions(careerDetailsSchema.options, CAREER_DETAILS_LABELS),
+  },
 ] as const satisfies readonly FilterField[];
 
 // 칩만 추가하고 고르지 않은 필터는 조건에서 빼야 같은 쿼리 키로 유지된다.

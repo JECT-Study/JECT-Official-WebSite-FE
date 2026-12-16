@@ -22,8 +22,8 @@ export const NAVIGATION_SECTIONS: NavigationSection[] = [
     name: "구성원 관리",
     links: [
       { label: "일반 구성원", href: ROUTES.members },
-      { label: "메이커스 팀", href: ROUTES.makerMembers },
-      { label: "운영 서포터즈", href: ROUTES.supporterMembers },
+      { label: "메이커스 팀", href: ROUTES.makersMembers },
+      { label: "운영 서포터즈", href: ROUTES.supportersMembers },
     ],
   },
   {

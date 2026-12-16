@@ -51,7 +51,9 @@ const SKELETON_CARD_COUNT = 4;
 
 const SEARCH_PARAM = { tab: "tab", jobFamily: "jobFamily" } as const;
 
-const toParam = (value: string) => value.toLowerCase();
+function toParam(value: string) {
+  return value.toLowerCase();
+}
 
 type RecruitApplyStatus = Extract<
   ApplyManagementRecruitsQuery["status"],

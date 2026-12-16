@@ -3,7 +3,8 @@ import { BlockButton, MultiSelect } from "@jects/jds";
 import { Popover } from "radix-ui";
 
 import type { JobFamily } from "@/apis/schemas";
-import { JOB_FAMILY_BADGES } from "@/constants/jobFamily";
+import { JOB_FAMILY_LABELS } from "@/constants/jobFamily";
+import { toOptions } from "@/utils/toOptions";
 
 interface JobFamilyFilterButtonProps {
   jobFamilies: readonly JobFamily[];
@@ -31,10 +32,7 @@ export function JobFamilyFilterButton({
             width={width}
             maxHeight="var(--radix-popover-content-available-height)"
             variant="control"
-            options={jobFamilies.map((jobFamily) => ({
-              value: jobFamily,
-              label: JOB_FAMILY_BADGES[jobFamily].label,
-            }))}
+            options={toOptions(jobFamilies, JOB_FAMILY_LABELS)}
             value={value}
             onChange={(selected) =>
               onChange(jobFamilies.filter((jobFamily) => selected.includes(jobFamily)))

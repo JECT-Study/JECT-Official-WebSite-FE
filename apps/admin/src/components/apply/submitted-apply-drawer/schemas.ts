@@ -45,42 +45,46 @@ export const submittedApplyFormSchema = z.object({
 
 export type SubmittedApplyFormValues = z.infer<typeof submittedApplyFormSchema>;
 
-export const toFormValues = (apply: ApplyDetail): SubmittedApplyFormValues => ({
-  jobFamily: apply.jobFamily,
-  recruitType: apply.recruitType,
-  name: apply.name,
-  phoneNumber: apply.phoneNumber,
-  email: apply.email,
-  careerDetails: apply.careerDetails,
-  region: apply.region,
-  experiencePeriod: apply.experiencePeriod,
-  interestedDomains: apply.interestedDomains,
-  selectionResult: apply.selectionResult,
-  note: apply.note,
-  answers: apply.answers.map(({ questionId, answer }) => ({ questionId, answer: answer ?? "" })),
-  deletePortfolioIds: [],
-});
+export function toFormValues(apply: ApplyDetail): SubmittedApplyFormValues {
+  return {
+    jobFamily: apply.jobFamily,
+    recruitType: apply.recruitType,
+    name: apply.name,
+    phoneNumber: apply.phoneNumber,
+    email: apply.email,
+    careerDetails: apply.careerDetails,
+    region: apply.region,
+    experiencePeriod: apply.experiencePeriod,
+    interestedDomains: apply.interestedDomains,
+    selectionResult: apply.selectionResult,
+    note: apply.note,
+    answers: apply.answers.map(({ questionId, answer }) => ({ questionId, answer: answer ?? "" })),
+    deletePortfolioIds: [],
+  };
+}
 
-export const toEditApplyRequest = ({
+export function toEditApplyRequest({
   region,
   experiencePeriod,
   answers,
   ...values
-}: SubmittedApplyFormValues): EditApplyRequest => ({
-  name: values.name,
-  phoneNumber: values.phoneNumber,
-  email: values.email,
-  careerDetails: values.careerDetails,
-  region: region ?? undefined,
-  experiencePeriod: experiencePeriod ?? undefined,
-  interestedDomains: values.interestedDomains,
-  selectionResult: values.selectionResult,
-  note: values.note,
-  deletePortfolioIds: values.deletePortfolioIds,
-  // 답하지 않은 질문은 빈 문자열로 저장하지 않도록 요청에서 뺀다.
-  answers: Object.fromEntries(
-    answers
-      .filter(({ answer }) => answer !== "")
-      .map(({ questionId, answer }) => [questionId, answer])
-  ),
-});
+}: SubmittedApplyFormValues): EditApplyRequest {
+  return {
+    name: values.name,
+    phoneNumber: values.phoneNumber,
+    email: values.email,
+    careerDetails: values.careerDetails,
+    region: region ?? undefined,
+    experiencePeriod: experiencePeriod ?? undefined,
+    interestedDomains: values.interestedDomains,
+    selectionResult: values.selectionResult,
+    note: values.note,
+    deletePortfolioIds: values.deletePortfolioIds,
+    // 답하지 않은 질문은 빈 문자열로 저장하지 않도록 요청에서 뺀다.
+    answers: Object.fromEntries(
+      answers
+        .filter(({ answer }) => answer !== "")
+        .map(({ questionId, answer }) => [questionId, answer])
+    ),
+  };
+}
