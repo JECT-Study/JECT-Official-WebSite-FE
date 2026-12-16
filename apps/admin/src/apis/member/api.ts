@@ -25,6 +25,18 @@ export type SupportersMembersParams = NonNullable<
   operations["getAdminMemberSupportersList"]["parameters"]["query"]
 >;
 
+export type CreateSemesterMemberRequest = NonNullable<
+  operations["createAdminMemberSemester"]["requestBody"]
+>["content"]["application/json"];
+
+export type CreateMakersMemberRequest = NonNullable<
+  operations["createAdminMemberMakers"]["requestBody"]
+>["content"]["application/json"];
+
+export type CreateSupportersMemberRequest = NonNullable<
+  operations["createAdminMemberSupporters"]["requestBody"]
+>["content"]["application/json"];
+
 export type EditSemesterMemberRequest = NonNullable<
   operations["editAdminMemberSemester"]["requestBody"]
 >["content"]["application/json"];
@@ -82,6 +94,10 @@ export const memberApi = {
     return semesterMemberDetailSchema.parse(data);
   },
 
+  createSemesterMember: async (body: CreateSemesterMemberRequest) => {
+    await httpClient.POST("/admin/members/semester", { body });
+  },
+
   editSemesterMember: async (memberActivityId: number, body: EditSemesterMemberRequest) => {
     await httpClient.PATCH("/admin/members/semester/{memberActivityId}", {
       params: { path: { memberActivityId } },
@@ -104,6 +120,10 @@ export const memberApi = {
     return makersMemberDetailSchema.parse(data);
   },
 
+  createMakersMember: async (body: CreateMakersMemberRequest) => {
+    await httpClient.POST("/admin/members/makers", { body });
+  },
+
   editMakersMember: async (memberActivityId: number, body: EditMakersMemberRequest) => {
     await httpClient.PATCH("/admin/members/makers/{memberActivityId}", {
       params: { path: { memberActivityId } },
@@ -123,6 +143,10 @@ export const memberApi = {
     });
 
     return supportersMemberDetailSchema.parse(data);
+  },
+
+  createSupportersMember: async (body: CreateSupportersMemberRequest) => {
+    await httpClient.POST("/admin/members/supporters", { body });
   },
 
   editSupportersMember: async (memberActivityId: number, body: EditSupportersMemberRequest) => {

@@ -20,7 +20,8 @@ interface MemberSelectFieldProps<
   label: string;
   placeholder: string;
   options: MemberSelectOption<Extract<PathValue<TValues, TName>, string>>[];
-  readonly: boolean;
+  tooltip?: string;
+  readonly?: boolean;
   required?: boolean;
 }
 
@@ -33,7 +34,8 @@ export function MemberSelectField<
   label,
   placeholder,
   options,
-  readonly,
+  tooltip,
+  readonly = false,
   required,
 }: MemberSelectFieldProps<TValues, TName>) {
   const {
@@ -43,7 +45,7 @@ export function MemberSelectField<
 
   return (
     <SelectField readonly={readonly} required={required} status={error ? "error" : "default"}>
-      <SelectField.Label>{label}</SelectField.Label>
+      <SelectField.Label tooltip={tooltip}>{label}</SelectField.Label>
       <SelectField.Input
         ref={ref}
         name={name}

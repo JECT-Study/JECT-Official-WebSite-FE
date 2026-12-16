@@ -1,26 +1,36 @@
 import { MultiSelectField } from "@jects/jds";
-import { useController, useFormContext } from "react-hook-form";
+import {
+  type Control,
+  type FieldPathByValue,
+  type FieldValues,
+  useController,
+} from "react-hook-form";
 
 import { INTERESTED_DOMAIN_LABELS } from "@/constants/apply";
 import { toOptions } from "@/utils/toOptions";
 
-import { MAX_INTERESTED_DOMAINS, type SemesterMemberFormValues } from "./schemas";
+import { MAX_INTERESTED_DOMAINS } from "./schemas";
 
 const INTERESTED_DOMAIN_OPTIONS = toOptions(
   Object.keys(INTERESTED_DOMAIN_LABELS),
   INTERESTED_DOMAIN_LABELS
 );
 
-interface InterestedDomainsFieldProps {
-  readonly: boolean;
+interface InterestedDomainsFieldProps<TValues extends FieldValues> {
+  control: Control<TValues>;
+  name: FieldPathByValue<TValues, string[]>;
+  readonly?: boolean;
 }
 
-export function InterestedDomainsField({ readonly }: InterestedDomainsFieldProps) {
-  const { control } = useFormContext<SemesterMemberFormValues>();
+export function InterestedDomainsField<TValues extends FieldValues>({
+  control,
+  name,
+  readonly = false,
+}: InterestedDomainsFieldProps<TValues>) {
   const {
-    field: { ref, name, value, onChange, onBlur },
+    field: { ref, value, onChange, onBlur },
     fieldState: { error },
-  } = useController({ name: "interestedDomains", control });
+  } = useController({ name, control });
 
   return (
     <MultiSelectField readonly={readonly} status={error ? "error" : "default"}>

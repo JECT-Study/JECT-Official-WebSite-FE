@@ -139,8 +139,14 @@ export function BasicInfoFields({ isEditing, semesterId, team }: BasicInfoFields
           options={EXPERIENCE_PERIOD_OPTIONS}
           readonly={!isEditing}
         />
-        <InterestedDomainsField readonly={!isEditing} />
-        <TeamField semesterId={semesterId} team={team} readonly={!isEditing} />
+        <InterestedDomainsField control={control} name="interestedDomains" readonly={!isEditing} />
+        <TeamField
+          control={control}
+          name="teamId"
+          semesterId={semesterId}
+          team={team}
+          readonly={!isEditing}
+        />
         <MemberTextField
           control={control}
           name="activityCertNumber"

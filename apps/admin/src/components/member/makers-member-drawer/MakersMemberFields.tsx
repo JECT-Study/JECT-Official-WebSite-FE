@@ -18,7 +18,9 @@ import {
   AVAILABILITIES,
   AVAILABILITY_LABELS,
   CAREER_LEVEL_LABELS,
+  FIXED_MEMBER_FIELD_TOOLTIP,
   MAKERS_MEMBER_ACTIVITY_STATUSES,
+  MAKERS_MEMBER_JOB_FAMILIES,
   MAKERS_TEAM_NAMES,
   MAKERS_TEAMS,
   RECRUIT_TYPE_DETAIL_LABELS,
@@ -35,6 +37,7 @@ import {
 
 const MAKERS_TEAM_OPTIONS = toOptions(MAKERS_TEAMS, MAKERS_TEAM_NAMES);
 const JOB_FAMILY_OPTIONS = toOptions(JOB_FAMILIES, JOB_FAMILY_LABELS);
+const CREATE_JOB_FAMILY_OPTIONS = toOptions(MAKERS_MEMBER_JOB_FAMILIES, JOB_FAMILY_LABELS);
 const RECRUIT_TYPE_DETAIL_OPTIONS = toOptions(RECRUIT_TYPE_DETAILS, RECRUIT_TYPE_DETAIL_LABELS);
 const CAREER_DETAILS_OPTIONS = toOptions(careerDetailsSchema.options, CAREER_DETAILS_LABELS);
 const CAREER_LEVEL_OPTIONS = toOptions(careerLevelSchema.options, CAREER_LEVEL_LABELS);
@@ -44,9 +47,10 @@ const AVAILABILITY_OPTIONS = toOptions(AVAILABILITIES, AVAILABILITY_LABELS);
 
 interface MakersMemberFieldsProps {
   isEditing: boolean;
+  isCreating?: boolean;
 }
 
-export function MakersMemberFields({ isEditing }: MakersMemberFieldsProps) {
+export function MakersMemberFields({ isEditing, isCreating = false }: MakersMemberFieldsProps) {
   const { control } = useFormContext<MakersMemberFormValues>();
 
   return (
@@ -94,8 +98,9 @@ export function MakersMemberFields({ isEditing }: MakersMemberFieldsProps) {
           name="jobFamily"
           label="포지션"
           placeholder="포지션을 선택해주세요"
-          options={JOB_FAMILY_OPTIONS}
-          readonly
+          options={isCreating ? CREATE_JOB_FAMILY_OPTIONS : JOB_FAMILY_OPTIONS}
+          tooltip={isCreating ? FIXED_MEMBER_FIELD_TOOLTIP : undefined}
+          readonly={!isCreating}
           required
         />
         <MemberSelectField
@@ -104,7 +109,8 @@ export function MakersMemberFields({ isEditing }: MakersMemberFieldsProps) {
           label="모집 단위"
           placeholder="모집 단위를 선택해주세요"
           options={RECRUIT_TYPE_DETAIL_OPTIONS}
-          readonly
+          tooltip={isCreating ? FIXED_MEMBER_FIELD_TOOLTIP : undefined}
+          readonly={!isCreating}
           required
         />
         <MemberSelectField
