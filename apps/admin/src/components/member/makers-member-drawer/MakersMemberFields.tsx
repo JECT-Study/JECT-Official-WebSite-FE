@@ -12,7 +12,7 @@ import {
   MAX_NAME_LENGTH,
 } from "@/components/member/member-fields/schemas";
 import { CAREER_DETAILS_LABELS, REGION_LABELS } from "@/constants/apply";
-import { JOB_FAMILY_LABELS } from "@/constants/jobFamily";
+import { JOB_FAMILIES, JOB_FAMILY_LABELS } from "@/constants/jobFamily";
 import {
   ACTIVITY_STATUS_LABELS,
   AVAILABILITIES,
@@ -36,7 +36,8 @@ import {
 } from "./schemas";
 
 const MAKERS_TEAM_OPTIONS = toOptions(MAKERS_TEAMS, MAKERS_TEAM_NAMES);
-const JOB_FAMILY_OPTIONS = toOptions(MAKERS_MEMBER_JOB_FAMILIES, JOB_FAMILY_LABELS);
+const JOB_FAMILY_OPTIONS = toOptions(JOB_FAMILIES, JOB_FAMILY_LABELS);
+const CREATE_JOB_FAMILY_OPTIONS = toOptions(MAKERS_MEMBER_JOB_FAMILIES, JOB_FAMILY_LABELS);
 const RECRUIT_TYPE_DETAIL_OPTIONS = toOptions(RECRUIT_TYPE_DETAILS, RECRUIT_TYPE_DETAIL_LABELS);
 const CAREER_DETAILS_OPTIONS = toOptions(careerDetailsSchema.options, CAREER_DETAILS_LABELS);
 const CAREER_LEVEL_OPTIONS = toOptions(careerLevelSchema.options, CAREER_LEVEL_LABELS);
@@ -97,7 +98,7 @@ export function MakersMemberFields({ isEditing, isCreating = false }: MakersMemb
           name="jobFamily"
           label="포지션"
           placeholder="포지션을 선택해주세요"
-          options={JOB_FAMILY_OPTIONS}
+          options={isCreating ? CREATE_JOB_FAMILY_OPTIONS : JOB_FAMILY_OPTIONS}
           tooltip={isCreating ? FIXED_MEMBER_FIELD_TOOLTIP : undefined}
           readonly={!isCreating}
           required

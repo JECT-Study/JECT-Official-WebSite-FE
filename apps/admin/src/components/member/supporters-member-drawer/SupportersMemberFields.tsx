@@ -11,7 +11,7 @@ import {
   MAX_MEMO_LENGTH,
   MAX_NAME_LENGTH,
 } from "@/components/member/member-fields/schemas";
-import { JOB_FAMILY_LABELS } from "@/constants/jobFamily";
+import { JOB_FAMILIES, JOB_FAMILY_LABELS } from "@/constants/jobFamily";
 import {
   ACTIVITY_STATUS_LABELS,
   FIXED_MEMBER_FIELD_TOOLTIP,
@@ -24,7 +24,8 @@ import { toOptions } from "@/utils/toOptions";
 
 import type { SupportersMemberFormValues } from "./schemas";
 
-const JOB_FAMILY_OPTIONS = toOptions(SUPPORTERS_MEMBER_JOB_FAMILIES, JOB_FAMILY_LABELS);
+const JOB_FAMILY_OPTIONS = toOptions(JOB_FAMILIES, JOB_FAMILY_LABELS);
+const CREATE_JOB_FAMILY_OPTIONS = toOptions(SUPPORTERS_MEMBER_JOB_FAMILIES, JOB_FAMILY_LABELS);
 const RECRUIT_TYPE_DETAIL_OPTIONS = toOptions(RECRUIT_TYPE_DETAILS, RECRUIT_TYPE_DETAIL_LABELS);
 const ACTIVITY_STATUS_OPTIONS = toOptions(
   SUPPORTERS_MEMBER_ACTIVITY_STATUSES,
@@ -83,7 +84,7 @@ export function SupportersMemberFields({
           name="jobFamily"
           label="포지션"
           placeholder="포지션을 선택해주세요"
-          options={JOB_FAMILY_OPTIONS}
+          options={isCreating ? CREATE_JOB_FAMILY_OPTIONS : JOB_FAMILY_OPTIONS}
           tooltip={isCreating ? FIXED_MEMBER_FIELD_TOOLTIP : undefined}
           readonly={!isCreating}
           required
