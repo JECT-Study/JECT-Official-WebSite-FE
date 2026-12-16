@@ -24,7 +24,7 @@ export default function SupportersMembersPage() {
 
   return (
     <>
-      <title>{PAGE_TITLE.supporterMembers}</title>
+      <title>{PAGE_TITLE.supportersMembers}</title>
       <MemberListSection
         query={query}
         deleteMembers={memberApi.deleteSupportersMembers}
