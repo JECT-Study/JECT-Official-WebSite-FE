@@ -33,6 +33,7 @@ export function Drawer({
         <Dialog.Overlay className="sheet-curtain fixed inset-0 z-raised bg-curtain-static-dim" />
         <Dialog.Content
           aria-label={title}
+          inert={!open}
           onInteractOutside={(event) => event.preventDefault()}
           {...openerFocus}
           onCloseAutoFocus={(event) => {
