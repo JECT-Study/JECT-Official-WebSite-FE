@@ -98,6 +98,7 @@ export function SupportersMemberDrawer({
       onOpenChange={(open) => {
         if (!open) drawer.closeDrawer();
       }}
+      onCloseComplete={drawer.resetEditing}
       title="운영 서포터즈"
       fallbackFocusRef={fallbackFocusRef}
       headerAction={

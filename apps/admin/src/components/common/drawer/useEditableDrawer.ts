@@ -40,10 +40,7 @@ export function useEditableDrawer<TValues extends FieldValues, TOutput = TValues
           form.reset(form.getValues(), { keepDirtyValues: false });
           setIsEditing(false);
         } catch (error) {
-          if (isDeletedError(error)) {
-            resetEditing();
-            onClose();
-          }
+          if (isDeletedError(error)) onClose();
           throw error;
         }
       },
@@ -61,10 +58,7 @@ export function useEditableDrawer<TValues extends FieldValues, TOutput = TValues
 
   const closeDrawer = () => {
     if (isSaving) return;
-    confirmDiscard(() => {
-      resetEditing();
-      onClose();
-    });
+    confirmDiscard(onClose);
   };
 
   return {
@@ -74,5 +68,6 @@ export function useEditableDrawer<TValues extends FieldValues, TOutput = TValues
     cancelEditing: () => confirmDiscard(resetEditing),
     saveEditing: () => void form.handleSubmit(openSaveDialog)(),
     closeDrawer,
+    resetEditing,
   };
 }
