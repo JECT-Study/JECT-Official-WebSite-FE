@@ -3,6 +3,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { Card, ContentBadge, Divider, Skeleton } from "@jects/jds";
 import { Link } from "react-router-dom";
 
+import type { ApplyManagementRecruitsQuery } from "@/apis/recruit/api";
 import type { ApplyManagementRecruit } from "@/apis/recruit/schemas";
 import { TextSkeleton } from "@/components/common/text-skeleton/TextSkeleton";
 import { JOB_FAMILY_BADGES } from "@/constants/jobFamily";
@@ -82,19 +83,25 @@ function RecruitCardLayout({
   );
 }
 
+export type RecruitApplyStatus = Extract<
+  ApplyManagementRecruitsQuery["status"],
+  "SUBMITTED" | "TEMP_SAVED"
+>;
+
 interface RecruitCardProps {
   recruit: ApplyManagementRecruit;
   href: string;
-  showResults: boolean;
+  status: RecruitApplyStatus;
 }
 
-export function RecruitCard({ recruit, href, showResults }: RecruitCardProps) {
+export function RecruitCard({ recruit, href, status }: RecruitCardProps) {
   const {
     title,
     jobFamily,
     startDate,
     endDate,
     submittedApplyCount,
+    tempSavedApplyCount,
     passedCount,
     failedCount,
     waitlistedCount,
@@ -114,9 +121,10 @@ export function RecruitCard({ recruit, href, showResults }: RecruitCardProps) {
         </>
       }
       period={formatPeriod(startDate, endDate)}
-      // TODO: 응답에 임시 저장 지원서 수가 추가되면 임시 저장 공고에는 그 값을 표시한다.
-      applyCount={submittedApplyCount}
-      results={showResults ? `${passedCount}/${failedCount}/${waitlistedCount}` : undefined}
+      applyCount={status === "SUBMITTED" ? submittedApplyCount : tempSavedApplyCount}
+      results={
+        status === "SUBMITTED" ? `${passedCount}/${failedCount}/${waitlistedCount}` : undefined
+      }
       href={href}
     />
   );
