@@ -8,6 +8,18 @@ export const DIALOG_CONTENT = {
     secondaryLabel: "취소",
     destructive: true,
   }),
+  createAccount: {
+    header: "관리자 계정을 추가합니다",
+    body: "이메일은 이후 수정할 수 없어요.",
+    primaryLabel: "추가",
+    secondaryLabel: "취소",
+  },
+  discardAccountCreation: {
+    header: "관리자 계정 추가를 취소합니다",
+    body: "입력한 내용은 저장되지 않아요.",
+    primaryLabel: "계속 입력",
+    secondaryLabel: "작성 취소",
+  },
   updateSelectionResults: (count: number, label: string) => ({
     header: `선택한 ${count}개 항목을 ${label} 상태로 변경합니다`,
     body: `${label} 상태는 언제든 변경할 수 있어요.`,
