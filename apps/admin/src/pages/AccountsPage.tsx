@@ -11,6 +11,7 @@ import { accountMutationKeys, accountQueries } from "@/apis/account/queries";
 import type { Account } from "@/apis/account/schemas";
 import { authQueries } from "@/apis/auth/queries";
 import { AccountCreateDrawer } from "@/components/account/account-create-drawer/AccountCreateDrawer";
+import { AccountDrawer } from "@/components/account/account-drawer/AccountDrawer";
 import {
   createDataTableColumnHelper,
   DataTable,
@@ -124,6 +125,8 @@ export default function AccountsPage() {
   const [filterValues, setFilterValues] = useFilterSearchParams(ACCOUNT_FILTER_FIELDS);
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
   const [isCreateDrawerOpen, setIsCreateDrawerOpen] = useState(false);
+  const [openedAccount, setOpenedAccount] = useState<Account | null>(null);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const {
     data,
     error,
@@ -148,6 +151,9 @@ export default function AccountsPage() {
   const hasSelection = selectedIds.length > 0;
   const accounts = useMemo(() => data?.pages.flatMap((page) => page.content) ?? [], [data]);
   const totalCount = data?.pages.at(-1)?.totalCount;
+  // 수정 후 필터 조건에서 벗어나 목록에 없어도 드로어를 유지하도록 연 시점의 계정으로 대신한다.
+  const drawerAccount =
+    openedAccount && (accounts.find(({ id }) => id === openedAccount.id) ?? openedAccount);
   const isEmpty = data?.pages[0].content.length === 0;
   // TODO: 목록 조회부터 ADMIN만 허용하므로 권한 라우트를 두어 진입 전에 다른 화면으로 이동시킨다.
   const isForbidden = hasErrorCode(error, "GLOBAL-7");
@@ -184,8 +190,9 @@ export default function AccountsPage() {
     setIsCreateDrawerOpen(true);
   };
 
-  const handleRowClick = () => {
-    // 상세 드로어 이슈에서 연결한다.
+  const handleRowClick = (account: Account) => {
+    setOpenedAccount(account);
+    setIsDrawerOpen(true);
   };
 
   const table = useDataTable({
@@ -262,6 +269,16 @@ export default function AccountsPage() {
           )}
         </div>
       </PageSection>
+      {drawerAccount && (
+        <AccountDrawer
+          key={drawerAccount.id}
+          account={drawerAccount}
+          canEdit={isAdmin}
+          open={isDrawerOpen}
+          onClose={() => setIsDrawerOpen(false)}
+          fallbackFocusRef={listRef}
+        />
+      )}
       {isAdmin && (
         <AccountCreateDrawer
           open={isCreateDrawerOpen}

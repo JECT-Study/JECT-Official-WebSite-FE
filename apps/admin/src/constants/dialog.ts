@@ -20,6 +20,18 @@ export const DIALOG_CONTENT = {
     primaryLabel: "계속 입력",
     secondaryLabel: "작성 취소",
   },
+  saveAccount: {
+    header: "변경사항을 저장합니다",
+    body: "저장하면 수정한 내용이 반영돼요.",
+    primaryLabel: "저장",
+    secondaryLabel: "취소",
+  },
+  discardAccountChanges: {
+    header: "변경사항이 저장되지 않습니다",
+    body: "저장하지 않은 수정 내용은 반영되지 않아요.",
+    primaryLabel: "계속 편집",
+    secondaryLabel: "편집 취소",
+  },
   updateSelectionResults: (count: number, label: string) => ({
     header: `선택한 ${count}개 항목을 ${label} 상태로 변경합니다`,
     body: `${label} 상태는 언제든 변경할 수 있어요.`,
