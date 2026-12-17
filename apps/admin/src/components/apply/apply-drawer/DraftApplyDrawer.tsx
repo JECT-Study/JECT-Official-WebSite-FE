@@ -123,7 +123,7 @@ export function DraftApplyDrawer({
         <FormProvider {...form}>
           <form>
             <fieldset disabled={isSaving} className="min-w-0">
-              <BasicInfoFields isEditing={drawer.isEditing} selectionResultDisabled />
+              <BasicInfoFields isEditing={drawer.isEditing} />
               <AnswerFields
                 isEditing={drawer.isEditing}
                 answers={data.answers}

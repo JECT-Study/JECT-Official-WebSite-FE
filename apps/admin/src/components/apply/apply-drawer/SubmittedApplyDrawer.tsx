@@ -3,30 +3,55 @@ import type { RefObject } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { hasErrorCode } from "@ject/api-client";
 import { showDialog } from "@ject/ui/dialog";
-import { DropdownMenu } from "@jects/jds";
+import { DropdownMenu, SelectField } from "@jects/jds";
 import { useQuery } from "@tanstack/react-query";
-import { FormProvider, useForm } from "react-hook-form";
+import { Controller, FormProvider, useForm, useFormContext } from "react-hook-form";
 
 import { applyQueries } from "@/apis/apply/queries";
+import { selectionResultSchema } from "@/apis/apply/schemas";
 import { Drawer } from "@/components/common/drawer/Drawer";
 import { DrawerFallback } from "@/components/common/drawer/DrawerFallback";
 import { EditingActions } from "@/components/common/drawer/EditingActions";
 import { MoreActionsMenu } from "@/components/common/drawer/MoreActionsMenu";
 import { useEditableDrawer } from "@/components/common/drawer/useEditableDrawer";
 import { ViewingActions } from "@/components/common/drawer/ViewingActions";
+import { SELECTION_RESULT_LABELS } from "@/constants/apply";
 import { DIALOG_CONTENT } from "@/constants/dialog";
 import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
 import { useDeleteApplyMutation } from "@/hooks/apply/useDeleteApplyMutation";
 import { useEditApplyMutation } from "@/hooks/apply/useEditApplyMutation";
 import { useDelayedLoading } from "@/hooks/useDelayedLoading";
+import { toOptions } from "@/utils/toOptions";
 
 import { AnswerFields } from "./AnswerFields";
 import { BasicInfoFields } from "./BasicInfoFields";
 import {
   submittedApplyFormSchema,
+  type SubmittedApplyFormValues,
   toSubmittedEditApplyRequest,
   toSubmittedFormValues,
 } from "./schemas";
+
+const SELECTION_RESULT_OPTIONS = toOptions(selectionResultSchema.options, SELECTION_RESULT_LABELS);
+
+function SelectionResultInput() {
+  const { control } = useFormContext<SubmittedApplyFormValues>();
+
+  return (
+    <Controller
+      control={control}
+      name="selectionResult"
+      render={({ field }) => (
+        <SelectField.Input
+          options={SELECTION_RESULT_OPTIONS}
+          placeholder="옵션을 선택해주세요"
+          value={field.value ?? null}
+          onChange={field.onChange}
+        />
+      )}
+    />
+  );
+}
 
 function isApplyDeletedError(error: unknown) {
   return hasErrorCode(error, "APPLY-1");
@@ -127,7 +152,11 @@ export function SubmittedApplyDrawer({
         <FormProvider {...form}>
           <form>
             <fieldset disabled={isSaving} className="min-w-0">
-              <BasicInfoFields isEditing={drawer.isEditing} waitlistNumber={data.waitlistNumber} />
+              <BasicInfoFields
+                isEditing={drawer.isEditing}
+                selectionResultInput={<SelectionResultInput />}
+                waitlistNumber={data.waitlistNumber}
+              />
               <AnswerFields
                 isEditing={drawer.isEditing}
                 answers={data.answers}
