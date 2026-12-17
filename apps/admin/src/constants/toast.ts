@@ -58,6 +58,23 @@ export const TOAST_CONTENT = {
     title: "관리자 계정을 추가하지 못했어요",
     description: RETRY_DESCRIPTION,
   },
+  accountEdited: {
+    variant: "positive",
+    title: "변경사항을 저장했어요",
+  },
+  editAccountFailed: {
+    variant: "destructive",
+    title: "관리자 계정을 저장하지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
+  accountNotFound: {
+    variant: "destructive",
+    title: "존재하지 않는 계정이에요",
+  },
+  changeOwnRoleNotAllowed: {
+    variant: "destructive",
+    title: "본인 계정의 계정 유형은 변경할 수 없어요",
+  },
   loadAccountsFailed: {
     variant: "destructive",
     title: "계정 목록을 불러오지 못했어요",
