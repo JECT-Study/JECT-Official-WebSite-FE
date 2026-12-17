@@ -16,9 +16,10 @@ const accountCreateFieldsSchema = z.object({
     .min(1, "이메일을 입력해주세요.")
     .max(MAX_EMAIL_LENGTH, "올바른 이메일 형식으로 입력해주세요.")
     .pipe(z.email("올바른 이메일 형식으로 입력해주세요.")),
+  // 입력한 값을 그대로 보내도록 trim하지 않고, 공백만 입력한 경우만 빈 값으로 본다.
   password: z
     .string()
-    .min(1, "비밀번호를 입력해주세요.")
+    .refine((value) => value.trim() !== "", { message: "비밀번호를 입력해주세요.", abort: true })
     .min(MIN_PASSWORD_LENGTH, PASSWORD_LENGTH_MESSAGE)
     .max(MAX_PASSWORD_LENGTH, PASSWORD_LENGTH_MESSAGE),
   passwordConfirm: z.string().min(1, "비밀번호를 한 번 더 입력해주세요."),
