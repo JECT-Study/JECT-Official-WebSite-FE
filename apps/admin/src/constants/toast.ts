@@ -49,6 +49,15 @@ export const TOAST_CONTENT = {
     title: "공고 목록을 불러오지 못했어요",
     description: RETRY_DESCRIPTION,
   },
+  accountCreated: {
+    variant: "positive",
+    title: "관리자 계정을 추가했어요",
+  },
+  createAccountFailed: {
+    variant: "destructive",
+    title: "관리자 계정을 추가하지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
   loadAccountsFailed: {
     variant: "destructive",
     title: "계정 목록을 불러오지 못했어요",
