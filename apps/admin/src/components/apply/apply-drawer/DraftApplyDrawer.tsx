@@ -41,7 +41,11 @@ export function DraftApplyDrawer({
   onClose,
   fallbackFocusRef,
 }: DraftApplyDrawerProps) {
-  const { data, error, refetch } = useQuery({ ...applyQueries.detail(applyId), enabled: open });
+  // 목록을 불러온 뒤 제출된 지원서는 APPLY-1로 응답받아 열지 않는다.
+  const { data, error, refetch } = useQuery({
+    ...applyQueries.detail(applyId, "TEMP_SAVED"),
+    enabled: open,
+  });
   const detailLoading = useDelayedLoading(open && !data && !error);
   const isDeleted = isApplyDeletedError(error);
   const form = useForm({
@@ -136,7 +140,7 @@ export function DraftApplyDrawer({
         <DrawerFallback
           loading={detailLoading}
           error={error}
-          emptyMessage={isDeleted ? EMPTY_STATE_CONTENT.applyDeleted : undefined}
+          emptyMessage={isDeleted ? EMPTY_STATE_CONTENT.draftApplyUnavailable : undefined}
           loadFailedMessage={EMPTY_STATE_CONTENT.applyLoadFailed}
           onRetry={() => void refetch()}
         />

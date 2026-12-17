@@ -22,6 +22,7 @@ export type DraftAppliesCondition = Omit<
   "sizeOrDefault"
 >;
 
+export type ApplyStatus = components["schemas"]["ApplyStatus"];
 type UpdateSelectionResultsRequest = components["schemas"]["UpdateSelectionResultsRequest"];
 export type EditApplyRequest = components["schemas"]["EditApplyRequest"];
 type DeleteAppliesRequest = components["schemas"]["SubmittedApplyBulkDeleteRequest"];
@@ -46,9 +47,9 @@ export const applyApi = {
     return draftAppliesSchema.parse(data);
   },
 
-  getApply: async (applyId: number) => {
+  getApply: async (applyId: number, applyStatus?: ApplyStatus) => {
     const { data } = await httpClient.GET("/admin/applies/{applyId}", {
-      params: { path: { applyId } },
+      params: { path: { applyId }, query: { applyStatus } },
     });
 
     return applyDetailSchema.parse(data);
