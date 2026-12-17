@@ -36,7 +36,7 @@ export const TOAST_CONTENT = {
     variant: "positive",
     title: "계정을 비활성화했어요",
   },
-  deactivateForbidden: {
+  accountActionForbidden: {
     variant: "destructive",
     title: "해당 기능을 수행할 권한이 없어요",
   },
@@ -47,6 +47,15 @@ export const TOAST_CONTENT = {
   loadRecruitsFailed: {
     variant: "destructive",
     title: "공고 목록을 불러오지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
+  accountCreated: {
+    variant: "positive",
+    title: "관리자 계정을 추가했어요",
+  },
+  createAccountFailed: {
+    variant: "destructive",
+    title: "관리자 계정을 추가하지 못했어요",
     description: RETRY_DESCRIPTION,
   },
   loadAccountsFailed: {
