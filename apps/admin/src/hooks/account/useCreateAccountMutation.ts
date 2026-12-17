@@ -12,7 +12,9 @@ export function useCreateAccountMutation() {
   return useMutation({
     mutationFn: accountApi.createAccount,
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: accountQueries.lists() });
+      const queryKey = accountQueries.lists();
+      await queryClient.cancelQueries({ queryKey });
+      await queryClient.invalidateQueries({ queryKey });
       showToast(TOAST_CONTENT.accountCreated);
     },
     onError: (error) => {
