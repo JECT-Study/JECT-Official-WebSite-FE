@@ -24,8 +24,8 @@ import {
 } from "@/apis/apply/schemas";
 import { queryClient } from "@/apis/queryClient";
 import { recruitQueries } from "@/apis/recruit/queries";
+import { SubmittedApplyDrawer } from "@/components/apply/apply-drawer/SubmittedApplyDrawer";
 import { SubmittedAppliesTable } from "@/components/apply/submitted-applies-table/SubmittedAppliesTable";
-import { SubmittedApplyDrawer } from "@/components/apply/submitted-apply-drawer/SubmittedApplyDrawer";
 import { WaitlistOrderModal } from "@/components/apply/waitlist-order-modal/WaitlistOrderModal";
 import { deselectRows } from "@/components/common/data-table";
 import { Filter } from "@/components/common/filter/Filter";
