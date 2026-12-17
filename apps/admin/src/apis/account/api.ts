@@ -6,6 +6,7 @@ import { ACCOUNT_PAGE_SIZE, type AccountRole, type AccountStatus } from "@/const
 import { accountPageSchema } from "./schemas";
 
 export type CreateAccountRequest = components["schemas"]["AdminAccountCreateRequest"];
+export type EditAccountRequest = components["schemas"]["AdminAccountUpdateRequest"];
 
 export interface AccountListParams {
   roles: AccountRole[];
@@ -31,6 +32,13 @@ export const accountApi = {
 
   createAccount: async (body: CreateAccountRequest) => {
     await httpClient.POST("/admin/accounts", { body });
+  },
+
+  editAccount: async (memberId: number, body: EditAccountRequest) => {
+    await httpClient.PATCH("/admin/accounts/{memberId}", {
+      params: { path: { memberId } },
+      body,
+    });
   },
 
   deactivateAccounts: async (memberIds: number[]) => {
