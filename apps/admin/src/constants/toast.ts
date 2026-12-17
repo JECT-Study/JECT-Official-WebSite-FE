@@ -36,7 +36,7 @@ export const TOAST_CONTENT = {
     variant: "positive",
     title: "계정을 비활성화했어요",
   },
-  deactivateForbidden: {
+  accountActionForbidden: {
     variant: "destructive",
     title: "해당 기능을 수행할 권한이 없어요",
   },
