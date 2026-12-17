@@ -35,20 +35,6 @@ function getDeadlineLabel(endDate: string): string {
   return daysLeft <= 0 ? "마감 D-Day" : `마감 D-${daysLeft}`;
 }
 
-function getFallbackTitle({
-  recruitType,
-  semesterName,
-  jobFamily,
-}: ApplyManagementRecruit): string {
-  const prefix = {
-    SEMESTER: `[젝트 ${semesterName}]`,
-    MAKERS: "젝트 메이커스",
-    SUPPORTERS: "젝트 운영 서포터즈",
-  }[recruitType];
-
-  return `${prefix} ${JOB_FAMILY_BADGES[jobFamily].label} 모집`;
-}
-
 interface RecruitCardLayoutProps {
   title: ReactNode;
   badges: ReactNode;
@@ -116,7 +102,7 @@ export function RecruitCard({ recruit, href, showResults }: RecruitCardProps) {
 
   return (
     <RecruitCardLayout
-      title={title ?? getFallbackTitle(recruit)}
+      title={title}
       badges={
         <>
           <ContentBadge variant={JOB_FAMILY_BADGES[jobFamily].color} badgeStyle="alpha" size="xs">
