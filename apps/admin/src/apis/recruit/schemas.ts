@@ -8,7 +8,7 @@ type Schemas = components["schemas"];
 
 const applyManagementRecruitSchema = z.object({
   recruitId: z.number(),
-  title: z.string().nullable(),
+  title: z.string(),
   semesterId: z.number().nullable(),
   semesterName: z.string().nullable(),
   recruitType: recruitTypeSchema,
@@ -16,6 +16,7 @@ const applyManagementRecruitSchema = z.object({
   startDate: localDateTimeSchema,
   endDate: localDateTimeSchema,
   submittedApplyCount: z.number(),
+  tempSavedApplyCount: z.number(),
   passedCount: z.number(),
   failedCount: z.number(),
   waitlistedCount: z.number(),

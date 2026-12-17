@@ -1505,7 +1505,7 @@ export interface components {
         ApplyManagementRecruitResponse: {
             /** Format: int64 */
             recruitId: number;
-            title: string | null;
+            title: string;
             /** Format: int64 */
             semesterId: number | null;
             semesterName: string | null;
@@ -1517,6 +1517,8 @@ export interface components {
             endDate: string;
             /** Format: int64 */
             submittedApplyCount: number;
+            /** Format: int64 */
+            tempSavedApplyCount: number;
             /** Format: int64 */
             passedCount: number;
             /** Format: int64 */
@@ -1985,7 +1987,7 @@ export interface components {
         };
         ApplyListResponseTempSavedApplyResponse: {
             /** @description 조회 중인 모집 공고 제목 */
-            recruitTitle: string | null;
+            recruitTitle: string;
             content: components["schemas"]["TempSavedApplyResponse"][];
             /** Format: int32 */
             size: number;
@@ -2019,7 +2021,7 @@ export interface components {
         };
         ApplyListResponseSubmittedApplyResponse: {
             /** @description 조회 중인 모집 공고 제목 */
-            recruitTitle: string | null;
+            recruitTitle: string;
             content: components["schemas"]["SubmittedApplyResponse"][];
             /** Format: int32 */
             size: number;

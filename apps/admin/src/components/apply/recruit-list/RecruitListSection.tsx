@@ -4,7 +4,6 @@ import { EmptyState, Tabs } from "@jects/jds";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "react-router-dom";
 
-import type { ApplyManagementRecruitsQuery } from "@/apis/recruit/api";
 import { recruitQueries } from "@/apis/recruit/queries";
 import type { ApplyManagementRecruit } from "@/apis/recruit/schemas";
 import type { JobFamily, RecruitType } from "@/apis/schemas";
@@ -15,7 +14,7 @@ import { type DelayedLoading, useDelayedLoading } from "@/hooks/useDelayedLoadin
 import { cn } from "@/utils/cn";
 
 import { JobFamilyFilterButton } from "./JobFamilyFilterButton";
-import { RecruitCard, RecruitCardSkeleton } from "./RecruitCard";
+import { type RecruitApplyStatus, RecruitCard, RecruitCardSkeleton } from "./RecruitCard";
 
 interface RecruitTab {
   type: RecruitType;
@@ -55,11 +54,6 @@ function toParam(value: string) {
   return value.toLowerCase();
 }
 
-type RecruitApplyStatus = Extract<
-  ApplyManagementRecruitsQuery["status"],
-  "SUBMITTED" | "TEMP_SAVED"
->;
-
 interface RecruitListSectionProps {
   status: RecruitApplyStatus;
   getRecruitHref: (recruitId: number) => string;
@@ -67,21 +61,23 @@ interface RecruitListSectionProps {
 
 interface RecruitListProps {
   recruits: ApplyManagementRecruit[];
+  status: RecruitApplyStatus;
   loading: DelayedLoading;
   isError: boolean;
-  showResults: boolean;
   getRecruitHref: (recruitId: number) => string;
   onRetry: () => void;
 }
 
 function RecruitList({
   recruits,
+  status,
   loading,
   isError,
-  showResults,
   getRecruitHref,
   onRetry,
 }: RecruitListProps) {
+  const showResults = status === "SUBMITTED";
+
   if (loading.isVisible || (loading.isLoading && recruits.length === 0)) {
     return (
       <div className={cn("contents", !loading.isVisible && "invisible")}>
@@ -105,7 +101,7 @@ function RecruitList({
       key={recruit.recruitId}
       recruit={recruit}
       href={getRecruitHref(recruit.recruitId)}
-      showResults={showResults}
+      status={status}
     />
   ));
 }
@@ -183,9 +179,9 @@ export function RecruitListSection({ status, getRecruitHref }: RecruitListSectio
         <div ref={listRef} tabIndex={-1} className="flex flex-col gap-12 outline-none">
           <RecruitList
             recruits={data?.recruits.content ?? []}
+            status={status}
             loading={recruitsLoading}
             isError={isError && !data}
-            showResults={status === "SUBMITTED"}
             getRecruitHref={getRecruitHref}
             onRetry={() => {
               listRef.current?.focus();
