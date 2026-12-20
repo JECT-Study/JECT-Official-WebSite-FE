@@ -64,7 +64,11 @@ export function DraftApplyDrawer({
     saveDialogContent: DIALOG_CONTENT.saveApply,
     discardDialogContent: DIALOG_CONTENT.discardApplyChanges,
     isSaving,
-    onSave: (values) => editApply({ applyId, body: toEditApplyRequest(values) }),
+    onSave: async (values) => {
+      await editApply({ applyId, body: toEditApplyRequest(values) });
+      // 저장 후 reset은 현재 값을 기본값으로 남기므로 직접 비운다.
+      form.setValue("deletePortfolioIds", []);
+    },
     onClose,
     isDeletedError: isApplyDeletedError,
   });
