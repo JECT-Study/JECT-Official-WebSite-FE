@@ -52,7 +52,7 @@ export function AccountCreateFields() {
             placeholder="비밀번호를 입력해주세요"
             maxLength={MAX_PASSWORD_LENGTH}
             autoComplete="new-password"
-            {...register("password")}
+            {...register("password", { deps: "passwordConfirm" })}
           />
           {errors.password && (
             <TextField.Footer>
