@@ -4,12 +4,7 @@ import { Controller, useFormContext } from "react-hook-form";
 import { ACCOUNT_ROLE_LABELS, ACCOUNT_ROLES } from "@/constants/account";
 import { toOptions } from "@/utils/toOptions";
 
-import {
-  type AccountCreateFormValues,
-  MAX_EMAIL_LENGTH,
-  MAX_NAME_LENGTH,
-  MAX_PASSWORD_LENGTH,
-} from "./schemas";
+import { type AccountCreateFormValues, MAX_EMAIL_LENGTH, MAX_NAME_LENGTH } from "./schemas";
 
 const ROLE_OPTIONS = toOptions(ACCOUNT_ROLES, ACCOUNT_ROLE_LABELS);
 
@@ -50,7 +45,6 @@ export function AccountCreateFields() {
           <TextField.Input
             type="password"
             placeholder="비밀번호를 입력해주세요"
-            maxLength={MAX_PASSWORD_LENGTH}
             autoComplete="new-password"
             {...register("password", { deps: "passwordConfirm" })}
           />
@@ -65,7 +59,6 @@ export function AccountCreateFields() {
           <TextField.Input
             type="password"
             placeholder="비밀번호를 한 번 더 입력해주세요"
-            maxLength={MAX_PASSWORD_LENGTH}
             autoComplete="new-password"
             {...register("passwordConfirm")}
           />
