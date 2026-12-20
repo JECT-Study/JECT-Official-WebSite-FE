@@ -20,6 +20,7 @@ import { DIALOG_CONTENT } from "@/constants/dialog";
 import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
 import { useDeleteApplyMutation } from "@/hooks/apply/useDeleteApplyMutation";
 import { useEditApplyMutation } from "@/hooks/apply/useEditApplyMutation";
+import { useInvalidateListsOnApplyUnavailable } from "@/hooks/apply/useInvalidateListsOnApplyUnavailable";
 import { useDelayedLoading } from "@/hooks/useDelayedLoading";
 import { toOptions } from "@/utils/toOptions";
 
@@ -70,7 +71,10 @@ export function SubmittedApplyDrawer({
   onClose,
   fallbackFocusRef,
 }: SubmittedApplyDrawerProps) {
-  const { data, error, refetch } = useQuery({ ...applyQueries.detail(applyId), enabled: open });
+  const { data, error, errorUpdatedAt, refetch } = useQuery({
+    ...applyQueries.detail(applyId),
+    enabled: open,
+  });
   const detailLoading = useDelayedLoading(open && !data && !error);
   const isDeleted = isApplyDeletedError(error);
   const form = useForm({
@@ -97,6 +101,8 @@ export function SubmittedApplyDrawer({
     onClose,
     isDeletedError: isApplyDeletedError,
   });
+
+  useInvalidateListsOnApplyUnavailable(isDeleted, errorUpdatedAt);
 
   const openDeleteDialog = () => {
     void showDialog(DIALOG_CONTENT.deleteApply, {

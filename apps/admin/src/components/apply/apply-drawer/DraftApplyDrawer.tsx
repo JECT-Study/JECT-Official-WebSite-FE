@@ -18,6 +18,7 @@ import { DIALOG_CONTENT } from "@/constants/dialog";
 import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
 import { useDeleteApplyMutation } from "@/hooks/apply/useDeleteApplyMutation";
 import { useEditApplyMutation } from "@/hooks/apply/useEditApplyMutation";
+import { useInvalidateListsOnApplyUnavailable } from "@/hooks/apply/useInvalidateListsOnApplyUnavailable";
 import { useDelayedLoading } from "@/hooks/useDelayedLoading";
 
 import { AnswerFields } from "./AnswerFields";
@@ -42,7 +43,7 @@ export function DraftApplyDrawer({
   fallbackFocusRef,
 }: DraftApplyDrawerProps) {
   // 목록을 불러온 뒤 제출된 지원서는 APPLY-1로 응답받아 열지 않는다.
-  const { data, error, refetch } = useQuery({
+  const { data, error, errorUpdatedAt, refetch } = useQuery({
     ...applyQueries.detail(applyId, "TEMP_SAVED"),
     enabled: open,
   });
@@ -72,6 +73,8 @@ export function DraftApplyDrawer({
     onClose,
     isDeletedError: isApplyDeletedError,
   });
+
+  useInvalidateListsOnApplyUnavailable(isDeleted, errorUpdatedAt);
 
   const openDeleteDialog = () => {
     void showDialog(DIALOG_CONTENT.deleteApply, {
