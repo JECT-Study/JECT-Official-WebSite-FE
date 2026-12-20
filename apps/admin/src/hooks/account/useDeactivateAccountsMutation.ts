@@ -8,7 +8,7 @@ import { TOAST_CONTENT } from "@/constants/toast";
 import { showToast } from "@/utils/showToast";
 
 function getDeactivateErrorToast(error: Error) {
-  if (hasErrorCode(error, "GLOBAL-7")) return TOAST_CONTENT.deactivateForbidden;
+  if (hasErrorCode(error, "GLOBAL-7")) return TOAST_CONTENT.accountActionForbidden;
   if (hasErrorCode(error, "ADMIN-10")) return TOAST_CONTENT.deactivateSelfNotAllowed;
   return TOAST_CONTENT.deactivateFailed;
 }

@@ -10,6 +10,7 @@ import type { AccountListParams } from "@/apis/account/api";
 import { accountMutationKeys, accountQueries } from "@/apis/account/queries";
 import type { Account } from "@/apis/account/schemas";
 import { authQueries } from "@/apis/auth/queries";
+import { AccountCreateDrawer } from "@/components/account/account-create-drawer/AccountCreateDrawer";
 import {
   createDataTableColumnHelper,
   DataTable,
@@ -122,6 +123,7 @@ export default function AccountsPage() {
   });
   const [filterValues, setFilterValues] = useFilterSearchParams(ACCOUNT_FILTER_FIELDS);
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
+  const [isCreateDrawerOpen, setIsCreateDrawerOpen] = useState(false);
   const {
     data,
     error,
@@ -179,7 +181,7 @@ export default function AccountsPage() {
   };
 
   const handleAddAccount = () => {
-    // #77에서 계정 추가 드로어를 연다.
+    setIsCreateDrawerOpen(true);
   };
 
   const handleRowClick = () => {
@@ -260,6 +262,13 @@ export default function AccountsPage() {
           )}
         </div>
       </PageSection>
+      {isAdmin && (
+        <AccountCreateDrawer
+          open={isCreateDrawerOpen}
+          onClose={() => setIsCreateDrawerOpen(false)}
+          fallbackFocusRef={listRef}
+        />
+      )}
     </>
   );
 }
