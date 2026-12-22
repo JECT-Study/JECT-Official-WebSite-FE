@@ -18,8 +18,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "jq -r '.tool_input.file_path // .tool_response.filePath // empty' | { read -r f; d=\"${CLAUDE_PROJECT_DIR:-$PWD}\"; case \"$f\" in \"$d\"/*) cd \"$d\" && mise exec -- pnpm exec prettier --ignore-unknown --write \"$f\";; esac; } 2>/dev/null || true",
-            "statusMessage": "Prettier 포맷 적용 중..."
+            "command": "jq -r '.tool_input.file_path // .tool_response.filePath // empty' | { read -r f; d=\"${CLAUDE_PROJECT_DIR:-$PWD}\"; case \"$f\" in \"$d\"/*) cd \"$d\" && mise exec -- pnpm exec oxfmt --no-error-on-unmatched-pattern \"$f\";; esac; } 2>/dev/null || true",
+            "statusMessage": "oxfmt 포맷 적용 중..."
           }
         ]
       }

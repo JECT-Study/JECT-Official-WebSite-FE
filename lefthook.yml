@@ -1,21 +1,14 @@
-# eslint와 typescript는 각 앱에만 설치되어 있다. lint는 root로 작업 디렉토리를 옮겨
-# 해당 앱의 바이너리와 eslint.config.mjs를 쓰게 한다. prettier는 루트에 있어 그대로 둔다.
 pre-commit:
   parallel: true
   commands:
-    lint-www:
-      root: "apps/www/"
-      glob: "*.{ts,tsx,js,jsx,mjs}"
-      run: pnpm exec eslint --fix {staged_files}
-      stage_fixed: true
-    lint-admin:
-      root: "apps/admin/"
-      glob: "*.{ts,tsx,js,jsx,mjs}"
-      run: pnpm exec eslint --fix {staged_files}
+    # oxlint는 파일마다 가장 가까운 .oxlintrc.json을 적용한다.
+    lint:
+      glob: "apps/**/*.{ts,tsx,js,jsx,mjs}"
+      run: pnpm exec oxlint --fix {staged_files}
       stage_fixed: true
     format:
       glob: "*.{ts,tsx,js,jsx,mjs,json,css,html,md,yml,yaml}"
-      run: pnpm exec prettier --write {staged_files}
+      run: pnpm exec oxfmt --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
 
 pre-push:
