@@ -1,16 +1,9 @@
-# oxlint는 작업 디렉토리의 .oxlintrc.json을 사용한다.
-# lint는 작업 디렉토리를 root에서 각 앱으로 옮겨 해당 앱의 설정을 사용한다.
 pre-commit:
   parallel: true
   commands:
-    lint-www:
-      root: "apps/www/"
-      glob: "*.{ts,tsx,js,jsx,mjs}"
-      run: pnpm exec oxlint --fix {staged_files}
-      stage_fixed: true
-    lint-admin:
-      root: "apps/admin/"
-      glob: "*.{ts,tsx,js,jsx,mjs}"
+    # oxlint는 파일마다 가장 가까운 .oxlintrc.json을 적용한다.
+    lint:
+      glob: "apps/**/*.{ts,tsx,js,jsx,mjs}"
       run: pnpm exec oxlint --fix {staged_files}
       stage_fixed: true
     format:
