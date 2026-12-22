@@ -7,7 +7,9 @@
     "./dialog": "./src/dialog/index.ts"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix"
   },
   "dependencies": {
     "zustand": "^5.0.15"

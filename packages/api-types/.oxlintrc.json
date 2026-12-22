@@ -1,0 +1,9 @@
+{
+  "$schema": "../../node_modules/oxlint/configuration_schema.json",
+  "extends": ["../config/oxlint/base.json"],
+  "env": {
+    "node": true,
+    "es2022": true
+  },
+  "ignorePatterns": ["specs", "src"]
+}
