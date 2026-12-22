@@ -2,9 +2,10 @@ pre-commit:
   parallel: true
   commands:
     # oxlint는 파일마다 가장 가까운 .oxlintrc.json을 적용한다.
+    # 생성 파일만 stage되면 검사 대상이 없어 실패하므로 플래그로 막는다.
     lint:
-      glob: "apps/**/*.{ts,tsx,js,jsx,mjs}"
-      run: pnpm exec oxlint --fix {staged_files}
+      glob: "{apps,packages}/**/*.{ts,tsx,js,jsx,mjs}"
+      run: pnpm exec oxlint --fix --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
     format:
       glob: "*.{ts,tsx,js,jsx,mjs,json,css,html,md,yml,yaml}"
