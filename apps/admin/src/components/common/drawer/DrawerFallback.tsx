@@ -8,8 +8,7 @@ import { cn } from "@/utils/cn";
 interface DrawerFallbackProps {
   loading: DelayedLoading;
   error: Error | null;
-  isDeleted: boolean;
-  deletedMessage: EmptyStateContent;
+  emptyMessage?: EmptyStateContent;
   loadFailedMessage: EmptyStateContent;
   onRetry: () => void;
 }
@@ -17,8 +16,7 @@ interface DrawerFallbackProps {
 export function DrawerFallback({
   loading,
   error,
-  isDeleted,
-  deletedMessage,
+  emptyMessage,
   loadFailedMessage,
   onRetry,
 }: DrawerFallbackProps) {
@@ -30,12 +28,12 @@ export function DrawerFallback({
     );
   }
 
-  if (!error) return null;
+  if (!emptyMessage && !error) return null;
 
   return (
     <div className="px-margin-lg pt-24 tablet:pt-32">
-      {isDeleted ? (
-        <EmptyState {...deletedMessage} />
+      {emptyMessage ? (
+        <EmptyState {...emptyMessage} />
       ) : (
         <LoadErrorState {...loadFailedMessage} onRetry={onRetry} />
       )}

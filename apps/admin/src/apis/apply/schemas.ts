@@ -31,7 +31,7 @@ const submittedApplySchema = z.object({
 }) satisfies z.ZodType<Schemas["SubmittedApplyResponse"]>;
 
 export const submittedAppliesSchema = z.object({
-  recruitTitle: z.string().nullable(),
+  recruitTitle: z.string(),
   content: z.array(submittedApplySchema),
   size: z.number(),
   hasNext: z.boolean(),
@@ -47,7 +47,7 @@ const draftApplySchema = z.object({
 }) satisfies z.ZodType<Schemas["TempSavedApplyResponse"]>;
 
 export const draftAppliesSchema = z.object({
-  recruitTitle: z.string().nullable(),
+  recruitTitle: z.string(),
   content: z.array(draftApplySchema),
   size: z.number(),
   hasNext: z.boolean(),

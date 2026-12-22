@@ -40,6 +40,16 @@ export const memberQueries = {
       queryKey: [...memberQueries.details(), "semester", memberActivityId],
       queryFn: () => memberApi.getSemesterMember(memberActivityId),
     }),
+  makersDetail: (memberActivityId: number) =>
+    queryOptions({
+      queryKey: [...memberQueries.details(), "makers", memberActivityId],
+      queryFn: () => memberApi.getMakersMember(memberActivityId),
+    }),
+  supportersDetail: (memberActivityId: number) =>
+    queryOptions({
+      queryKey: [...memberQueries.details(), "supporters", memberActivityId],
+      queryFn: () => memberApi.getSupportersMember(memberActivityId),
+    }),
   teams: (semesterId: number | null) =>
     queryOptions({
       queryKey: [...memberQueries.all(), "teams", semesterId],

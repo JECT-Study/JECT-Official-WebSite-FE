@@ -36,7 +36,7 @@ export const TOAST_CONTENT = {
     variant: "positive",
     title: "계정을 비활성화했어요",
   },
-  deactivateForbidden: {
+  accountActionForbidden: {
     variant: "destructive",
     title: "해당 기능을 수행할 권한이 없어요",
   },
@@ -47,6 +47,15 @@ export const TOAST_CONTENT = {
   loadRecruitsFailed: {
     variant: "destructive",
     title: "공고 목록을 불러오지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
+  accountCreated: {
+    variant: "positive",
+    title: "관리자 계정을 추가했어요",
+  },
+  createAccountFailed: {
+    variant: "destructive",
+    title: "관리자 계정을 추가하지 못했어요",
     description: RETRY_DESCRIPTION,
   },
   loadAccountsFailed: {
@@ -75,6 +84,87 @@ export const TOAST_CONTENT = {
     variant: "destructive",
     title: "구성원을 삭제하지 못했어요",
     description: RETRY_DESCRIPTION,
+  },
+  semesterMemberCreated: {
+    variant: "positive",
+    title: "일반 구성원을 추가했어요",
+  },
+  makersMemberCreated: {
+    variant: "positive",
+    title: "메이커스 팀 구성원을 추가했어요",
+  },
+  supportersMemberCreated: {
+    variant: "positive",
+    title: "운영 서포터즈 구성원을 추가했어요",
+  },
+  createMemberFailed: {
+    variant: "destructive",
+    title: "구성원을 추가하지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
+  semesterActivityAlreadyExists: {
+    variant: "destructive",
+    title: "이미 선택한 기수에 등록된 구성원이에요",
+  },
+  memberEdited: {
+    variant: "positive",
+    title: "변경사항을 저장했어요",
+  },
+  editMemberFailed: {
+    variant: "destructive",
+    title: "구성원 정보를 저장하지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
+  memberEmailDuplicated: {
+    variant: "destructive",
+    title: "이미 사용 중인 이메일이에요",
+  },
+  eventParticipationEdited: {
+    variant: "positive",
+    title: "변경사항을 저장했어요",
+  },
+  eventParticipationOutdated: {
+    variant: "destructive",
+    title: "행사 목록이 변경되었어요",
+    description: "참여 여부를 다시 선택해주세요.",
+  },
+  editEventParticipationFailed: {
+    variant: "destructive",
+    title: "참여 여부를 저장하지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
+  loadSemesterEventsFailed: {
+    variant: "destructive",
+    title: "행사 목록을 불러오지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
+  semesterEventsEdited: {
+    variant: "positive",
+    title: "변경사항을 저장했어요",
+  },
+  semesterEventsOutdated: {
+    variant: "destructive",
+    title: "행사 목록이 변경되었어요",
+    description: "목록을 다시 편집해주세요.",
+  },
+  editSemesterEventsFailed: {
+    variant: "destructive",
+    title: "행사 목록을 저장하지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
+  makersActivityAlreadyActive: {
+    variant: "destructive",
+    title: "이미 활동 중인 메이커스 팀 활동이 있어요",
+    description: "기존 활동을 종료한 뒤 다시 시도해주세요.",
+  },
+  supportersActivityAlreadyActive: {
+    variant: "destructive",
+    title: "이미 활동 중인 운영 서포터즈 활동이 있어요",
+    description: "기존 활동을 종료한 뒤 다시 시도해주세요.",
+  },
+  memberDeleted: {
+    variant: "positive",
+    title: "구성원을 삭제했어요",
   },
   loadMembersFailed: {
     variant: "destructive",

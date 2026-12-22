@@ -62,7 +62,9 @@ const columns = columnHelper.columns([
   }),
 ]);
 
-const getMemberRowId = (member: SemesterMember) => String(member.memberActivityId);
+function getMemberRowId(member: SemesterMember) {
+  return String(member.memberActivityId);
+}
 
 interface SemesterMembersTableProps extends MemberTableProps<SemesterMember> {
   onRowClick: (member: SemesterMember) => void;

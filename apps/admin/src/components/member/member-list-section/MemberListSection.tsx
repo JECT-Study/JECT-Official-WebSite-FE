@@ -40,8 +40,10 @@ interface MemberListSectionProps<TMember> {
   query: UseInfiniteQueryResult<InfiniteData<MemberPage<TMember>>>;
   deleteMembers: (memberActivityIds: number[]) => Promise<number>;
   filter?: ReactNode;
+  actions?: ReactNode;
   isFiltered?: boolean;
   selectionResetKey?: string;
+  onAddMember: () => void;
   listRef: RefObject<HTMLDivElement | null>;
   children: (tableProps: MemberTableProps<TMember>) => ReactNode;
 }
@@ -50,8 +52,10 @@ export function MemberListSection<TMember>({
   query,
   deleteMembers,
   filter,
+  actions,
   isFiltered = false,
   selectionResetKey,
+  onAddMember,
   listRef,
   children,
 }: MemberListSectionProps<TMember>) {
@@ -104,7 +108,7 @@ export function MemberListSection<TMember>({
   };
 
   return (
-    <PageSection title="구성원 목록">
+    <PageSection title="구성원 목록" actions={actions}>
       <ListToolbar
         totalCount={totalCount}
         filter={filter}
@@ -122,7 +126,20 @@ export function MemberListSection<TMember>({
           )
         }
       >
-        {showsSelectionActions && <SelectionCount count={selectedIds.length} />}
+        <div className="flex items-center gap-12">
+          {isDesktop && (
+            <BlockButton
+              hierarchy="primary"
+              variant="solid"
+              size="sm"
+              prefixIcon="plus"
+              onClick={onAddMember}
+            >
+              구성원 추가
+            </BlockButton>
+          )}
+          {showsSelectionActions && <SelectionCount count={selectedIds.length} />}
+        </div>
       </ListToolbar>
       <div ref={listRef} tabIndex={-1} className="flex flex-col items-center gap-10 outline-none">
         {!listLoading.isLoading && !data ? (

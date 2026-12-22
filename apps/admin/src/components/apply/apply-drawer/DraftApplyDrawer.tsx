@@ -22,33 +22,34 @@ import { useDelayedLoading } from "@/hooks/useDelayedLoading";
 
 import { AnswerFields } from "./AnswerFields";
 import { BasicInfoFields } from "./BasicInfoFields";
-import {
-  submittedApplyFormSchema,
-  type SubmittedApplyFormValues,
-  toEditApplyRequest,
-  toFormValues,
-} from "./schemas";
+import { applyFormSchema, toEditApplyRequest, toFormValues } from "./schemas";
 
-const isApplyDeletedError = (error: unknown) => hasErrorCode(error, "APPLY-1");
+function isApplyDeletedError(error: unknown) {
+  return hasErrorCode(error, "APPLY-1");
+}
 
-interface SubmittedApplyDrawerProps {
+interface DraftApplyDrawerProps {
   applyId: number;
   open: boolean;
   onClose: () => void;
   fallbackFocusRef?: RefObject<HTMLElement | null>;
 }
 
-export function SubmittedApplyDrawer({
+export function DraftApplyDrawer({
   applyId,
   open,
   onClose,
   fallbackFocusRef,
-}: SubmittedApplyDrawerProps) {
-  const { data, error, refetch } = useQuery({ ...applyQueries.detail(applyId), enabled: open });
+}: DraftApplyDrawerProps) {
+  // 목록을 불러온 뒤 제출된 지원서는 APPLY-1로 응답받아 열지 않는다.
+  const { data, error, refetch } = useQuery({
+    ...applyQueries.detail(applyId, "TEMP_SAVED"),
+    enabled: open,
+  });
   const detailLoading = useDelayedLoading(open && !data && !error);
   const isDeleted = isApplyDeletedError(error);
-  const form = useForm<SubmittedApplyFormValues>({
-    resolver: zodResolver(submittedApplyFormSchema),
+  const form = useForm({
+    resolver: zodResolver(applyFormSchema),
     values: data && toFormValues(data),
     // 편집 중 재조회되어도 사용자가 수정한 값은 덮어쓰지 않는다.
     // form.reset()에도 적용되므로 편집을 끝낼 때는 끄고 호출한다.
@@ -87,6 +88,7 @@ export function SubmittedApplyDrawer({
       onOpenChange={(open) => {
         if (!open) drawer.closeDrawer();
       }}
+      onCloseComplete={drawer.resetEditing}
       title="지원서 정보"
       fallbackFocusRef={fallbackFocusRef}
       headerAction={
@@ -125,7 +127,7 @@ export function SubmittedApplyDrawer({
         <FormProvider {...form}>
           <form>
             <fieldset disabled={isSaving} className="min-w-0">
-              <BasicInfoFields isEditing={drawer.isEditing} waitlistNumber={data.waitlistNumber} />
+              <BasicInfoFields isEditing={drawer.isEditing} />
               <AnswerFields
                 isEditing={drawer.isEditing}
                 answers={data.answers}
@@ -138,8 +140,7 @@ export function SubmittedApplyDrawer({
         <DrawerFallback
           loading={detailLoading}
           error={error}
-          isDeleted={isDeleted}
-          deletedMessage={EMPTY_STATE_CONTENT.applyDeleted}
+          emptyMessage={isDeleted ? EMPTY_STATE_CONTENT.draftApplyUnavailable : undefined}
           loadFailedMessage={EMPTY_STATE_CONTENT.applyLoadFailed}
           onRetry={() => void refetch()}
         />

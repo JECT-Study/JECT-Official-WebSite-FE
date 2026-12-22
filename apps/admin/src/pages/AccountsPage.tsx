@@ -3,12 +3,14 @@ import { useMemo, useRef, useState } from "react";
 import { hasErrorCode } from "@ject/api-client";
 import { showDialog } from "@ject/ui/dialog";
 import { BlockButton, ContentBadge, EmptyState, type ThemeVariant } from "@jects/jds";
-import { keepPreviousData, useInfiniteQuery, useIsMutating } from "@tanstack/react-query";
+import { keepPreviousData, useInfiniteQuery, useIsMutating, useQuery } from "@tanstack/react-query";
 import type { RowSelectionState } from "@tanstack/react-table";
 
 import type { AccountListParams } from "@/apis/account/api";
 import { accountMutationKeys, accountQueries } from "@/apis/account/queries";
 import type { Account } from "@/apis/account/schemas";
+import { authQueries } from "@/apis/auth/queries";
+import { AccountCreateDrawer } from "@/components/account/account-create-drawer/AccountCreateDrawer";
 import {
   createDataTableColumnHelper,
   DataTable,
@@ -42,7 +44,6 @@ import { PAGE_TITLE } from "@/constants/pageTitle";
 import { TOAST_CONTENT } from "@/constants/toast";
 import { useDeactivateAccountsMutation } from "@/hooks/account/useDeactivateAccountsMutation";
 import { useDelayedLoading } from "@/hooks/useDelayedLoading";
-import { useAuthStore } from "@/stores/authStore";
 import { toOptions } from "@/utils/toOptions";
 
 const ACCOUNT_FILTER_FIELDS = [
@@ -111,12 +112,18 @@ const accountColumns = columnHelper.columns([
   }),
 ]);
 
-const getAccountRowId = (account: Account) => String(account.id);
+function getAccountRowId(account: Account) {
+  return String(account.id);
+}
 
 export default function AccountsPage() {
-  const isAdmin = useAuthStore((state) => state.isAdmin);
+  const { data: isAdmin = false } = useQuery({
+    ...authQueries.info(),
+    select: (authInfo) => authInfo.isAdmin,
+  });
   const [filterValues, setFilterValues] = useFilterSearchParams(ACCOUNT_FILTER_FIELDS);
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
+  const [isCreateDrawerOpen, setIsCreateDrawerOpen] = useState(false);
   const {
     data,
     error,
@@ -174,7 +181,7 @@ export default function AccountsPage() {
   };
 
   const handleAddAccount = () => {
-    // #77에서 계정 추가 드로어를 연다.
+    setIsCreateDrawerOpen(true);
   };
 
   const handleRowClick = () => {
@@ -255,6 +262,13 @@ export default function AccountsPage() {
           )}
         </div>
       </PageSection>
+      {isAdmin && (
+        <AccountCreateDrawer
+          open={isCreateDrawerOpen}
+          onClose={() => setIsCreateDrawerOpen(false)}
+          fallbackFocusRef={listRef}
+        />
+      )}
     </>
   );
 }

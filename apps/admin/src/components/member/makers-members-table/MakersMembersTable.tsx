@@ -62,7 +62,13 @@ const columns = columnHelper.columns([
   }),
 ]);
 
-const getMemberRowId = (member: MakersMember) => String(member.memberActivityId);
+function getMemberRowId(member: MakersMember) {
+  return String(member.memberActivityId);
+}
+
+interface MakersMembersTableProps extends MemberTableProps<MakersMember> {
+  onRowClick: (member: MakersMember) => void;
+}
 
 export function MakersMembersTable({
   members,
@@ -70,7 +76,8 @@ export function MakersMembersTable({
   skeletonRowCount,
   rowSelection,
   onRowSelectionChange,
-}: MemberTableProps<MakersMember>) {
+  onRowClick,
+}: MakersMembersTableProps) {
   const { isMobile, isDesktop } = useMediaQueryFlags();
 
   const table = useDataTable({
@@ -80,6 +87,7 @@ export function MakersMembersTable({
     selection: isDesktop
       ? { rowSelection, onRowSelectionChange, canSelect: () => !loading.isLoading }
       : undefined,
+    rowClick: { onRowClick },
   });
 
   return <DataTable table={table} loading={loading} skeletonRowCount={skeletonRowCount} />;

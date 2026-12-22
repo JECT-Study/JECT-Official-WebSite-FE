@@ -1,14 +1,15 @@
 import { Fragment } from "react";
 
 import { Divider, Icon, LabelButton, Menu } from "@jects/jds";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { useLocation } from "react-router-dom";
 
 import { authApi } from "@/apis/auth/api";
+import { authQueries } from "@/apis/auth/queries";
+import { EmptyValue } from "@/components/common/data-table/EmptyValue";
 import { findActiveLink, NAVIGATION_SECTIONS } from "@/constants/navigation";
 import { ROUTES } from "@/constants/routes";
 import { TOAST_CONTENT } from "@/constants/toast";
-import { useAuthStore } from "@/stores/authStore";
 import { showToast } from "@/utils/showToast";
 
 import { SidebarLinkItem } from "./SidebarLinkItem";
@@ -16,10 +17,10 @@ import { SidebarLinkItem } from "./SidebarLinkItem";
 export function SidebarContent() {
   const { pathname } = useLocation();
   const activeLink = findActiveLink(pathname);
+  const { data: authInfo } = useQuery(authQueries.info());
   const { mutate: logout, isPending } = useMutation({
     mutationFn: authApi.logout,
     onSuccess: () => {
-      useAuthStore.getState().logout();
       // 라우터로 이동하면 ProtectedRoute나 GuestRoute가 먼저 반응해 다른 경로로 보낸다.
       window.location.replace(ROUTES.login);
     },
@@ -40,7 +41,9 @@ export function SidebarContent() {
         <div className="flex items-center gap-16 px-margin-md pt-10 pb-16">
           <div className="flex min-w-0 flex-1 items-center gap-6">
             <Icon name="circle-user-round" size="xs" className="text-object-alternative" />
-            <p className="truncate text-label-sm text-object-bolder">계정명</p>
+            <p className="truncate text-label-sm text-object-bolder">
+              {authInfo?.name ?? <EmptyValue />}
+            </p>
           </div>
           <LabelButton hierarchy="tertiary" size="sm" loading={isPending} onClick={handleLogout}>
             로그아웃

@@ -1,24 +1,39 @@
 import { MultiSelectField } from "@jects/jds";
-import { useController, useFormContext } from "react-hook-form";
+import {
+  type Control,
+  type FieldPathByValue,
+  type FieldValues,
+  useController,
+} from "react-hook-form";
 
 import { INTERESTED_DOMAIN_LABELS } from "@/constants/apply";
 import { toOptions } from "@/utils/toOptions";
 
-import { MAX_INTERESTED_DOMAINS, type SemesterMemberFormValues } from "./schemas";
+import { MAX_INTERESTED_DOMAINS } from "./schemas";
 
 const INTERESTED_DOMAIN_OPTIONS = toOptions(
   Object.keys(INTERESTED_DOMAIN_LABELS),
   INTERESTED_DOMAIN_LABELS
 );
 
-export function InterestedDomainsField() {
-  const { control } = useFormContext<SemesterMemberFormValues>();
+interface InterestedDomainsFieldProps<TValues extends FieldValues> {
+  control: Control<TValues>;
+  name: FieldPathByValue<TValues, string[]>;
+  readonly?: boolean;
+}
+
+export function InterestedDomainsField<TValues extends FieldValues>({
+  control,
+  name,
+  readonly = false,
+}: InterestedDomainsFieldProps<TValues>) {
   const {
-    field: { ref, name, value, onChange, onBlur },
-  } = useController({ name: "interestedDomains", control });
+    field: { ref, value, onChange, onBlur },
+    fieldState: { error },
+  } = useController({ name, control });
 
   return (
-    <MultiSelectField readonly>
+    <MultiSelectField readonly={readonly} status={error ? "error" : "default"}>
       <MultiSelectField.Label tooltip={`최대 ${MAX_INTERESTED_DOMAINS}개까지 선택`}>
         관심 도메인
       </MultiSelectField.Label>
@@ -27,10 +42,16 @@ export function InterestedDomainsField() {
         name={name}
         options={INTERESTED_DOMAIN_OPTIONS}
         placeholder="관심 도메인을 선택해주세요"
+        maxValues={MAX_INTERESTED_DOMAINS}
         value={value ?? []}
         onChange={onChange}
         onBlur={onBlur}
       />
+      {error && (
+        <MultiSelectField.Footer>
+          <MultiSelectField.Helper>{error.message}</MultiSelectField.Helper>
+        </MultiSelectField.Footer>
+      )}
     </MultiSelectField>
   );
 }

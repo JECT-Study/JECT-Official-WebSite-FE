@@ -1,7 +1,11 @@
+import type { components } from "@ject/api-types/admin";
+
 import { httpClient } from "@/apis/httpClient";
 import { ACCOUNT_PAGE_SIZE, type AccountRole, type AccountStatus } from "@/constants/account";
 
 import { accountPageSchema } from "./schemas";
+
+export type CreateAccountRequest = components["schemas"]["AdminAccountCreateRequest"];
 
 export interface AccountListParams {
   roles: AccountRole[];
@@ -23,6 +27,10 @@ export const accountApi = {
     });
 
     return accountPageSchema.parse(data);
+  },
+
+  createAccount: async (body: CreateAccountRequest) => {
+    await httpClient.POST("/admin/accounts", { body });
   },
 
   deactivateAccounts: async (memberIds: number[]) => {

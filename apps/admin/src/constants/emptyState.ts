@@ -42,6 +42,10 @@ export const EMPTY_STATE_CONTENT = {
     header: "이미 삭제된 지원서입니다",
     body: "목록에서 다른 지원서를 선택해주세요.",
   },
+  draftApplyUnavailable: {
+    header: "삭제되었거나 이미 제출된 지원서입니다",
+    body: "목록에서 다른 지원서를 선택해주세요.",
+  },
   applyLoadFailed: {
     header: "지원서를 불러오지 못했어요",
     body: LOAD_ERROR_BODY,
@@ -65,6 +69,14 @@ export const EMPTY_STATE_CONTENT = {
   memberDeleted: {
     header: "이미 삭제된 구성원입니다",
     body: "목록에서 다른 구성원을 선택해주세요.",
+  },
+  memberCreateUnavailable: {
+    header: "구성원을 추가할 수 없어요",
+    body: LOAD_ERROR_BODY,
+  },
+  semesterEventsLoadFailed: {
+    header: "행사 목록을 불러오지 못했어요",
+    body: LOAD_ERROR_BODY,
   },
   memberLoadFailed: {
     header: "구성원 정보를 불러오지 못했어요",

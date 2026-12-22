@@ -7,22 +7,24 @@ import type { ApplyDetail } from "@/apis/apply/schemas";
 import { TOAST_CONTENT } from "@/constants/toast";
 import { showToast } from "@/utils/showToast";
 
-import type { SubmittedApplyFormValues } from "./schemas";
+import type { ApplyFormValues } from "./schemas";
 
 type QuestionInputType = "TEXT" | "URL" | "FILE";
 
 // TODO: 상세 응답에 질문의 inputType이 추가되면 제목으로 추정하지 않고 그 값을 사용한다.
-const getQuestionInputType = (title: string): QuestionInputType => {
+function getQuestionInputType(title: string): QuestionInputType {
   if (title.includes("포트폴리오")) return "FILE";
   if (title.includes("GitHub") || title.includes("블로그")) return "URL";
   return "TEXT";
-};
+}
 
 // 스킴 없이 입력한 주소가 상대 경로로 열리지 않도록 https를 붙인다.
-const toExternalUrl = (url: string) => (/^https?:\/\//i.test(url) ? url : `https://${url}`);
+function toExternalUrl(url: string) {
+  return /^https?:\/\//i.test(url) ? url : `https://${url}`;
+}
 
 // 다른 출처의 URL에는 download 속성이 무시되므로 blob으로 받아 원래 파일명으로 저장한다.
-const downloadFile = async (fileUrl: string, fileName: string) => {
+async function downloadFile(fileUrl: string, fileName: string) {
   try {
     const response = await fetch(fileUrl);
     if (!response.ok) throw new Error(`파일 다운로드 실패: ${response.status}`);
@@ -35,7 +37,7 @@ const downloadFile = async (fileUrl: string, fileName: string) => {
   } catch {
     showToast(TOAST_CONTENT.downloadFileFailed);
   }
-};
+}
 
 interface EmptyAnswerProps {
   children: string;
@@ -51,8 +53,8 @@ interface PortfolioFilesProps {
 }
 
 function PortfolioFiles({ isEditing, portfolios }: PortfolioFilesProps) {
-  const { setValue } = useFormContext<SubmittedApplyFormValues>();
-  const deletePortfolioIds = useWatch<SubmittedApplyFormValues, "deletePortfolioIds">({
+  const { setValue } = useFormContext<ApplyFormValues>();
+  const deletePortfolioIds = useWatch<ApplyFormValues, "deletePortfolioIds">({
     name: "deletePortfolioIds",
     defaultValue: [],
   });
@@ -107,7 +109,7 @@ interface AnswerFieldProps {
 }
 
 function AnswerField({ isEditing, inputType, index, answer, portfolios }: AnswerFieldProps) {
-  const { register } = useFormContext<SubmittedApplyFormValues>();
+  const { register } = useFormContext<ApplyFormValues>();
 
   switch (inputType) {
     case "TEXT":

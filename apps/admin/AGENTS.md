@@ -25,7 +25,6 @@ src/
 ├── components/       # 도메인별 컴포넌트 (layout, common 등)
 ├── apis/             # httpClient, queryClient, 도메인별 api/schemas/queries
 ├── hooks/
-├── stores/           # Zustand 스토어
 ├── constants/        # 경로, 엔드포인트 등 상수
 ├── styles/           # globals.css
 ├── utils/            # 포맷, 변환, 검증 등 공용 함수

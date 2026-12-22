@@ -5591,6 +5591,7 @@
           "semesterName",
           "startDate",
           "submittedApplyCount",
+          "tempSavedApplyCount",
           "title",
           "waitlistedCount"
         ],
@@ -5601,8 +5602,7 @@
             "format": "int64"
           },
           "title": {
-            "type": "string",
-            "nullable": true
+            "type": "string"
           },
           "semesterId": {
             "type": "integer",
@@ -5628,6 +5628,10 @@
             "format": "date-time"
           },
           "submittedApplyCount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "tempSavedApplyCount": {
             "type": "integer",
             "format": "int64"
           },
@@ -7270,8 +7274,7 @@
         "properties": {
           "recruitTitle": {
             "type": "string",
-            "description": "조회 중인 모집 공고 제목",
-            "nullable": true
+            "description": "조회 중인 모집 공고 제목"
           },
           "content": {
             "type": "array",
@@ -7382,8 +7385,7 @@
         "properties": {
           "recruitTitle": {
             "type": "string",
-            "description": "조회 중인 모집 공고 제목",
-            "nullable": true
+            "description": "조회 중인 모집 공고 제목"
           },
           "content": {
             "type": "array",

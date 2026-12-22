@@ -31,7 +31,9 @@ const columns = columnHelper.columns([
   columnHelper.accessor("jobFamily", { header: "직군" }),
 ]);
 
-const getMemberRowId = (member: Member) => String(member.id);
+function getMemberRowId(member: Member) {
+  return String(member.id);
+}
 
 function MembersTable({ members }: MembersTableProps) {
   const table = useDataTable({ data: members, columns, getRowId: getMemberRowId });
