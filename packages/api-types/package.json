@@ -12,7 +12,9 @@
     "gen": "openapi-typescript specs/core.json -o src/core.ts && openapi-typescript specs/admin.json -o src/admin.ts",
     "gen:errors": "node scripts/gen-error-codes.mjs",
     "fetch-spec": "node scripts/fetch-spec.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix"
   },
   "devDependencies": {
     "@ject/config": "workspace:*",

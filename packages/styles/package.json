@@ -9,7 +9,9 @@
     "./tw-merge.json": "./tw-merge.json"
   },
   "scripts": {
-    "gen": "node scripts/gen-theme.mjs"
+    "gen": "node scripts/gen-theme.mjs",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix"
   },
   "dependencies": {
     "@jects/jds": "^0.12.0"
