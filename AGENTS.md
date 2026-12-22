@@ -153,8 +153,8 @@ pnpm e2e --filter=@ject/www
   정렬도 oxfmt가 처리하므로 직접 정렬하지 않고 `pnpm format`으로 적용합니다. oxfmt 설정은
   루트 `.oxfmtrc.json` 하나입니다.
 - **Linter**: oxlint를 사용합니다. 공유 규칙은 `packages/config/oxlint/base.json`에 있으며 각
-  앱의 `.oxlintrc.json`이 `extends`로 가져옵니다. 특정 앱에만 필요한 규칙은 해당 앱의
-  `.oxlintrc.json`에 작성합니다. import 정렬은 JS 플러그인으로 실행하는
+  앱과 패키지의 `.oxlintrc.json`이 `extends`로 가져옵니다. 특정 워크스페이스에만 필요한 규칙은
+  해당 워크스페이스의 `.oxlintrc.json`에 작성합니다. import 정렬은 JS 플러그인으로 실행하는
   `eslint-plugin-simple-import-sort`가 담당합니다.
 - **커밋 메시지**: `<type>: <한국어 한 줄 요약>` 형식입니다(예: `feat: FAQ 페이지 마이그레이션`).
 - **문서와 주석**: 한국어로 작성합니다. 작성 규칙은 아래 절을 따릅니다.
