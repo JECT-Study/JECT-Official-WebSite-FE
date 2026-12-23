@@ -3,6 +3,7 @@ import { useMutation } from "@tanstack/react-query";
 
 import { accountApi, type EditAccountRequest } from "@/apis/account/api";
 import { accountQueries } from "@/apis/account/queries";
+import { authQueries } from "@/apis/auth/queries";
 import { queryClient } from "@/apis/queryClient";
 import { TOAST_CONTENT } from "@/constants/toast";
 import { showToast } from "@/utils/showToast";
@@ -30,7 +31,13 @@ export function useEditAccountMutation() {
   return useMutation({
     mutationFn: ({ memberId, body }: EditAccountVariables) =>
       accountApi.editAccount(memberId, body),
-    onSuccess: async () => {
+    onSuccess: async (_, { memberId }) => {
+      const queryKey = authQueries.info().queryKey;
+
+      if (queryClient.getQueryData(queryKey)?.memberId === memberId) {
+        void queryClient.invalidateQueries({ queryKey });
+      }
+
       await refetchAccountLists();
       showToast(TOAST_CONTENT.accountEdited);
     },
