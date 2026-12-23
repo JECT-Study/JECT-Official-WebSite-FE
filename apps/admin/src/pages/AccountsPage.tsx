@@ -45,6 +45,7 @@ import { PAGE_TITLE } from "@/constants/pageTitle";
 import { TOAST_CONTENT } from "@/constants/toast";
 import { useDeactivateAccountsMutation } from "@/hooks/account/useDeactivateAccountsMutation";
 import { useDelayedLoading } from "@/hooks/useDelayedLoading";
+import { showToast } from "@/utils/showToast";
 import { toOptions } from "@/utils/toOptions";
 
 const ACCOUNT_FILTER_FIELDS = [
@@ -118,10 +119,8 @@ function getAccountRowId(account: Account) {
 }
 
 export default function AccountsPage() {
-  const { data: isAdmin = false } = useQuery({
-    ...authQueries.info(),
-    select: (authInfo) => authInfo.isAdmin,
-  });
+  const { data: authInfo } = useQuery(authQueries.info());
+  const isAdmin = authInfo?.isAdmin ?? false;
   const [filterValues, setFilterValues] = useFilterSearchParams(ACCOUNT_FILTER_FIELDS);
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
   const [isCreateDrawerOpen, setIsCreateDrawerOpen] = useState(false);
@@ -155,7 +154,6 @@ export default function AccountsPage() {
   const drawerAccount =
     openedAccount && (accounts.find(({ id }) => id === openedAccount.id) ?? openedAccount);
   const isEmpty = data?.pages[0].content.length === 0;
-  // TODO: 목록 조회부터 ADMIN만 허용하므로 권한 라우트를 두어 진입 전에 다른 화면으로 이동시킨다.
   const isForbidden = hasErrorCode(error, "GLOBAL-7");
   // 이전 조건의 행이 보이는 동안 선택하면 화면에 없는 계정이 비활성화 대상이 되므로 막는다.
   const canSelectAccount = (account: Account) => !isPlaceholderData && account.status === "ACTIVE";
@@ -167,6 +165,10 @@ export default function AccountsPage() {
 
   const handleOpenDeactivateDialog = () => {
     const ids = selectedIds;
+    if (authInfo && ids.includes(authInfo.memberId)) {
+      showToast(TOAST_CONTENT.deactivateSelfNotAllowed);
+      return;
+    }
     void showDialog(DIALOG_CONTENT.deactivateAccounts(ids.length), {
       onPrimaryClick: () =>
         deactivateAccounts(ids, {
@@ -199,7 +201,9 @@ export default function AccountsPage() {
     data: accounts,
     columns: accountColumns,
     getRowId: getAccountRowId,
-    selection: { rowSelection, onRowSelectionChange: setRowSelection, canSelect: canSelectAccount },
+    selection: isAdmin
+      ? { rowSelection, onRowSelectionChange: setRowSelection, canSelect: canSelectAccount }
+      : undefined,
     rowClick: { onRowClick: handleRowClick },
   });
 
@@ -274,6 +278,7 @@ export default function AccountsPage() {
           key={drawerAccount.id}
           account={drawerAccount}
           canEdit={isAdmin}
+          isSelf={drawerAccount.id === authInfo?.memberId}
           open={isDrawerOpen}
           onClose={() => setIsDrawerOpen(false)}
           fallbackFocusRef={listRef}

@@ -22,6 +22,7 @@ function isAccountNotFoundError(error: unknown) {
 interface AccountDrawerProps {
   account: Account;
   canEdit: boolean;
+  isSelf: boolean;
   open: boolean;
   onClose: () => void;
   fallbackFocusRef?: RefObject<HTMLElement | null>;
@@ -30,6 +31,7 @@ interface AccountDrawerProps {
 export function AccountDrawer({
   account,
   canEdit,
+  isSelf,
   open,
   onClose,
   fallbackFocusRef,
@@ -78,7 +80,7 @@ export function AccountDrawer({
       <FormProvider {...form}>
         <form>
           <fieldset disabled={isSaving} className="min-w-0">
-            <AccountFields email={account.email} isEditing={drawer.isEditing} />
+            <AccountFields email={account.email} isEditing={drawer.isEditing} isSelf={isSelf} />
           </fieldset>
         </form>
       </FormProvider>

@@ -26,7 +26,6 @@ async function refetchAccountLists() {
   await queryClient.invalidateQueries({ queryKey });
 }
 
-// TODO: 로그인한 계정을 식별할 수 있게 되면 본인 계정의 유형과 상태는 편집 단계에서 막는다.
 export function useEditAccountMutation() {
   return useMutation({
     mutationFn: ({ memberId, body }: EditAccountVariables) =>
