@@ -1245,6 +1245,11 @@ export interface components {
              */
             name?: string | null;
             role: components["schemas"]["Role"];
+            /**
+             * @description 관리자 계정 활성화 여부
+             * @example true
+             */
+            active?: boolean | null;
         };
         /**
          * @description 관리자 계정 유형
@@ -1257,6 +1262,8 @@ export interface components {
             password: string;
         };
         AdminLoginResponse: {
+            /** Format: int64 */
+            memberId: number;
             name: string | null;
             isAdmin: boolean;
         };

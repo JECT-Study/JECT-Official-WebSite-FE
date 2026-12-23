@@ -5038,6 +5038,12 @@
           },
           "role": {
             "$ref": "#/components/schemas/Role"
+          },
+          "active": {
+            "type": "boolean",
+            "description": "관리자 계정 활성화 여부",
+            "nullable": true,
+            "example": true
           }
         },
         "description": "관리자 계정 생성 요청"
@@ -5078,10 +5084,15 @@
       "AdminLoginResponse": {
         "required": [
           "isAdmin",
+          "memberId",
           "name"
         ],
         "type": "object",
         "properties": {
+          "memberId": {
+            "type": "integer",
+            "format": "int64"
+          },
           "name": {
             "type": "string",
             "nullable": true
