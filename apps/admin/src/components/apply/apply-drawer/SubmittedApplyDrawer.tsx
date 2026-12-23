@@ -102,7 +102,7 @@ export function SubmittedApplyDrawer({
     isDeletedError: isApplyDeletedError,
   });
 
-  useInvalidateListsOnApplyUnavailable(isDeleted, errorUpdatedAt);
+  useInvalidateListsOnApplyUnavailable(applyId, isDeleted, errorUpdatedAt);
 
   const openDeleteDialog = () => {
     void showDialog(DIALOG_CONTENT.deleteApply, {
