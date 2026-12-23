@@ -48,6 +48,90 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/members/supporters/{memberActivityId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 운영 서포터즈 구성원 상세 조회
+         * @description 운영 서포터즈 구성원을 상세 조회합니다.
+         */
+        get: operations["getAdminMemberSupportersDetail"];
+        /**
+         * 운영 서포터즈 구성원 수정
+         * @description 전달한 활동 ID에 해당하는 운영 서포터즈 구성원의 전체 정보를 수정하며 null인 선택값은 초기화합니다.
+         */
+        put: operations["editAdminMemberSupporters"];
+        post?: never;
+        /**
+         * 운영 서포터즈 구성원 삭제
+         * @description 전달한 활동 ID에 해당하는 운영 서포터즈 구성원을 삭제합니다.
+         */
+        delete: operations["deleteAdminMemberSupporters"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/members/semester/{memberActivityId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 일반 구성원 단건 조회
+         * @description 일반 구성원 정보와 기수별 행사 참여 상태를 조회합니다.
+         */
+        get: operations["getMemberSemester"];
+        /**
+         * 일반 구성원 수정
+         * @description 일반 구성원의 기본정보와 활동정보를 수정합니다.
+         */
+        put: operations["editAdminMemberSemester"];
+        post?: never;
+        /**
+         * 일반 구성원 삭제
+         * @description 일반 구성원을 삭제합니다.
+         */
+        delete: operations["deleteAdminMemberSemester"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/members/makers/{memberActivityId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 메이커스팀 구성원 상세 조회
+         * @description 메이커스팀 구성원을 상세 조회합니다.
+         */
+        get: operations["getAdminMemberMakersDetail"];
+        /**
+         * 메이커스팀 구성원 수정
+         * @description 전달한 활동 ID에 해당하는 메이커스팀 구성원의 전체 정보를 수정하며 null인 선택값은 초기화합니다.
+         */
+        put: operations["editAdminMemberMakers"];
+        post?: never;
+        /**
+         * 메이커스팀 구성원 삭제
+         * @description 전달한 활동 ID에 해당하는 메이커스팀 구성원을 삭제합니다.
+         */
+        delete: operations["deleteAdminMemberMakers"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/mails/scenarios/{scenarioId}": {
         parameters: {
             query?: never;
@@ -135,7 +219,7 @@ export interface paths {
         put?: never;
         /**
          * 기수별 행사 일괄 편집
-         * @description 선택한 기수의 행사 추가와 이름 수정을 원자적으로 처리합니다.
+         * @description 선택한 기수의 행사 추가·수정·삭제를 한 트랜잭션으로 처리합니다.
          */
         post: operations["editEvents"];
         delete?: never;
@@ -286,7 +370,8 @@ export interface paths {
          * @description 새로운 메일 발송 시나리오를 생성합니다.
          */
         post: operations["createScenario"];
-        delete?: never;
+        /** 메일 템플릿 다건 삭제 */
+        delete: operations["deleteScenarios"];
         options?: never;
         head?: never;
         patch?: never;
@@ -485,62 +570,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/admin/members/supporters/{memberActivityId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * 운영 서포터즈 구성원 상세 조회
-         * @description 운영 서포터즈 구성원을 상세 조회합니다.
-         */
-        get: operations["getAdminMemberSupportersDetail"];
-        put?: never;
-        post?: never;
-        /**
-         * 운영 서포터즈 구성원 삭제
-         * @description 전달한 활동 ID에 해당하는 운영 서포터즈 구성원을 삭제합니다.
-         */
-        delete: operations["deleteAdminMemberSupporters"];
-        options?: never;
-        head?: never;
-        /**
-         * 운영 서포터즈 구성원 수정
-         * @description 전달한 활동 ID에 해당하는 운영 서포터즈 구성원의 입력된 정보만 수정합니다.
-         */
-        patch: operations["editAdminMemberSupporters"];
-        trace?: never;
-    };
-    "/admin/members/semester/{memberActivityId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * 일반 구성원 단건 조회
-         * @description 일반 구성원 정보와 기수별 행사 참여 상태를 조회합니다.
-         */
-        get: operations["getMemberSemester"];
-        put?: never;
-        post?: never;
-        /**
-         * 일반 구성원 삭제
-         * @description 일반 구성원을 삭제합니다.
-         */
-        delete: operations["deleteAdminMemberSemester"];
-        options?: never;
-        head?: never;
-        /**
-         * 일반 구성원 수정
-         * @description 일반 구성원의 기본정보와 활동정보를 수정합니다.
-         */
-        patch: operations["editAdminMemberSemester"];
-        trace?: never;
-    };
     "/admin/members/semester/{memberActivityId}/event-participation": {
         parameters: {
             query?: never;
@@ -559,34 +588,6 @@ export interface paths {
          * @description 일반 구성원의 기수별 행사 참여 상태를 수정합니다. 참여 상태가 null이면 미지정 처리합니다.
          */
         patch: operations["editEventParticipation"];
-        trace?: never;
-    };
-    "/admin/members/makers/{memberActivityId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * 메이커스팀 구성원 상세 조회
-         * @description 메이커스팀 구성원을 상세 조회합니다.
-         */
-        get: operations["getAdminMemberMakersDetail"];
-        put?: never;
-        post?: never;
-        /**
-         * 메이커스팀 구성원 삭제
-         * @description 전달한 활동 ID에 해당하는 메이커스팀 구성원을 삭제합니다.
-         */
-        delete: operations["deleteAdminMemberMakers"];
-        options?: never;
-        head?: never;
-        /**
-         * 메이커스팀 구성원 수정
-         * @description 전달한 활동 ID에 해당하는 메이커스팀 구성원의 입력된 정보만 수정합니다.
-         */
-        patch: operations["editAdminMemberMakers"];
         trace?: never;
     };
     "/admin/applies/waitlist-orders": {
@@ -1010,14 +1011,225 @@ export interface components {
             semesterId?: number;
             faqsOrNull?: components["schemas"]["RecruitFaq"][];
         };
+        /**
+         * @description 활동 상태
+         * @example ACTIVE
+         * @enum {string}
+         */
+        ActivityStatus: "ACTIVE" | "COMPLETED" | "WITHDRAWN" | "ENDED" | "DROPOUT" | "ACTIVE" | "ENDED" | "DROPOUT";
+        /** @description 운영 서포터즈 구성원 전체 정보 수정 요청. null인 선택값은 초기화 */
+        UpdateMemberSupportersRequest: {
+            /**
+             * @description 이름
+             * @example 김젝트
+             */
+            name: string;
+            /**
+             * @description 전화번호
+             * @example 01012345678
+             */
+            phoneNumber: string;
+            /**
+             * @description 이메일
+             * @example supporter@ject.kr
+             */
+            email: string;
+            jobFamily: components["schemas"]["JobFamily"];
+            recruitTypeDetail: components["schemas"]["RecruitTypeDetail"];
+            activityStatus: components["schemas"]["ActivityStatus"];
+            /**
+             * Format: date
+             * @description 활동 시작일
+             * @example 2026-01-01
+             */
+            startDate?: string | null;
+            /**
+             * Format: date
+             * @description 활동 종료일
+             * @example 2026-12-31
+             */
+            endDate?: string | null;
+            /**
+             * @description 활동 증명서 번호
+             * @example JECT-SUPPORTERS-001
+             */
+            activityCertNumber?: string | null;
+            /**
+             * @description 비고
+             * @example 차기 활동 참여 희망
+             */
+            memo?: string | null;
+        };
+        /**
+         * @description 구성원 신분
+         * @example EMPLOYEE
+         * @enum {string}
+         */
+        CareerDetails: "STUDENT" | "EXPECTED_GRADUATE" | "JOB_SEEKER" | "BETWEEN_JOBS" | "EMPLOYEE" | "STUDENT" | "EXPECTED_GRADUATE" | "JOB_SEEKER" | "BETWEEN_JOBS" | "EMPLOYEE";
+        /** @description 일반 구성원 전체 정보 수정 요청. null인 선택값은 초기화 */
+        EditMemberSemesterRequest: {
+            /**
+             * @description 이름
+             * @example 김젝트
+             */
+            name: string;
+            /**
+             * @description 이메일
+             * @example member@ject.kr
+             */
+            email: string;
+            /**
+             * @description 전화번호
+             * @example 01012345678
+             */
+            phoneNumber: string;
+            jobFamily: components["schemas"]["JobFamily"];
+            recruitTypeDetail: components["schemas"]["RecruitTypeDetail"];
+            activityStatus: components["schemas"]["ActivityStatus"];
+            careerDetails: components["schemas"]["CareerDetails"];
+            /**
+             * Format: int64
+             * @description 기수 ID
+             * @example 2
+             */
+            semesterId: number;
+            /**
+             * Format: int64
+             * @description 팀 ID. null이면 팀 소속 해제
+             * @example 5
+             */
+            teamId?: number | null;
+            experiencePeriod?: components["schemas"]["ExperiencePeriod"];
+            /**
+             * @description 비고
+             * @example 일반 구성원 비고
+             */
+            memo?: string | null;
+            /**
+             * @description 관심 도메인 목록(1~3개)
+             * @example [
+             *       "커머스",
+             *       "핀테크"
+             *     ]
+             */
+            interestedDomains?: (string | null)[] | null;
+            region?: components["schemas"]["Region"];
+            /**
+             * @description 활동 증명서 번호
+             * @example JECT-SEMESTER-001
+             */
+            activityCertNumber?: string | null;
+            /**
+             * @description 1차 활동 리뷰
+             * @example https://example.com/review/1
+             */
+            firstReview?: string | null;
+            /**
+             * @description 2차 활동 리뷰
+             * @example https://example.com/review/2
+             */
+            secondReview?: string | null;
+        };
+        /**
+         * @description 직무 관련 경험 기간
+         * @example ONE_TO_TWO
+         * @enum {string|null}
+         */
+        ExperiencePeriod: "NONE" | "ONE_TO_TWO" | "THREE_TO_FOUR" | "FIVE_PLUS" | "NONE" | "ONE_TO_TWO" | "THREE_TO_FOUR" | "FIVE_PLUS" | null;
+        /**
+         * @description 거주 지역
+         * @example SEOUL
+         * @enum {string|null}
+         */
+        Region: "SEOUL" | "GYEONGGI" | "INCHEON" | "BUSAN" | "DAEGU" | "DAEJEON" | "GWANGJU" | "ULSAN" | "SEJONG" | "GANGWON" | "CHUNGBUK" | "CHUNGNAM" | "JEONBUK" | "JEONNAM" | "GYEONGBUK" | "GYEONGNAM" | "JEJU" | "OVERSEAS" | null;
+        /**
+         * @description 연사 가능 여부
+         * @example CONSIDER_LATER
+         * @enum {string|null}
+         */
+        Availability: "UNAVAILABLE" | "CONSIDER_LATER" | "AVAILABLE_BY_TOPIC" | "HIGHLY_AVAILABLE" | "UNAVAILABLE" | "CONSIDER_LATER" | "AVAILABLE_BY_TOPIC" | "HIGHLY_AVAILABLE" | null;
+        /**
+         * @description 경력 수준
+         * @example JUNIOR
+         * @enum {string}
+         */
+        CareerLevel: "JOB_SEEKING" | "JUNIOR" | "MIDDLE" | "SENIOR" | "JOB_SEEKING" | "JUNIOR" | "MIDDLE" | "SENIOR";
+        /**
+         * @description 메이커스팀 소속
+         * @example TEAM_1
+         * @enum {string}
+         */
+        MakersTeam: "TEAM_1" | "TEAM_2" | "TEAM_1" | "TEAM_2";
+        /** @description 메이커스팀 구성원 전체 정보 수정 요청. null인 선택값은 초기화 */
+        UpdateMemberMakersRequest: {
+            /**
+             * @description 이름
+             * @example 김젝트
+             */
+            name: string;
+            /**
+             * @description 이메일
+             * @example member@ject.kr
+             */
+            email: string;
+            /**
+             * @description 전화번호
+             * @example 01012345678
+             */
+            phoneNumber: string;
+            jobFamily: components["schemas"]["JobFamily"];
+            careerDetails: components["schemas"]["CareerDetails"];
+            makersTeam: components["schemas"]["MakersTeam"];
+            recruitTypeDetail: components["schemas"]["RecruitTypeDetail"];
+            activityStatus: components["schemas"]["ActivityStatus"];
+            region?: components["schemas"]["Region"];
+            /**
+             * @description 관심 도메인 목록(1~3개)
+             * @example [
+             *       "커머스",
+             *       "핀테크"
+             *     ]
+             */
+            interestedDomains?: (string | null)[] | null;
+            experiencePeriod?: components["schemas"]["ExperiencePeriod"];
+            mentoringAvailability?: components["schemas"]["Availability"];
+            projectSupplementAvailability?: components["schemas"]["Availability"];
+            speakerAvailability?: components["schemas"]["Availability"];
+            careerLevel: components["schemas"]["CareerLevel"];
+            /**
+             * @description 보유 기술
+             * @example Java, Spring
+             */
+            skills?: string | null;
+            /**
+             * @description 회사
+             * @example 젝트
+             */
+            company?: string | null;
+            /**
+             * @description 공유 가능한 전문 주제
+             * @example Spring 성능 최적화
+             */
+            expertTopics?: string | null;
+            /**
+             * @description 활동 증명서 번호
+             * @example JECT-MAKERS-001
+             */
+            activityCertNumber?: string | null;
+            /**
+             * @description 비고
+             * @example 차기 프로젝트 참여 희망
+             */
+            memo?: string | null;
+        };
         /** @enum {string} */
         MailScenarioCategory: "GENERAL" | "CLUB_MEMBER" | "MAKERS" | "SUPPORTERS";
         MailScenarioRequest: {
             name: string;
             category: components["schemas"]["MailScenarioCategory"];
             type: components["schemas"]["MailScenarioType"];
-            scenarioCode: string;
             subjectTemplate: string;
+            /** @description 변수 치환 전 HTML 서식을 제외하고 공백 포함 500자 이하 */
             bodyTemplate: string;
             active: boolean;
         };
@@ -1029,15 +1241,12 @@ export interface components {
             name: string;
             category: components["schemas"]["MailScenarioCategory"];
             type: components["schemas"]["MailScenarioType"];
-            scenarioCode: string;
             subjectTemplate: string;
             bodyTemplate: string;
             active: boolean;
             /** Format: date-time */
             createdAt: string;
         };
-        /** @enum {string} */
-        CareerDetails: "STUDENT" | "EXPECTED_GRADUATE" | "JOB_SEEKER" | "BETWEEN_JOBS" | "EMPLOYEE";
         EditApplyRequest: {
             name: string;
             phoneNumber: string;
@@ -1053,10 +1262,6 @@ export interface components {
             };
             deletePortfolioIds?: number[];
         };
-        /** @enum {string} */
-        ExperiencePeriod: "NONE" | "ONE_TO_TWO" | "THREE_TO_FOUR" | "FIVE_PLUS";
-        /** @enum {string} */
-        Region: "SEOUL" | "GYEONGGI" | "INCHEON" | "BUSAN" | "DAEGU" | "DAEJEON" | "GWANGJU" | "ULSAN" | "SEJONG" | "GANGWON" | "CHUNGBUK" | "CHUNGNAM" | "JEONBUK" | "JEONNAM" | "GYEONGBUK" | "GYEONGNAM" | "JEJU" | "OVERSEAS";
         /** @enum {string} */
         SelectionResult: "UNDECIDED" | "PASSED" | "WAITLISTED" | "FAILED";
         RecruitRegisterRequest: {
@@ -1086,6 +1291,14 @@ export interface components {
             type: components["schemas"]["SemesterEventType"];
             created?: components["schemas"]["CreateSemesterEventRequest"][];
             updated?: components["schemas"]["UpdateSemesterEventRequest"][];
+            /**
+             * @description 삭제할 행사 ID 목록
+             * @example [
+             *       2,
+             *       3
+             *     ]
+             */
+            deleted?: number[];
         };
         /** @enum {string} */
         SemesterEventType: "SURVEY" | "EVENT";
@@ -1094,8 +1307,6 @@ export interface components {
             id: number;
             name: string;
         };
-        /** @enum {string} */
-        ActivityStatus: "ACTIVE" | "COMPLETED" | "WITHDRAWN" | "ENDED" | "DROPOUT";
         CreateMemberSupportersRequest: {
             name: string;
             phoneNumber: string;
@@ -1127,10 +1338,6 @@ export interface components {
             interestedDomains?: string[];
             region?: components["schemas"]["Region"];
         };
-        /** @enum {string} */
-        Availability: "UNAVAILABLE" | "CONSIDER_LATER" | "AVAILABLE_BY_TOPIC" | "HIGHLY_AVAILABLE";
-        /** @enum {string} */
-        CareerLevel: "UNDER_1_YEAR" | "JUNIOR" | "MIDDLE" | "SENIOR";
         CreateMemberMakersRequest: {
             name: string;
             email: string;
@@ -1146,15 +1353,13 @@ export interface components {
             mentoringAvailability?: components["schemas"]["Availability"];
             projectSupplementAvailability?: components["schemas"]["Availability"];
             speakerAvailability?: components["schemas"]["Availability"];
-            careerLevel?: components["schemas"]["CareerLevel"];
+            careerLevel: components["schemas"]["CareerLevel"];
             skills?: string;
             company?: string;
             expertTopics?: string;
             activityCertNumber?: string;
             memo?: string;
         };
-        /** @enum {string} */
-        MakersTeam: "TEAM_1" | "TEAM_2";
         PreviewMailRequest: {
             /** Format: int64 */
             scenarioId: number;
@@ -1267,113 +1472,6 @@ export interface components {
             name: string | null;
             isAdmin: boolean;
         };
-        /** @description 운영 서포터즈 구성원 수정 요청. 전달하지 않은 항목은 기존 값 유지 */
-        UpdateMemberSupportersRequest: {
-            /**
-             * @description 이름
-             * @example 김젝트
-             */
-            name?: string | null;
-            /**
-             * @description 전화번호
-             * @example 01012345678
-             */
-            phoneNumber?: string | null;
-            /**
-             * @description 이메일
-             * @example supporter@ject.kr
-             */
-            email?: string | null;
-            jobFamily?: components["schemas"]["JobFamily"];
-            recruitTypeDetail?: components["schemas"]["RecruitTypeDetail"];
-            activityStatus?: components["schemas"]["ActivityStatus"];
-            /**
-             * Format: date
-             * @description 활동 시작일
-             * @example 2026-01-01
-             */
-            startDate?: string | null;
-            /**
-             * Format: date
-             * @description 활동 종료일
-             * @example 2026-12-31
-             */
-            endDate?: string | null;
-            /**
-             * @description 활동 증명서 번호
-             * @example JECT-SUPPORTERS-001
-             */
-            activityCertNumber?: string | null;
-            /**
-             * @description 비고
-             * @example 차기 활동 참여 희망
-             */
-            memo?: string | null;
-        };
-        /** @description 일반 구성원 편집 요청. 전달하지 않은 항목은 기존 값 유지 */
-        EditMemberSemesterRequest: {
-            /**
-             * @description 이름
-             * @example 김젝트
-             */
-            name?: string | null;
-            /**
-             * @description 이메일
-             * @example member@ject.kr
-             */
-            email?: string | null;
-            /**
-             * @description 전화번호
-             * @example 01012345678
-             */
-            phoneNumber?: string | null;
-            jobFamily?: components["schemas"]["JobFamily"];
-            recruitTypeDetail?: components["schemas"]["RecruitTypeDetail"];
-            activityStatus?: components["schemas"]["ActivityStatus"];
-            careerDetails?: components["schemas"]["CareerDetails"];
-            /**
-             * Format: int64
-             * @description 기수 ID. 전달하면 팀 소속도 함께 편집
-             * @example 2
-             */
-            semesterId?: number | null;
-            /**
-             * Format: int64
-             * @description 팀 ID. 단독 전달 시 현재 기수의 팀으로 편집
-             * @example 5
-             */
-            teamId?: number | null;
-            experiencePeriod?: components["schemas"]["ExperiencePeriod"];
-            /**
-             * @description 비고
-             * @example 일반 구성원 비고
-             */
-            memo?: string | null;
-            /**
-             * @description 관심 도메인 목록(1~3개)
-             * @example [
-             *       "커머스",
-             *       "핀테크"
-             *     ]
-             */
-            interestedDomains?: (string | null)[] | null;
-            region?: components["schemas"]["Region"];
-            /**
-             * @description 활동 증명서 번호
-             * @example JECT-SEMESTER-001
-             */
-            activityCertNumber?: string | null;
-            /**
-             * @description 1차 활동 리뷰
-             * @example https://example.com/review/1
-             */
-            firstReview?: string | null;
-            /**
-             * @description 2차 활동 리뷰
-             * @example https://example.com/review/2
-             */
-            secondReview?: string | null;
-        };
         /** @description 일반 구성원 행사 참여 상태 수정 요청 */
         EditEventParticipationRequest: {
             /**
@@ -1390,68 +1488,6 @@ export interface components {
          * @enum {string|null}
          */
         ParticipationStatus: "ATTENDED" | "ABSENT" | "PARTICIPATED" | "NOT_PARTICIPATED" | "ATTENDED" | "ABSENT" | "PARTICIPATED" | "NOT_PARTICIPATED" | null;
-        /** @description 메이커스팀 구성원 수정 요청. 전달하지 않은 항목은 기존 값 유지 */
-        UpdateMemberMakersRequest: {
-            /**
-             * @description 이름
-             * @example 김젝트
-             */
-            name?: string | null;
-            /**
-             * @description 이메일
-             * @example member@ject.kr
-             */
-            email?: string | null;
-            /**
-             * @description 전화번호
-             * @example 01012345678
-             */
-            phoneNumber?: string | null;
-            jobFamily?: components["schemas"]["JobFamily"];
-            careerDetails?: components["schemas"]["CareerDetails"];
-            makersTeam?: components["schemas"]["MakersTeam"];
-            recruitTypeDetail?: components["schemas"]["RecruitTypeDetail"];
-            activityStatus?: components["schemas"]["ActivityStatus"];
-            region?: components["schemas"]["Region"];
-            /**
-             * @description 관심 도메인 목록(1~3개)
-             * @example [
-             *       "커머스",
-             *       "핀테크"
-             *     ]
-             */
-            interestedDomains?: (string | null)[] | null;
-            experiencePeriod?: components["schemas"]["ExperiencePeriod"];
-            mentoringAvailability?: components["schemas"]["Availability"];
-            projectSupplementAvailability?: components["schemas"]["Availability"];
-            speakerAvailability?: components["schemas"]["Availability"];
-            careerLevel?: components["schemas"]["CareerLevel"];
-            /**
-             * @description 보유 기술
-             * @example Java, Spring
-             */
-            skills?: string | null;
-            /**
-             * @description 회사
-             * @example 젝트
-             */
-            company?: string | null;
-            /**
-             * @description 공유 가능한 전문 주제
-             * @example Spring 성능 최적화
-             */
-            expertTopics?: string | null;
-            /**
-             * @description 활동 증명서 번호
-             * @example JECT-MAKERS-001
-             */
-            activityCertNumber?: string | null;
-            /**
-             * @description 비고
-             * @example 차기 프로젝트 참여 희망
-             */
-            memo?: string | null;
-        };
         EditWaitlistOrderRequest: {
             /** Format: int64 */
             recruitId: number;
@@ -2087,6 +2123,17 @@ export interface components {
              */
             memberActivityIds: number[];
         };
+        DeleteMailScenariosRequest: {
+            /**
+             * @description 삭제할 메일 템플릿 ID 목록(중복 불가)
+             * @example [
+             *       1,
+             *       2,
+             *       3
+             *     ]
+             */
+            scenarioIds: number[];
+        };
         /** @description 지원서 일괄 삭제 요청 */
         SubmittedApplyBulkDeleteRequest: {
             /**
@@ -2188,6 +2235,297 @@ export interface operations {
                 "application/json": components["schemas"]["RecruitUpdateRequest"];
             };
         };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example SUCCESS */
+                        status: string;
+                        data: Record<string, never> | null;
+                        /**
+                         * Format: date-time
+                         * @example 2025-08-08T14:10:32.123
+                         */
+                        timestamp: string;
+                    };
+                };
+            };
+        };
+    };
+    getAdminMemberSupportersDetail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                memberActivityId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        /** @example SUCCESS */
+                        status: string;
+                        data: components["schemas"]["MemberSupportersDetailResponse"];
+                        /**
+                         * Format: date-time
+                         * @example 2025-08-08T14:10:32.123
+                         */
+                        timestamp: string;
+                    };
+                };
+            };
+        };
+    };
+    editAdminMemberSupporters: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                memberActivityId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateMemberSupportersRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example SUCCESS */
+                        status: string;
+                        data: Record<string, never> | null;
+                        /**
+                         * Format: date-time
+                         * @example 2025-08-08T14:10:32.123
+                         */
+                        timestamp: string;
+                    };
+                };
+            };
+        };
+    };
+    deleteAdminMemberSupporters: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                memberActivityId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example SUCCESS */
+                        status: string;
+                        data: Record<string, never> | null;
+                        /**
+                         * Format: date-time
+                         * @example 2025-08-08T14:10:32.123
+                         */
+                        timestamp: string;
+                    };
+                };
+            };
+        };
+    };
+    getMemberSemester: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                memberActivityId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        /** @example SUCCESS */
+                        status: string;
+                        data: components["schemas"]["MemberSemesterResponse"];
+                        /**
+                         * Format: date-time
+                         * @example 2025-08-08T14:10:32.123
+                         */
+                        timestamp: string;
+                    };
+                };
+            };
+        };
+    };
+    editAdminMemberSemester: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                memberActivityId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EditMemberSemesterRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example SUCCESS */
+                        status: string;
+                        data: Record<string, never> | null;
+                        /**
+                         * Format: date-time
+                         * @example 2025-08-08T14:10:32.123
+                         */
+                        timestamp: string;
+                    };
+                };
+            };
+        };
+    };
+    deleteAdminMemberSemester: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                memberActivityId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example SUCCESS */
+                        status: string;
+                        data: Record<string, never> | null;
+                        /**
+                         * Format: date-time
+                         * @example 2025-08-08T14:10:32.123
+                         */
+                        timestamp: string;
+                    };
+                };
+            };
+        };
+    };
+    getAdminMemberMakersDetail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                memberActivityId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        /** @example SUCCESS */
+                        status: string;
+                        data: components["schemas"]["MemberMakersDetailResponse"];
+                        /**
+                         * Format: date-time
+                         * @example 2025-08-08T14:10:32.123
+                         */
+                        timestamp: string;
+                    };
+                };
+            };
+        };
+    };
+    editAdminMemberMakers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                memberActivityId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateMemberMakersRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example SUCCESS */
+                        status: string;
+                        data: Record<string, never> | null;
+                        /**
+                         * Format: date-time
+                         * @example 2025-08-08T14:10:32.123
+                         */
+                        timestamp: string;
+                    };
+                };
+            };
+        };
+    };
+    deleteAdminMemberMakers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                memberActivityId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description OK */
             200: {
@@ -2902,6 +3240,40 @@ export interface operations {
             };
         };
     };
+    deleteScenarios: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeleteMailScenariosRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        /** @example SUCCESS */
+                        status: string;
+                        /** Format: int32 */
+                        data: number;
+                        /**
+                         * Format: date-time
+                         * @example 2025-08-08T14:10:32.123
+                         */
+                        timestamp: string;
+                    };
+                };
+            };
+        };
+    };
     preview: {
         parameters: {
             query?: never;
@@ -3273,200 +3645,6 @@ export interface operations {
             };
         };
     };
-    getAdminMemberSupportersDetail: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                memberActivityId: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": {
-                        /** @example SUCCESS */
-                        status: string;
-                        data: components["schemas"]["MemberSupportersDetailResponse"];
-                        /**
-                         * Format: date-time
-                         * @example 2025-08-08T14:10:32.123
-                         */
-                        timestamp: string;
-                    };
-                };
-            };
-        };
-    };
-    deleteAdminMemberSupporters: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                memberActivityId: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        /** @example SUCCESS */
-                        status: string;
-                        data: Record<string, never> | null;
-                        /**
-                         * Format: date-time
-                         * @example 2025-08-08T14:10:32.123
-                         */
-                        timestamp: string;
-                    };
-                };
-            };
-        };
-    };
-    editAdminMemberSupporters: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                memberActivityId: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateMemberSupportersRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        /** @example SUCCESS */
-                        status: string;
-                        data: Record<string, never> | null;
-                        /**
-                         * Format: date-time
-                         * @example 2025-08-08T14:10:32.123
-                         */
-                        timestamp: string;
-                    };
-                };
-            };
-        };
-    };
-    getMemberSemester: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                memberActivityId: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": {
-                        /** @example SUCCESS */
-                        status: string;
-                        data: components["schemas"]["MemberSemesterResponse"];
-                        /**
-                         * Format: date-time
-                         * @example 2025-08-08T14:10:32.123
-                         */
-                        timestamp: string;
-                    };
-                };
-            };
-        };
-    };
-    deleteAdminMemberSemester: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                memberActivityId: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        /** @example SUCCESS */
-                        status: string;
-                        data: Record<string, never> | null;
-                        /**
-                         * Format: date-time
-                         * @example 2025-08-08T14:10:32.123
-                         */
-                        timestamp: string;
-                    };
-                };
-            };
-        };
-    };
-    editAdminMemberSemester: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                memberActivityId: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["EditMemberSemesterRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        /** @example SUCCESS */
-                        status: string;
-                        data: Record<string, never> | null;
-                        /**
-                         * Format: date-time
-                         * @example 2025-08-08T14:10:32.123
-                         */
-                        timestamp: string;
-                    };
-                };
-            };
-        };
-    };
     editEventParticipation: {
         parameters: {
             query?: never;
@@ -3479,103 +3657,6 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["EditEventParticipationRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        /** @example SUCCESS */
-                        status: string;
-                        data: Record<string, never> | null;
-                        /**
-                         * Format: date-time
-                         * @example 2025-08-08T14:10:32.123
-                         */
-                        timestamp: string;
-                    };
-                };
-            };
-        };
-    };
-    getAdminMemberMakersDetail: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                memberActivityId: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": {
-                        /** @example SUCCESS */
-                        status: string;
-                        data: components["schemas"]["MemberMakersDetailResponse"];
-                        /**
-                         * Format: date-time
-                         * @example 2025-08-08T14:10:32.123
-                         */
-                        timestamp: string;
-                    };
-                };
-            };
-        };
-    };
-    deleteAdminMemberMakers: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                memberActivityId: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": {
-                        /** @example SUCCESS */
-                        status: string;
-                        data: Record<string, never> | null;
-                        /**
-                         * Format: date-time
-                         * @example 2025-08-08T14:10:32.123
-                         */
-                        timestamp: string;
-                    };
-                };
-            };
-        };
-    };
-    editAdminMemberMakers: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                memberActivityId: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateMemberMakersRequest"];
             };
         };
         responses: {
