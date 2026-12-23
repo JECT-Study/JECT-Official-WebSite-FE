@@ -33,6 +33,7 @@ export const ERROR_CODES = {
   "MAIL-23": { name: "DISPATCH_CANCELLATION_NOT_ALLOWED", httpStatus: 409, message: "발송 처리 시작 전의 예약만 취소할 수 있습니다." },
   "AUDIT-1": { name: "AUDIT_ACTOR_RESOLUTION_FAILED", httpStatus: 500, message: "변경이력 작업자를 식별할 수 없습니다." },
   "AUDIT-2": { name: "INVALID_AUDIT_ACTOR", httpStatus: 500, message: "변경이력 작업자 정보가 올바르지 않습니다." },
+  "AUDIT-3": { name: "DUPLICATE_AUDIT_TARGET_RESOLVER", httpStatus: 500, message: "하나의 변경에 여러 변경이력 분류 규칙이 적용되었습니다." },
   "GLOBAL-1": { name: "UNSUPPORTED_PARAMETER_TYPE", httpStatus: 400, message: "Unsupported parameter type" },
   "GLOBAL-2": { name: "RESOURCE_NOT_FOUND", httpStatus: 404, message: "Resource not found" },
   "GLOBAL-3": { name: "TEMPLATE_NOT_FOUND", httpStatus: 404, message: "Template file not found" },
