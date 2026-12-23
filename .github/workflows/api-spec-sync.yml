@@ -99,6 +99,8 @@ jobs:
         if: ${{ !cancelled() && steps.changes.outputs.changed == 'true' }}
         continue-on-error: true
         run: pnpm build
+        env:
+          NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
 
       - name: Write pull request body
         if: ${{ !cancelled() && steps.changes.outputs.changed == 'true' }}
