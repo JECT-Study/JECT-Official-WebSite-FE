@@ -150,7 +150,7 @@ export default function AccountsPage() {
   const hasSelection = selectedIds.length > 0;
   const accounts = useMemo(() => data?.pages.flatMap((page) => page.content) ?? [], [data]);
   const totalCount = data?.pages.at(-1)?.totalCount;
-  // 수정 후 필터 조건에서 벗어나 목록에 없어도 드로어를 유지하도록 연 시점의 계정으로 대신한다.
+  // 저장 후 목록에서 계정이 빠져도 닫기 애니메이션이 끝날 때까지 드로어를 유지한다.
   const drawerAccount =
     openedAccount && (accounts.find(({ id }) => id === openedAccount.id) ?? openedAccount);
   const isEmpty = data?.pages[0].content.length === 0;
