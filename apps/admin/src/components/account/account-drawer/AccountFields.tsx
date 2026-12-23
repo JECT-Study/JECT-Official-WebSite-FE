@@ -16,9 +16,12 @@ const ACTIVE_OPTIONS = [
 interface AccountFieldsProps {
   email: string;
   isEditing: boolean;
+  isSelf: boolean;
 }
 
-export function AccountFields({ email, isEditing }: AccountFieldsProps) {
+export function AccountFields({ email, isEditing, isSelf }: AccountFieldsProps) {
+  // 서버가 본인 계정의 유형 변경과 비활성화를 거부하므로 편집 단계에서 막는다.
+  const canEditAccess = isEditing && !isSelf;
   const {
     register,
     control,
@@ -49,7 +52,7 @@ export function AccountFields({ email, isEditing }: AccountFieldsProps) {
             </TextField.Footer>
           )}
         </TextField>
-        <SelectField readonly={!isEditing} status={errors.role ? "error" : "default"}>
+        <SelectField readonly={!canEditAccess} status={errors.role ? "error" : "default"}>
           <SelectField.Label>계정 유형</SelectField.Label>
           <Controller
             control={control}
@@ -83,7 +86,7 @@ export function AccountFields({ email, isEditing }: AccountFieldsProps) {
               options={ACTIVE_OPTIONS}
               value={field.value ? "active" : "inactive"}
               onChange={(value) => field.onChange(value === "active")}
-              disabled={!isEditing}
+              disabled={!canEditAccess}
             />
           )}
         />
