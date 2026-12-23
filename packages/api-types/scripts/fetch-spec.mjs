@@ -25,7 +25,7 @@ for (const { name, group } of GROUPS) {
 
   // 생성할 때마다 달라지는 예시의 timestamp를 고정해 동일한 스펙에서 diff가 발생하지 않도록 한다.
   const spec = JSON.parse(await response.text(), (key, value) =>
-    key === "timestamp" && typeof value === "string" ? EXAMPLE_TIMESTAMP : value
+    key === "timestamp" && /^\d{4}-\d{2}-\d{2}T/.test(value) ? EXAMPLE_TIMESTAMP : value
   );
 
   // 서버 응답의 키 순서와 무관하게 diff가 일정하도록 고정된 형식으로 저장한다.
