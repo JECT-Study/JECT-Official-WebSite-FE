@@ -108,7 +108,6 @@ export function AccountCreateFields() {
         <p id="account-active-label" className="text-label-md font-label-bold text-object-bolder">
           계정 상태
         </p>
-        {/* TODO: 생성 API가 active를 받기 전까지 서버가 항상 활성으로 만들므로 선택을 막아 둔다. */}
         <Controller
           control={control}
           name="active"
@@ -119,7 +118,6 @@ export function AccountCreateFields() {
               options={ACTIVE_OPTIONS}
               value={field.value ? "active" : "inactive"}
               onChange={(value) => field.onChange(value === "active")}
-              disabled
             />
           )}
         />

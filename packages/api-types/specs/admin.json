@@ -268,6 +268,525 @@
         }
       }
     },
+    "/admin/members/supporters/{memberActivityId}": {
+      "get": {
+        "tags": [
+          "AdminMemberSupporters"
+        ],
+        "summary": "운영 서포터즈 구성원 상세 조회",
+        "description": "운영 서포터즈 구성원을 상세 조회합니다.",
+        "operationId": "getAdminMemberSupportersDetail",
+        "parameters": [
+          {
+            "name": "memberActivityId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "required": [
+                    "data",
+                    "status",
+                    "timestamp"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "nullable": false,
+                      "example": "SUCCESS"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/MemberSupportersDetailResponse"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": false,
+                      "example": "2025-08-08T14:10:32.123"
+                    }
+                  },
+                  "nullable": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "AdminMemberSupporters"
+        ],
+        "summary": "운영 서포터즈 구성원 수정",
+        "description": "전달한 활동 ID에 해당하는 운영 서포터즈 구성원의 전체 정보를 수정하며 null인 선택값은 초기화합니다.",
+        "operationId": "editAdminMemberSupporters",
+        "parameters": [
+          {
+            "name": "memberActivityId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMemberSupportersRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "required": [
+                    "data",
+                    "status",
+                    "timestamp"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "nullable": false,
+                      "example": "SUCCESS"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": false,
+                      "example": "2025-08-08T14:10:32.123"
+                    }
+                  },
+                  "nullable": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "AdminMemberSupporters"
+        ],
+        "summary": "운영 서포터즈 구성원 삭제",
+        "description": "전달한 활동 ID에 해당하는 운영 서포터즈 구성원을 삭제합니다.",
+        "operationId": "deleteAdminMemberSupporters",
+        "parameters": [
+          {
+            "name": "memberActivityId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "required": [
+                    "data",
+                    "status",
+                    "timestamp"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "nullable": false,
+                      "example": "SUCCESS"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": false,
+                      "example": "2025-08-08T14:10:32.123"
+                    }
+                  },
+                  "nullable": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/members/semester/{memberActivityId}": {
+      "get": {
+        "tags": [
+          "AdminMemberSemester"
+        ],
+        "summary": "일반 구성원 단건 조회",
+        "description": "일반 구성원 정보와 기수별 행사 참여 상태를 조회합니다.",
+        "operationId": "getMemberSemester",
+        "parameters": [
+          {
+            "name": "memberActivityId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "required": [
+                    "data",
+                    "status",
+                    "timestamp"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "nullable": false,
+                      "example": "SUCCESS"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/MemberSemesterResponse"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": false,
+                      "example": "2025-08-08T14:10:32.123"
+                    }
+                  },
+                  "nullable": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "AdminMemberSemester"
+        ],
+        "summary": "일반 구성원 수정",
+        "description": "일반 구성원의 기본정보와 활동정보를 수정합니다.",
+        "operationId": "editAdminMemberSemester",
+        "parameters": [
+          {
+            "name": "memberActivityId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EditMemberSemesterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "required": [
+                    "data",
+                    "status",
+                    "timestamp"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "nullable": false,
+                      "example": "SUCCESS"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": false,
+                      "example": "2025-08-08T14:10:32.123"
+                    }
+                  },
+                  "nullable": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "AdminMemberSemester"
+        ],
+        "summary": "일반 구성원 삭제",
+        "description": "일반 구성원을 삭제합니다.",
+        "operationId": "deleteAdminMemberSemester",
+        "parameters": [
+          {
+            "name": "memberActivityId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "required": [
+                    "data",
+                    "status",
+                    "timestamp"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "nullable": false,
+                      "example": "SUCCESS"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": false,
+                      "example": "2025-08-08T14:10:32.123"
+                    }
+                  },
+                  "nullable": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/members/makers/{memberActivityId}": {
+      "get": {
+        "tags": [
+          "AdminMemberMakers"
+        ],
+        "summary": "메이커스팀 구성원 상세 조회",
+        "description": "메이커스팀 구성원을 상세 조회합니다.",
+        "operationId": "getAdminMemberMakersDetail",
+        "parameters": [
+          {
+            "name": "memberActivityId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "required": [
+                    "data",
+                    "status",
+                    "timestamp"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "nullable": false,
+                      "example": "SUCCESS"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/MemberMakersDetailResponse"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": false,
+                      "example": "2025-08-08T14:10:32.123"
+                    }
+                  },
+                  "nullable": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "AdminMemberMakers"
+        ],
+        "summary": "메이커스팀 구성원 수정",
+        "description": "전달한 활동 ID에 해당하는 메이커스팀 구성원의 전체 정보를 수정하며 null인 선택값은 초기화합니다.",
+        "operationId": "editAdminMemberMakers",
+        "parameters": [
+          {
+            "name": "memberActivityId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMemberMakersRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "required": [
+                    "data",
+                    "status",
+                    "timestamp"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "nullable": false,
+                      "example": "SUCCESS"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": false,
+                      "example": "2025-08-08T14:10:32.123"
+                    }
+                  },
+                  "nullable": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "AdminMemberMakers"
+        ],
+        "summary": "메이커스팀 구성원 삭제",
+        "description": "전달한 활동 ID에 해당하는 메이커스팀 구성원을 삭제합니다.",
+        "operationId": "deleteAdminMemberMakers",
+        "parameters": [
+          {
+            "name": "memberActivityId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "required": [
+                    "data",
+                    "status",
+                    "timestamp"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "nullable": false,
+                      "example": "SUCCESS"
+                    },
+                    "data": {
+                      "type": "object",
+                      "nullable": true
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": false,
+                      "example": "2025-08-08T14:10:32.123"
+                    }
+                  },
+                  "nullable": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/admin/mails/scenarios/{scenarioId}": {
       "put": {
         "tags": [
@@ -660,7 +1179,7 @@
           "AdminSemesterEvent"
         ],
         "summary": "기수별 행사 일괄 편집",
-        "description": "선택한 기수의 행사 추가와 이름 수정을 원자적으로 처리합니다.",
+        "description": "선택한 기수의 행사 추가·수정·삭제를 한 트랜잭션으로 처리합니다.",
         "operationId": "editEvents",
         "parameters": [
           {
@@ -1553,6 +2072,58 @@
             }
           }
         }
+      },
+      "delete": {
+        "tags": [
+          "AdminMailScenario"
+        ],
+        "summary": "메일 템플릿 다건 삭제",
+        "operationId": "deleteScenarios",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteMailScenariosRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "required": [
+                    "data",
+                    "status",
+                    "timestamp"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "nullable": false,
+                      "example": "SUCCESS"
+                    },
+                    "data": {
+                      "type": "integer",
+                      "format": "int32"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": false,
+                      "example": "2025-08-08T14:10:32.123"
+                    }
+                  },
+                  "nullable": false
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/admin/mails/scenarios/preview": {
@@ -2240,352 +2811,6 @@
         }
       }
     },
-    "/admin/members/supporters/{memberActivityId}": {
-      "get": {
-        "tags": [
-          "AdminMemberSupporters"
-        ],
-        "summary": "운영 서포터즈 구성원 상세 조회",
-        "description": "운영 서포터즈 구성원을 상세 조회합니다.",
-        "operationId": "getAdminMemberSupportersDetail",
-        "parameters": [
-          {
-            "name": "memberActivityId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "required": [
-                    "data",
-                    "status",
-                    "timestamp"
-                  ],
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "string",
-                      "nullable": false,
-                      "example": "SUCCESS"
-                    },
-                    "data": {
-                      "$ref": "#/components/schemas/MemberSupportersDetailResponse"
-                    },
-                    "timestamp": {
-                      "type": "string",
-                      "format": "date-time",
-                      "nullable": false,
-                      "example": "2025-08-08T14:10:32.123"
-                    }
-                  },
-                  "nullable": false
-                }
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "tags": [
-          "AdminMemberSupporters"
-        ],
-        "summary": "운영 서포터즈 구성원 삭제",
-        "description": "전달한 활동 ID에 해당하는 운영 서포터즈 구성원을 삭제합니다.",
-        "operationId": "deleteAdminMemberSupporters",
-        "parameters": [
-          {
-            "name": "memberActivityId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "required": [
-                    "data",
-                    "status",
-                    "timestamp"
-                  ],
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "string",
-                      "nullable": false,
-                      "example": "SUCCESS"
-                    },
-                    "data": {
-                      "type": "object",
-                      "nullable": true
-                    },
-                    "timestamp": {
-                      "type": "string",
-                      "format": "date-time",
-                      "nullable": false,
-                      "example": "2025-08-08T14:10:32.123"
-                    }
-                  },
-                  "nullable": false
-                }
-              }
-            }
-          }
-        }
-      },
-      "patch": {
-        "tags": [
-          "AdminMemberSupporters"
-        ],
-        "summary": "운영 서포터즈 구성원 수정",
-        "description": "전달한 활동 ID에 해당하는 운영 서포터즈 구성원의 입력된 정보만 수정합니다.",
-        "operationId": "editAdminMemberSupporters",
-        "parameters": [
-          {
-            "name": "memberActivityId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateMemberSupportersRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "required": [
-                    "data",
-                    "status",
-                    "timestamp"
-                  ],
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "string",
-                      "nullable": false,
-                      "example": "SUCCESS"
-                    },
-                    "data": {
-                      "type": "object",
-                      "nullable": true
-                    },
-                    "timestamp": {
-                      "type": "string",
-                      "format": "date-time",
-                      "nullable": false,
-                      "example": "2025-08-08T14:10:32.123"
-                    }
-                  },
-                  "nullable": false
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/admin/members/semester/{memberActivityId}": {
-      "get": {
-        "tags": [
-          "AdminMemberSemester"
-        ],
-        "summary": "일반 구성원 단건 조회",
-        "description": "일반 구성원 정보와 기수별 행사 참여 상태를 조회합니다.",
-        "operationId": "getMemberSemester",
-        "parameters": [
-          {
-            "name": "memberActivityId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "required": [
-                    "data",
-                    "status",
-                    "timestamp"
-                  ],
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "string",
-                      "nullable": false,
-                      "example": "SUCCESS"
-                    },
-                    "data": {
-                      "$ref": "#/components/schemas/MemberSemesterResponse"
-                    },
-                    "timestamp": {
-                      "type": "string",
-                      "format": "date-time",
-                      "nullable": false,
-                      "example": "2025-08-08T14:10:32.123"
-                    }
-                  },
-                  "nullable": false
-                }
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "tags": [
-          "AdminMemberSemester"
-        ],
-        "summary": "일반 구성원 삭제",
-        "description": "일반 구성원을 삭제합니다.",
-        "operationId": "deleteAdminMemberSemester",
-        "parameters": [
-          {
-            "name": "memberActivityId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "required": [
-                    "data",
-                    "status",
-                    "timestamp"
-                  ],
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "string",
-                      "nullable": false,
-                      "example": "SUCCESS"
-                    },
-                    "data": {
-                      "type": "object",
-                      "nullable": true
-                    },
-                    "timestamp": {
-                      "type": "string",
-                      "format": "date-time",
-                      "nullable": false,
-                      "example": "2025-08-08T14:10:32.123"
-                    }
-                  },
-                  "nullable": false
-                }
-              }
-            }
-          }
-        }
-      },
-      "patch": {
-        "tags": [
-          "AdminMemberSemester"
-        ],
-        "summary": "일반 구성원 수정",
-        "description": "일반 구성원의 기본정보와 활동정보를 수정합니다.",
-        "operationId": "editAdminMemberSemester",
-        "parameters": [
-          {
-            "name": "memberActivityId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/EditMemberSemesterRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "required": [
-                    "data",
-                    "status",
-                    "timestamp"
-                  ],
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "string",
-                      "nullable": false,
-                      "example": "SUCCESS"
-                    },
-                    "data": {
-                      "type": "object",
-                      "nullable": true
-                    },
-                    "timestamp": {
-                      "type": "string",
-                      "format": "date-time",
-                      "nullable": false,
-                      "example": "2025-08-08T14:10:32.123"
-                    }
-                  },
-                  "nullable": false
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/admin/members/semester/{memberActivityId}/event-participation": {
       "patch": {
         "tags": [
@@ -2610,179 +2835,6 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/EditEventParticipationRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "required": [
-                    "data",
-                    "status",
-                    "timestamp"
-                  ],
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "string",
-                      "nullable": false,
-                      "example": "SUCCESS"
-                    },
-                    "data": {
-                      "type": "object",
-                      "nullable": true
-                    },
-                    "timestamp": {
-                      "type": "string",
-                      "format": "date-time",
-                      "nullable": false,
-                      "example": "2025-08-08T14:10:32.123"
-                    }
-                  },
-                  "nullable": false
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/admin/members/makers/{memberActivityId}": {
-      "get": {
-        "tags": [
-          "AdminMemberMakers"
-        ],
-        "summary": "메이커스팀 구성원 상세 조회",
-        "description": "메이커스팀 구성원을 상세 조회합니다.",
-        "operationId": "getAdminMemberMakersDetail",
-        "parameters": [
-          {
-            "name": "memberActivityId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "*/*": {
-                "schema": {
-                  "required": [
-                    "data",
-                    "status",
-                    "timestamp"
-                  ],
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "string",
-                      "nullable": false,
-                      "example": "SUCCESS"
-                    },
-                    "data": {
-                      "$ref": "#/components/schemas/MemberMakersDetailResponse"
-                    },
-                    "timestamp": {
-                      "type": "string",
-                      "format": "date-time",
-                      "nullable": false,
-                      "example": "2025-08-08T14:10:32.123"
-                    }
-                  },
-                  "nullable": false
-                }
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "tags": [
-          "AdminMemberMakers"
-        ],
-        "summary": "메이커스팀 구성원 삭제",
-        "description": "전달한 활동 ID에 해당하는 메이커스팀 구성원을 삭제합니다.",
-        "operationId": "deleteAdminMemberMakers",
-        "parameters": [
-          {
-            "name": "memberActivityId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "required": [
-                    "data",
-                    "status",
-                    "timestamp"
-                  ],
-                  "type": "object",
-                  "properties": {
-                    "status": {
-                      "type": "string",
-                      "nullable": false,
-                      "example": "SUCCESS"
-                    },
-                    "data": {
-                      "type": "object",
-                      "nullable": true
-                    },
-                    "timestamp": {
-                      "type": "string",
-                      "format": "date-time",
-                      "nullable": false,
-                      "example": "2025-08-08T14:10:32.123"
-                    }
-                  },
-                  "nullable": false
-                }
-              }
-            }
-          }
-        }
-      },
-      "patch": {
-        "tags": [
-          "AdminMemberMakers"
-        ],
-        "summary": "메이커스팀 구성원 수정",
-        "description": "전달한 활동 ID에 해당하는 메이커스팀 구성원의 입력된 정보만 수정합니다.",
-        "operationId": "editAdminMemberMakers",
-        "parameters": [
-          {
-            "name": "memberActivityId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateMemberMakersRequest"
               }
             }
           },
@@ -4176,6 +4228,441 @@
           }
         }
       },
+      "ActivityStatus": {
+        "type": "string",
+        "description": "활동 상태",
+        "example": "ACTIVE",
+        "enum": [
+          "ACTIVE",
+          "COMPLETED",
+          "WITHDRAWN",
+          "ENDED",
+          "DROPOUT",
+          "ACTIVE",
+          "ENDED",
+          "DROPOUT"
+        ]
+      },
+      "UpdateMemberSupportersRequest": {
+        "required": [
+          "activityStatus",
+          "email",
+          "jobFamily",
+          "name",
+          "phoneNumber",
+          "recruitTypeDetail"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "maxLength": 20,
+            "minLength": 0,
+            "pattern": "^[^\\s]+$",
+            "type": "string",
+            "description": "이름",
+            "example": "김젝트"
+          },
+          "phoneNumber": {
+            "pattern": "^010\\d{8}$",
+            "type": "string",
+            "description": "전화번호",
+            "example": "01012345678"
+          },
+          "email": {
+            "maxLength": 30,
+            "minLength": 0,
+            "type": "string",
+            "description": "이메일",
+            "example": "supporter@ject.kr"
+          },
+          "jobFamily": {
+            "$ref": "#/components/schemas/JobFamily"
+          },
+          "recruitTypeDetail": {
+            "$ref": "#/components/schemas/RecruitTypeDetail"
+          },
+          "activityStatus": {
+            "$ref": "#/components/schemas/ActivityStatus"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "활동 시작일",
+            "format": "date",
+            "nullable": true,
+            "example": "2026-01-01"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "활동 종료일",
+            "format": "date",
+            "nullable": true,
+            "example": "2026-12-31"
+          },
+          "activityCertNumber": {
+            "maxLength": 20,
+            "minLength": 0,
+            "type": "string",
+            "description": "활동 증명서 번호",
+            "nullable": true,
+            "example": "JECT-SUPPORTERS-001"
+          },
+          "memo": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string",
+            "description": "비고",
+            "nullable": true,
+            "example": "차기 활동 참여 희망"
+          }
+        },
+        "description": "운영 서포터즈 구성원 전체 정보 수정 요청. null인 선택값은 초기화"
+      },
+      "CareerDetails": {
+        "type": "string",
+        "description": "구성원 신분",
+        "example": "EMPLOYEE",
+        "enum": [
+          "STUDENT",
+          "EXPECTED_GRADUATE",
+          "JOB_SEEKER",
+          "BETWEEN_JOBS",
+          "EMPLOYEE",
+          "STUDENT",
+          "EXPECTED_GRADUATE",
+          "JOB_SEEKER",
+          "BETWEEN_JOBS",
+          "EMPLOYEE"
+        ]
+      },
+      "EditMemberSemesterRequest": {
+        "required": [
+          "activityStatus",
+          "careerDetails",
+          "email",
+          "jobFamily",
+          "name",
+          "phoneNumber",
+          "recruitTypeDetail",
+          "semesterId"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "maxLength": 20,
+            "minLength": 0,
+            "pattern": "^[^\\s]+$",
+            "type": "string",
+            "description": "이름",
+            "example": "김젝트"
+          },
+          "email": {
+            "maxLength": 30,
+            "minLength": 0,
+            "type": "string",
+            "description": "이메일",
+            "example": "member@ject.kr"
+          },
+          "phoneNumber": {
+            "pattern": "^010\\d{8}$",
+            "type": "string",
+            "description": "전화번호",
+            "example": "01012345678"
+          },
+          "jobFamily": {
+            "$ref": "#/components/schemas/JobFamily"
+          },
+          "recruitTypeDetail": {
+            "$ref": "#/components/schemas/RecruitTypeDetail"
+          },
+          "activityStatus": {
+            "$ref": "#/components/schemas/ActivityStatus"
+          },
+          "careerDetails": {
+            "$ref": "#/components/schemas/CareerDetails"
+          },
+          "semesterId": {
+            "type": "integer",
+            "description": "기수 ID",
+            "format": "int64",
+            "example": 2
+          },
+          "teamId": {
+            "type": "integer",
+            "description": "팀 ID. null이면 팀 소속 해제",
+            "format": "int64",
+            "nullable": true,
+            "example": 5
+          },
+          "experiencePeriod": {
+            "$ref": "#/components/schemas/ExperiencePeriod"
+          },
+          "memo": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string",
+            "description": "비고",
+            "nullable": true,
+            "example": "일반 구성원 비고"
+          },
+          "interestedDomains": {
+            "maxItems": 3,
+            "minItems": 1,
+            "type": "array",
+            "description": "관심 도메인 목록(1~3개)",
+            "nullable": true,
+            "example": [
+              "커머스",
+              "핀테크"
+            ],
+            "items": {
+              "type": "string",
+              "description": "관심 도메인 목록(1~3개)",
+              "nullable": true,
+              "example": "[\"커머스\",\"핀테크\"]"
+            }
+          },
+          "region": {
+            "$ref": "#/components/schemas/Region"
+          },
+          "activityCertNumber": {
+            "maxLength": 20,
+            "minLength": 0,
+            "type": "string",
+            "description": "활동 증명서 번호",
+            "nullable": true,
+            "example": "JECT-SEMESTER-001"
+          },
+          "firstReview": {
+            "maxLength": 255,
+            "minLength": 0,
+            "type": "string",
+            "description": "1차 활동 리뷰",
+            "nullable": true,
+            "example": "https://example.com/review/1"
+          },
+          "secondReview": {
+            "maxLength": 255,
+            "minLength": 0,
+            "type": "string",
+            "description": "2차 활동 리뷰",
+            "nullable": true,
+            "example": "https://example.com/review/2"
+          }
+        },
+        "description": "일반 구성원 전체 정보 수정 요청. null인 선택값은 초기화"
+      },
+      "ExperiencePeriod": {
+        "type": "string",
+        "description": "직무 관련 경험 기간",
+        "nullable": true,
+        "example": "ONE_TO_TWO",
+        "enum": [
+          "NONE",
+          "ONE_TO_TWO",
+          "THREE_TO_FOUR",
+          "FIVE_PLUS",
+          "NONE",
+          "ONE_TO_TWO",
+          "THREE_TO_FOUR",
+          "FIVE_PLUS"
+        ]
+      },
+      "Region": {
+        "type": "string",
+        "description": "거주 지역",
+        "nullable": true,
+        "example": "SEOUL",
+        "enum": [
+          "SEOUL",
+          "GYEONGGI",
+          "INCHEON",
+          "BUSAN",
+          "DAEGU",
+          "DAEJEON",
+          "GWANGJU",
+          "ULSAN",
+          "SEJONG",
+          "GANGWON",
+          "CHUNGBUK",
+          "CHUNGNAM",
+          "JEONBUK",
+          "JEONNAM",
+          "GYEONGBUK",
+          "GYEONGNAM",
+          "JEJU",
+          "OVERSEAS"
+        ]
+      },
+      "Availability": {
+        "type": "string",
+        "description": "연사 가능 여부",
+        "nullable": true,
+        "example": "CONSIDER_LATER",
+        "enum": [
+          "UNAVAILABLE",
+          "CONSIDER_LATER",
+          "AVAILABLE_BY_TOPIC",
+          "HIGHLY_AVAILABLE",
+          "UNAVAILABLE",
+          "CONSIDER_LATER",
+          "AVAILABLE_BY_TOPIC",
+          "HIGHLY_AVAILABLE"
+        ]
+      },
+      "CareerLevel": {
+        "type": "string",
+        "description": "경력 수준",
+        "example": "JUNIOR",
+        "enum": [
+          "JOB_SEEKING",
+          "JUNIOR",
+          "MIDDLE",
+          "SENIOR",
+          "JOB_SEEKING",
+          "JUNIOR",
+          "MIDDLE",
+          "SENIOR"
+        ]
+      },
+      "MakersTeam": {
+        "type": "string",
+        "description": "메이커스팀 소속",
+        "example": "TEAM_1",
+        "enum": [
+          "TEAM_1",
+          "TEAM_2",
+          "TEAM_1",
+          "TEAM_2"
+        ]
+      },
+      "UpdateMemberMakersRequest": {
+        "required": [
+          "activityStatus",
+          "careerDetails",
+          "careerLevel",
+          "email",
+          "jobFamily",
+          "makersTeam",
+          "name",
+          "phoneNumber",
+          "recruitTypeDetail"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "maxLength": 20,
+            "minLength": 0,
+            "pattern": "^[^\\s]+$",
+            "type": "string",
+            "description": "이름",
+            "example": "김젝트"
+          },
+          "email": {
+            "maxLength": 30,
+            "minLength": 0,
+            "type": "string",
+            "description": "이메일",
+            "example": "member@ject.kr"
+          },
+          "phoneNumber": {
+            "pattern": "^010\\d{8}$",
+            "type": "string",
+            "description": "전화번호",
+            "example": "01012345678"
+          },
+          "jobFamily": {
+            "$ref": "#/components/schemas/JobFamily"
+          },
+          "careerDetails": {
+            "$ref": "#/components/schemas/CareerDetails"
+          },
+          "makersTeam": {
+            "$ref": "#/components/schemas/MakersTeam"
+          },
+          "recruitTypeDetail": {
+            "$ref": "#/components/schemas/RecruitTypeDetail"
+          },
+          "activityStatus": {
+            "$ref": "#/components/schemas/ActivityStatus"
+          },
+          "region": {
+            "$ref": "#/components/schemas/Region"
+          },
+          "interestedDomains": {
+            "maxItems": 3,
+            "minItems": 1,
+            "type": "array",
+            "description": "관심 도메인 목록(1~3개)",
+            "nullable": true,
+            "example": [
+              "커머스",
+              "핀테크"
+            ],
+            "items": {
+              "type": "string",
+              "description": "관심 도메인 목록(1~3개)",
+              "nullable": true,
+              "example": "[\"커머스\",\"핀테크\"]"
+            }
+          },
+          "experiencePeriod": {
+            "$ref": "#/components/schemas/ExperiencePeriod"
+          },
+          "mentoringAvailability": {
+            "$ref": "#/components/schemas/Availability"
+          },
+          "projectSupplementAvailability": {
+            "$ref": "#/components/schemas/Availability"
+          },
+          "speakerAvailability": {
+            "$ref": "#/components/schemas/Availability"
+          },
+          "careerLevel": {
+            "$ref": "#/components/schemas/CareerLevel"
+          },
+          "skills": {
+            "maxLength": 255,
+            "minLength": 0,
+            "type": "string",
+            "description": "보유 기술",
+            "nullable": true,
+            "example": "Java, Spring"
+          },
+          "company": {
+            "maxLength": 30,
+            "minLength": 0,
+            "type": "string",
+            "description": "회사",
+            "nullable": true,
+            "example": "젝트"
+          },
+          "expertTopics": {
+            "maxLength": 30,
+            "minLength": 0,
+            "type": "string",
+            "description": "공유 가능한 전문 주제",
+            "nullable": true,
+            "example": "Spring 성능 최적화"
+          },
+          "activityCertNumber": {
+            "maxLength": 20,
+            "minLength": 0,
+            "type": "string",
+            "description": "활동 증명서 번호",
+            "nullable": true,
+            "example": "JECT-MAKERS-001"
+          },
+          "memo": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string",
+            "description": "비고",
+            "nullable": true,
+            "example": "차기 프로젝트 참여 희망"
+          }
+        },
+        "description": "메이커스팀 구성원 전체 정보 수정 요청. null인 선택값은 초기화"
+      },
       "MailScenarioCategory": {
         "type": "string",
         "enum": [
@@ -4191,13 +4678,14 @@
           "bodyTemplate",
           "category",
           "name",
-          "scenarioCode",
           "subjectTemplate",
           "type"
         ],
         "type": "object",
         "properties": {
           "name": {
+            "maxLength": 30,
+            "minLength": 2,
             "type": "string"
           },
           "category": {
@@ -4206,15 +4694,14 @@
           "type": {
             "$ref": "#/components/schemas/MailScenarioType"
           },
-          "scenarioCode": {
-            "pattern": "^[A-Z0-9_]+$",
-            "type": "string"
-          },
           "subjectTemplate": {
+            "maxLength": 40,
+            "minLength": 2,
             "type": "string"
           },
           "bodyTemplate": {
-            "type": "string"
+            "type": "string",
+            "description": "변수 치환 전 HTML 서식을 제외하고 공백 포함 500자 이하"
           },
           "active": {
             "type": "boolean"
@@ -4239,7 +4726,6 @@
           "createdAt",
           "id",
           "name",
-          "scenarioCode",
           "subjectTemplate",
           "type"
         ],
@@ -4258,9 +4744,6 @@
           "type": {
             "$ref": "#/components/schemas/MailScenarioType"
           },
-          "scenarioCode": {
-            "type": "string"
-          },
           "subjectTemplate": {
             "type": "string"
           },
@@ -4275,16 +4758,6 @@
             "format": "date-time"
           }
         }
-      },
-      "CareerDetails": {
-        "type": "string",
-        "enum": [
-          "STUDENT",
-          "EXPECTED_GRADUATE",
-          "JOB_SEEKER",
-          "BETWEEN_JOBS",
-          "EMPLOYEE"
-        ]
       },
       "EditApplyRequest": {
         "required": [
@@ -4351,38 +4824,6 @@
             }
           }
         }
-      },
-      "ExperiencePeriod": {
-        "type": "string",
-        "enum": [
-          "NONE",
-          "ONE_TO_TWO",
-          "THREE_TO_FOUR",
-          "FIVE_PLUS"
-        ]
-      },
-      "Region": {
-        "type": "string",
-        "enum": [
-          "SEOUL",
-          "GYEONGGI",
-          "INCHEON",
-          "BUSAN",
-          "DAEGU",
-          "DAEJEON",
-          "GWANGJU",
-          "ULSAN",
-          "SEJONG",
-          "GANGWON",
-          "CHUNGBUK",
-          "CHUNGNAM",
-          "JEONBUK",
-          "JEONNAM",
-          "GYEONGBUK",
-          "GYEONGNAM",
-          "JEJU",
-          "OVERSEAS"
-        ]
       },
       "SelectionResult": {
         "type": "string",
@@ -4507,6 +4948,20 @@
             "items": {
               "$ref": "#/components/schemas/UpdateSemesterEventRequest"
             }
+          },
+          "deleted": {
+            "maxItems": 2147483647,
+            "minItems": 1,
+            "type": "array",
+            "description": "삭제할 행사 ID 목록",
+            "example": [
+              2,
+              3
+            ],
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            }
           }
         }
       },
@@ -4534,16 +4989,6 @@
             "type": "string"
           }
         }
-      },
-      "ActivityStatus": {
-        "type": "string",
-        "enum": [
-          "ACTIVE",
-          "COMPLETED",
-          "WITHDRAWN",
-          "ENDED",
-          "DROPOUT"
-        ]
       },
       "CreateMemberSupportersRequest": {
         "required": [
@@ -4669,28 +5114,11 @@
           }
         }
       },
-      "Availability": {
-        "type": "string",
-        "enum": [
-          "UNAVAILABLE",
-          "CONSIDER_LATER",
-          "AVAILABLE_BY_TOPIC",
-          "HIGHLY_AVAILABLE"
-        ]
-      },
-      "CareerLevel": {
-        "type": "string",
-        "enum": [
-          "UNDER_1_YEAR",
-          "JUNIOR",
-          "MIDDLE",
-          "SENIOR"
-        ]
-      },
       "CreateMemberMakersRequest": {
         "required": [
           "activityStatus",
           "careerDetails",
+          "careerLevel",
           "email",
           "jobFamily",
           "makersTeam",
@@ -4782,13 +5210,6 @@
             "type": "string"
           }
         }
-      },
-      "MakersTeam": {
-        "type": "string",
-        "enum": [
-          "TEAM_1",
-          "TEAM_2"
-        ]
       },
       "PreviewMailRequest": {
         "required": [
@@ -5038,6 +5459,12 @@
           },
           "role": {
             "$ref": "#/components/schemas/Role"
+          },
+          "active": {
+            "type": "boolean",
+            "description": "관리자 계정 활성화 여부",
+            "nullable": true,
+            "example": true
           }
         },
         "description": "관리자 계정 생성 요청"
@@ -5078,10 +5505,15 @@
       "AdminLoginResponse": {
         "required": [
           "isAdmin",
+          "memberId",
           "name"
         ],
         "type": "object",
         "properties": {
+          "memberId": {
+            "type": "integer",
+            "format": "int64"
+          },
           "name": {
             "type": "string",
             "nullable": true
@@ -5090,186 +5522,6 @@
             "type": "boolean"
           }
         }
-      },
-      "UpdateMemberSupportersRequest": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "maxLength": 20,
-            "minLength": 0,
-            "pattern": "^[^\\s]+$",
-            "type": "string",
-            "description": "이름",
-            "nullable": true,
-            "example": "김젝트"
-          },
-          "phoneNumber": {
-            "pattern": "^010\\d{8}$",
-            "type": "string",
-            "description": "전화번호",
-            "nullable": true,
-            "example": "01012345678"
-          },
-          "email": {
-            "maxLength": 30,
-            "minLength": 0,
-            "type": "string",
-            "description": "이메일",
-            "nullable": true,
-            "example": "supporter@ject.kr"
-          },
-          "jobFamily": {
-            "$ref": "#/components/schemas/JobFamily"
-          },
-          "recruitTypeDetail": {
-            "$ref": "#/components/schemas/RecruitTypeDetail"
-          },
-          "activityStatus": {
-            "$ref": "#/components/schemas/ActivityStatus"
-          },
-          "startDate": {
-            "type": "string",
-            "description": "활동 시작일",
-            "format": "date",
-            "nullable": true,
-            "example": "2026-01-01"
-          },
-          "endDate": {
-            "type": "string",
-            "description": "활동 종료일",
-            "format": "date",
-            "nullable": true,
-            "example": "2026-12-31"
-          },
-          "activityCertNumber": {
-            "maxLength": 20,
-            "minLength": 0,
-            "type": "string",
-            "description": "활동 증명서 번호",
-            "nullable": true,
-            "example": "JECT-SUPPORTERS-001"
-          },
-          "memo": {
-            "maxLength": 100,
-            "minLength": 0,
-            "type": "string",
-            "description": "비고",
-            "nullable": true,
-            "example": "차기 활동 참여 희망"
-          }
-        },
-        "description": "운영 서포터즈 구성원 수정 요청. 전달하지 않은 항목은 기존 값 유지"
-      },
-      "EditMemberSemesterRequest": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "maxLength": 20,
-            "minLength": 0,
-            "pattern": "^[^\\s]+$",
-            "type": "string",
-            "description": "이름",
-            "nullable": true,
-            "example": "김젝트"
-          },
-          "email": {
-            "maxLength": 30,
-            "minLength": 0,
-            "type": "string",
-            "description": "이메일",
-            "nullable": true,
-            "example": "member@ject.kr"
-          },
-          "phoneNumber": {
-            "pattern": "^010\\d{8}$",
-            "type": "string",
-            "description": "전화번호",
-            "nullable": true,
-            "example": "01012345678"
-          },
-          "jobFamily": {
-            "$ref": "#/components/schemas/JobFamily"
-          },
-          "recruitTypeDetail": {
-            "$ref": "#/components/schemas/RecruitTypeDetail"
-          },
-          "activityStatus": {
-            "$ref": "#/components/schemas/ActivityStatus"
-          },
-          "careerDetails": {
-            "$ref": "#/components/schemas/CareerDetails"
-          },
-          "semesterId": {
-            "type": "integer",
-            "description": "기수 ID. 전달하면 팀 소속도 함께 편집",
-            "format": "int64",
-            "nullable": true,
-            "example": 2
-          },
-          "teamId": {
-            "type": "integer",
-            "description": "팀 ID. 단독 전달 시 현재 기수의 팀으로 편집",
-            "format": "int64",
-            "nullable": true,
-            "example": 5
-          },
-          "experiencePeriod": {
-            "$ref": "#/components/schemas/ExperiencePeriod"
-          },
-          "memo": {
-            "maxLength": 100,
-            "minLength": 0,
-            "type": "string",
-            "description": "비고",
-            "nullable": true,
-            "example": "일반 구성원 비고"
-          },
-          "interestedDomains": {
-            "maxItems": 3,
-            "minItems": 1,
-            "type": "array",
-            "description": "관심 도메인 목록(1~3개)",
-            "nullable": true,
-            "example": [
-              "커머스",
-              "핀테크"
-            ],
-            "items": {
-              "type": "string",
-              "description": "관심 도메인 목록(1~3개)",
-              "nullable": true,
-              "example": "[\"커머스\",\"핀테크\"]"
-            }
-          },
-          "region": {
-            "$ref": "#/components/schemas/Region"
-          },
-          "activityCertNumber": {
-            "maxLength": 20,
-            "minLength": 0,
-            "type": "string",
-            "description": "활동 증명서 번호",
-            "nullable": true,
-            "example": "JECT-SEMESTER-001"
-          },
-          "firstReview": {
-            "maxLength": 255,
-            "minLength": 0,
-            "type": "string",
-            "description": "1차 활동 리뷰",
-            "nullable": true,
-            "example": "https://example.com/review/1"
-          },
-          "secondReview": {
-            "maxLength": 255,
-            "minLength": 0,
-            "type": "string",
-            "description": "2차 활동 리뷰",
-            "nullable": true,
-            "example": "https://example.com/review/2"
-          }
-        },
-        "description": "일반 구성원 편집 요청. 전달하지 않은 항목은 기존 값 유지"
       },
       "EditEventParticipationRequest": {
         "required": [
@@ -5304,126 +5556,6 @@
           "PARTICIPATED",
           "NOT_PARTICIPATED"
         ]
-      },
-      "UpdateMemberMakersRequest": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "maxLength": 20,
-            "minLength": 0,
-            "pattern": "^[^\\s]+$",
-            "type": "string",
-            "description": "이름",
-            "nullable": true,
-            "example": "김젝트"
-          },
-          "email": {
-            "maxLength": 30,
-            "minLength": 0,
-            "type": "string",
-            "description": "이메일",
-            "nullable": true,
-            "example": "member@ject.kr"
-          },
-          "phoneNumber": {
-            "pattern": "^010\\d{8}$",
-            "type": "string",
-            "description": "전화번호",
-            "nullable": true,
-            "example": "01012345678"
-          },
-          "jobFamily": {
-            "$ref": "#/components/schemas/JobFamily"
-          },
-          "careerDetails": {
-            "$ref": "#/components/schemas/CareerDetails"
-          },
-          "makersTeam": {
-            "$ref": "#/components/schemas/MakersTeam"
-          },
-          "recruitTypeDetail": {
-            "$ref": "#/components/schemas/RecruitTypeDetail"
-          },
-          "activityStatus": {
-            "$ref": "#/components/schemas/ActivityStatus"
-          },
-          "region": {
-            "$ref": "#/components/schemas/Region"
-          },
-          "interestedDomains": {
-            "maxItems": 3,
-            "minItems": 1,
-            "type": "array",
-            "description": "관심 도메인 목록(1~3개)",
-            "nullable": true,
-            "example": [
-              "커머스",
-              "핀테크"
-            ],
-            "items": {
-              "type": "string",
-              "description": "관심 도메인 목록(1~3개)",
-              "nullable": true,
-              "example": "[\"커머스\",\"핀테크\"]"
-            }
-          },
-          "experiencePeriod": {
-            "$ref": "#/components/schemas/ExperiencePeriod"
-          },
-          "mentoringAvailability": {
-            "$ref": "#/components/schemas/Availability"
-          },
-          "projectSupplementAvailability": {
-            "$ref": "#/components/schemas/Availability"
-          },
-          "speakerAvailability": {
-            "$ref": "#/components/schemas/Availability"
-          },
-          "careerLevel": {
-            "$ref": "#/components/schemas/CareerLevel"
-          },
-          "skills": {
-            "maxLength": 255,
-            "minLength": 0,
-            "type": "string",
-            "description": "보유 기술",
-            "nullable": true,
-            "example": "Java, Spring"
-          },
-          "company": {
-            "maxLength": 30,
-            "minLength": 0,
-            "type": "string",
-            "description": "회사",
-            "nullable": true,
-            "example": "젝트"
-          },
-          "expertTopics": {
-            "maxLength": 30,
-            "minLength": 0,
-            "type": "string",
-            "description": "공유 가능한 전문 주제",
-            "nullable": true,
-            "example": "Spring 성능 최적화"
-          },
-          "activityCertNumber": {
-            "maxLength": 20,
-            "minLength": 0,
-            "type": "string",
-            "description": "활동 증명서 번호",
-            "nullable": true,
-            "example": "JECT-MAKERS-001"
-          },
-          "memo": {
-            "maxLength": 100,
-            "minLength": 0,
-            "type": "string",
-            "description": "비고",
-            "nullable": true,
-            "example": "차기 프로젝트 참여 희망"
-          }
-        },
-        "description": "메이커스팀 구성원 수정 요청. 전달하지 않은 항목은 기존 값 유지"
       },
       "EditWaitlistOrderRequest": {
         "required": [
@@ -7550,6 +7682,28 @@
           }
         },
         "description": "구성원 일괄 삭제 요청"
+      },
+      "DeleteMailScenariosRequest": {
+        "required": [
+          "scenarioIds"
+        ],
+        "type": "object",
+        "properties": {
+          "scenarioIds": {
+            "minItems": 1,
+            "type": "array",
+            "description": "삭제할 메일 템플릿 ID 목록(중복 불가)",
+            "example": [
+              1,
+              2,
+              3
+            ],
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        }
       },
       "SubmittedApplyBulkDeleteRequest": {
         "required": [

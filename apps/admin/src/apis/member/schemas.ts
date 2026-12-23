@@ -30,7 +30,7 @@ export const availabilitySchema = z.enum([
 ]) satisfies z.ZodType<Schemas["Availability"]>;
 
 export const careerLevelSchema = z.enum([
-  "UNDER_1_YEAR",
+  "JOB_SEEKING",
   "JUNIOR",
   "MIDDLE",
   "SENIOR",

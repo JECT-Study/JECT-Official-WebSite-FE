@@ -24,7 +24,7 @@ export const supportersMemberFormSchema = z.object({
   name: memberNameSchema,
   phoneNumber: memberPhoneNumberSchema,
   email: memberEmailSchema,
-  jobFamily: jobFamilySchema.nullable(),
+  jobFamily: selectedValue(jobFamilySchema, "포지션을 선택해주세요."),
   recruitTypeDetail: recruitTypeDetailSchema,
   activityStatus: activityStatusSchema,
   activityCertNumber: activityCertNumberSchema,
@@ -33,7 +33,7 @@ export const supportersMemberFormSchema = z.object({
   memo: memoSchema,
 });
 
-export type SupportersMemberFormValues = z.infer<typeof supportersMemberFormSchema>;
+export type SupportersMemberFormValues = z.input<typeof supportersMemberFormSchema>;
 
 interface ActivityPeriod {
   startDate: string;
@@ -67,7 +67,6 @@ export function createSupportersMemberFormSchema(member: SupportersMemberDetail)
 
 export const supportersMemberCreateFormSchema = supportersMemberFormSchema
   .extend({
-    jobFamily: selectedValue(jobFamilySchema, "포지션을 선택해주세요."),
     recruitTypeDetail: selectedValue(recruitTypeDetailSchema, "모집 단위를 선택해주세요."),
     activityStatus: selectedValue(activityStatusSchema, "활동 상태를 선택해주세요."),
   })
@@ -123,9 +122,11 @@ export function toSupportersMemberFormValues(
 }
 
 export function toEditSupportersMemberRequest(
-  values: SupportersMemberFormValues
+  values: z.output<typeof supportersMemberFormSchema>
 ): EditSupportersMemberRequest {
   return {
+    jobFamily: values.jobFamily,
+    recruitTypeDetail: values.recruitTypeDetail,
     name: values.name,
     phoneNumber: values.phoneNumber,
     email: values.email,

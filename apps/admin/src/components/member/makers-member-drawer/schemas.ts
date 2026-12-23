@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { careerDetailsSchema, regionSchema } from "@/apis/apply/schemas";
+import { careerDetailsSchema, experiencePeriodSchema, regionSchema } from "@/apis/apply/schemas";
 import type { CreateMakersMemberRequest, EditMakersMemberRequest } from "@/apis/member/api";
 import {
   activityStatusSchema,
@@ -30,12 +30,14 @@ export const makersMemberFormSchema = z.object({
   phoneNumber: memberPhoneNumberSchema,
   email: memberEmailSchema,
   makersTeam: selectedValue(makersTeamSchema, "소속을 선택해주세요."),
-  jobFamily: jobFamilySchema.nullable(),
+  jobFamily: selectedValue(jobFamilySchema, "포지션을 선택해주세요."),
   recruitTypeDetail: recruitTypeDetailSchema,
   careerDetails: selectedValue(careerDetailsSchema, "현재 신분을 선택해주세요."),
   careerLevel: selectedValue(careerLevelSchema, "경력을 선택해주세요."),
   activityStatus: activityStatusSchema,
   region: regionSchema.nullable(),
+  experiencePeriod: experiencePeriodSchema.nullable(),
+  interestedDomains: z.array(z.string()),
   mentoringAvailability: availabilitySchema.nullable(),
   projectSupplementAvailability: availabilitySchema.nullable(),
   speakerAvailability: availabilitySchema.nullable(),
@@ -50,11 +52,12 @@ export const makersMemberFormSchema = z.object({
 
 export type MakersMemberFormValues = z.input<typeof makersMemberFormSchema>;
 
-export const makersMemberCreateFormSchema = makersMemberFormSchema.extend({
-  jobFamily: selectedValue(jobFamilySchema, "포지션을 선택해주세요."),
-  recruitTypeDetail: selectedValue(recruitTypeDetailSchema, "모집 단위를 선택해주세요."),
-  activityStatus: selectedValue(activityStatusSchema, "활동 상태를 선택해주세요."),
-});
+export const makersMemberCreateFormSchema = makersMemberFormSchema
+  .omit({ experiencePeriod: true, interestedDomains: true })
+  .extend({
+    recruitTypeDetail: selectedValue(recruitTypeDetailSchema, "모집 단위를 선택해주세요."),
+    activityStatus: selectedValue(activityStatusSchema, "활동 상태를 선택해주세요."),
+  });
 
 export type MakersMemberCreateFormValues = z.input<typeof makersMemberCreateFormSchema>;
 
@@ -116,6 +119,8 @@ export function toMakersMemberFormValues(member: MakersMemberDetail): MakersMemb
     careerLevel: member.careerLevel,
     activityStatus: member.activityStatus,
     region: member.region,
+    experiencePeriod: member.experiencePeriod,
+    interestedDomains: member.interestedDomains,
     mentoringAvailability: member.mentoringAvailability,
     projectSupplementAvailability: member.projectSupplementAvailability,
     speakerAvailability: member.speakerAvailability,
@@ -131,6 +136,10 @@ export function toEditMakersMemberRequest(
   values: z.output<typeof makersMemberFormSchema>
 ): EditMakersMemberRequest {
   return {
+    jobFamily: values.jobFamily,
+    recruitTypeDetail: values.recruitTypeDetail,
+    experiencePeriod: values.experiencePeriod ?? undefined,
+    interestedDomains: values.interestedDomains.length > 0 ? values.interestedDomains : undefined,
     name: values.name,
     phoneNumber: values.phoneNumber,
     email: values.email,

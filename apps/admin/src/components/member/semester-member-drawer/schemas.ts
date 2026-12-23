@@ -22,8 +22,9 @@ export const MAX_INTERESTED_DOMAINS = 3;
 export const MAX_REVIEW_LENGTH = 255;
 
 export const semesterMemberFormSchema = z.object({
-  jobFamily: jobFamilySchema.nullable(),
+  jobFamily: selectedValue(jobFamilySchema, "포지션을 선택해주세요."),
   recruitTypeDetail: recruitTypeDetailSchema,
+  semesterId: z.number(),
   semesterName: z.string(),
   name: memberNameSchema,
   phoneNumber: memberPhoneNumberSchema,
@@ -53,7 +54,6 @@ export function createSemesterMemberFormSchema(member: SemesterMemberDetail) {
 export const semesterMemberCreateFormSchema = semesterMemberFormSchema
   .omit({ semesterName: true, activityCertNumber: true, firstReview: true, secondReview: true })
   .extend({
-    jobFamily: selectedValue(jobFamilySchema, "포지션을 선택해주세요."),
     recruitTypeDetail: selectedValue(recruitTypeDetailSchema, "모집 단위를 선택해주세요."),
     semesterId: selectedValue(z.number(), "기수를 선택해주세요."),
     activityStatus: selectedValue(activityStatusSchema, "활동 상태를 선택해주세요."),
@@ -101,6 +101,7 @@ export function toSemesterMemberFormValues(member: SemesterMemberDetail): Semest
   return {
     jobFamily: member.jobFamily,
     recruitTypeDetail: member.recruitTypeDetail,
+    semesterId: member.semester.semesterId,
     semesterName: member.semester.semesterName,
     name: member.name ?? "",
     phoneNumber: member.phoneNumber ?? "",
@@ -122,6 +123,9 @@ export function toEditSemesterMemberRequest(
   values: z.output<typeof semesterMemberFormSchema>
 ): EditSemesterMemberRequest {
   return {
+    jobFamily: values.jobFamily,
+    recruitTypeDetail: values.recruitTypeDetail,
+    semesterId: values.semesterId,
     name: values.name,
     phoneNumber: values.phoneNumber,
     email: values.email,

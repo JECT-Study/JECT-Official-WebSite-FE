@@ -99,7 +99,7 @@ export const memberApi = {
   },
 
   editSemesterMember: async (memberActivityId: number, body: EditSemesterMemberRequest) => {
-    await httpClient.PATCH("/admin/members/semester/{memberActivityId}", {
+    await httpClient.PUT("/admin/members/semester/{memberActivityId}", {
       params: { path: { memberActivityId } },
       body,
     });
@@ -131,7 +131,7 @@ export const memberApi = {
   },
 
   editMakersMember: async (memberActivityId: number, body: EditMakersMemberRequest) => {
-    await httpClient.PATCH("/admin/members/makers/{memberActivityId}", {
+    await httpClient.PUT("/admin/members/makers/{memberActivityId}", {
       params: { path: { memberActivityId } },
       body,
     });
@@ -156,7 +156,7 @@ export const memberApi = {
   },
 
   editSupportersMember: async (memberActivityId: number, body: EditSupportersMemberRequest) => {
-    await httpClient.PATCH("/admin/members/supporters/{memberActivityId}", {
+    await httpClient.PUT("/admin/members/supporters/{memberActivityId}", {
       params: { path: { memberActivityId } },
       body,
     });

@@ -9,6 +9,7 @@ interface AuthInfoSpec extends Omit<Schemas["AdminLoginResponse"], "name"> {
 }
 
 export const authInfoSchema = z.object({
+  memberId: z.number(),
   name: z.string().nullable(),
   isAdmin: z.boolean(),
 }) satisfies z.ZodType<AuthInfoSpec>;

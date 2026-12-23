@@ -58,12 +58,12 @@ export const ACCOUNT_CREATE_DEFAULT_VALUES: AccountCreateFormValues = {
   active: true,
 };
 
-// TODO: 생성 API가 active를 받으면 요청에 포함한다.
 export function toCreateAccountRequest({
   email,
   password,
   name,
   role,
+  active,
 }: AccountCreateFormOutput): CreateAccountRequest {
-  return { email, password, name: name.trim() === "" ? null : name, role };
+  return { email, password, name: name.trim() === "" ? null : name, role, active };
 }
