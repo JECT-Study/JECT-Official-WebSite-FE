@@ -6,7 +6,8 @@ import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query";
 import { mailQueries } from "@/apis/mail/queries";
 import { mailTemplateCategorySchema, mailTemplateTypeSchema } from "@/apis/mail/schemas";
 import { Filter } from "@/components/common/filter/Filter";
-import type { FilterField, FilterValues } from "@/components/common/filter/types";
+import { toFilterCondition } from "@/components/common/filter/toFilterCondition";
+import type { FilterField } from "@/components/common/filter/types";
 import { useFilterSearchParams } from "@/components/common/filter/useFilterSearchParams";
 import { ListToolbar } from "@/components/common/list-toolbar/ListToolbar";
 import { LoadErrorState } from "@/components/common/load-error-state/LoadErrorState";
@@ -37,19 +38,11 @@ const FILTER_FIELDS = [
   },
 ] as const satisfies readonly FilterField[];
 
-// 칩만 추가하고 고르지 않은 필터는 조건에서 빼야 같은 쿼리 키로 유지된다.
-function toFilterCondition({ category, type }: FilterValues<typeof FILTER_FIELDS>) {
-  return {
-    category: category?.length ? category : undefined,
-    type: type?.length ? type : undefined,
-  };
-}
-
 export default function MailTemplatesPage() {
   const listRef = useRef<HTMLDivElement>(null);
   const [filterValues, setFilterValues] = useFilterSearchParams(FILTER_FIELDS);
   const filterCondition = toFilterCondition(filterValues);
-  const isFiltered = Object.values(filterCondition).some(Boolean);
+  const isFiltered = Object.keys(filterCondition).length > 0;
   const {
     data,
     isPending,
