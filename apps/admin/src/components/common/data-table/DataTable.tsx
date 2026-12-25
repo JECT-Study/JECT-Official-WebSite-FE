@@ -73,7 +73,7 @@ function BodyCell<TData extends RowData>({ cell }: BodyCellProps<TData>) {
 
   if (meta?.cellType === "title") {
     return (
-      <DataTableTitleCell description={meta.getDescription(cell.row.original)}>
+      <DataTableTitleCell description={meta.getDescription?.(cell.row.original)}>
         <FlexRender cell={cell} />
       </DataTableTitleCell>
     );

@@ -8,7 +8,7 @@ interface ControlColumnMeta {
 
 interface TitleColumnMeta<TData> {
   cellType: "title";
-  getDescription: (row: TData) => ReactNode;
+  getDescription?: (row: TData) => ReactNode;
 }
 
 interface DataColumnSkeletonShape {
