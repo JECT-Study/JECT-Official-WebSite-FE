@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 
 import { BlockButton } from "@jects/jds";
-import { keepPreviousData, useInfiniteQuery, useQuery } from "@tanstack/react-query";
+import { hashKey, keepPreviousData, useInfiniteQuery, useQuery } from "@tanstack/react-query";
 
 import { memberApi, type SemesterMembersCondition } from "@/apis/member/api";
 import { memberQueries } from "@/apis/member/queries";
@@ -149,7 +149,7 @@ export default function MembersPage() {
         query={query}
         deleteMembers={memberApi.deleteSemesterMembers}
         isFiltered={isFiltered}
-        selectionResetKey={JSON.stringify(filter.condition)}
+        selectionResetKey={hashKey([filter.condition])}
         onAddMember={() => setIsCreateDrawerOpen(true)}
         listRef={listRef}
         actions={
