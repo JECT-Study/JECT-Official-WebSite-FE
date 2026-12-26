@@ -17,6 +17,8 @@ export const MAIL_TEMPLATE_TYPE_LABELS: Record<MailTemplateType, string> = {
   ETC: "기타",
 };
 
+export const MAX_MAIL_BODY_LENGTH = 500;
+
 export interface MailVariable {
   key: string;
   label: string;
