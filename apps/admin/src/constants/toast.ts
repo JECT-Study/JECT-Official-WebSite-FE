@@ -171,6 +171,11 @@ export const TOAST_CONTENT = {
     title: "구성원 목록을 불러오지 못했어요",
     description: RETRY_DESCRIPTION,
   },
+  loadMailTemplatesFailed: {
+    variant: "destructive",
+    title: "메일 템플릿 목록을 불러오지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
   appliesDeleted: (count: number) => ({
     variant: "positive",
     title: `${count}개를 삭제했어요`,

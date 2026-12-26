@@ -8,6 +8,7 @@ export const PAGE_TITLE = {
   members: "일반 구성원",
   makersMembers: "메이커스 팀",
   supportersMembers: "운영 서포터즈",
+  mailTemplates: "메일 템플릿 설정",
   accounts: "관리자 계정 관리",
   notFound: SITE_NAME,
   error: SITE_NAME,
