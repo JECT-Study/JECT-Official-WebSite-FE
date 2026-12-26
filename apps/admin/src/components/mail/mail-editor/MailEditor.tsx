@@ -6,6 +6,7 @@ import { type Editor, EditorContent, useEditor } from "@tiptap/react";
 import { cn } from "@/utils/cn";
 
 import { createExtensions } from "./createExtensions";
+import { getMailBodyLength } from "./getMailBodyLength";
 import { toEditorContent, toMailHtml } from "./serializer";
 import { Toolbar } from "./Toolbar";
 
@@ -18,6 +19,8 @@ interface MailEditorProps {
   onChange?: (value: string) => void;
   onBlur?: () => void;
   placeholder?: string;
+  /** 카운터에 최대 글자 수로 표시하며, 실제 입력을 막지는 않는다. */
+  counterMax?: number;
   invalid?: boolean;
   readOnly?: boolean;
   required?: boolean;
@@ -35,6 +38,7 @@ export function MailEditor({
   onChange,
   onBlur,
   placeholder,
+  counterMax,
   invalid = false,
   readOnly = false,
   required = false,
@@ -122,15 +126,20 @@ export function MailEditor({
         {!readOnly && <Toolbar editor={editor} />}
         <EditorContent editor={editor} />
       </div>
-      {helperText != null && (
-        <span
+      {(helperText != null || counterMax != null) && (
+        <div
           className={cn(
-            "mt-6 font-label text-label-sm font-label-normal",
+            "mt-6 flex gap-8 font-label text-label-sm font-label-normal",
             invalid ? "text-feedback-destructive-normal" : "text-object-alternative"
           )}
         >
-          {helperText}
-        </span>
+          {helperText != null && <span>{helperText}</span>}
+          {counterMax != null && (
+            <span className="ml-auto">
+              {getMailBodyLength(value)}/{counterMax}
+            </span>
+          )}
+        </div>
       )}
     </div>
   );
