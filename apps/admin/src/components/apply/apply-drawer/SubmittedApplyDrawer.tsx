@@ -20,6 +20,7 @@ import { DIALOG_CONTENT } from "@/constants/dialog";
 import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
 import { useDeleteApplyMutation } from "@/hooks/apply/useDeleteApplyMutation";
 import { useEditApplyMutation } from "@/hooks/apply/useEditApplyMutation";
+import { useInvalidateListsOnApplyUnavailable } from "@/hooks/apply/useInvalidateListsOnApplyUnavailable";
 import { useDelayedLoading } from "@/hooks/useDelayedLoading";
 import { toOptions } from "@/utils/toOptions";
 
@@ -70,7 +71,10 @@ export function SubmittedApplyDrawer({
   onClose,
   fallbackFocusRef,
 }: SubmittedApplyDrawerProps) {
-  const { data, error, refetch } = useQuery({ ...applyQueries.detail(applyId), enabled: open });
+  const { data, error, errorUpdatedAt, refetch } = useQuery({
+    ...applyQueries.detail(applyId),
+    enabled: open,
+  });
   const detailLoading = useDelayedLoading(open && !data && !error);
   const isDeleted = isApplyDeletedError(error);
   const form = useForm({
@@ -89,10 +93,16 @@ export function SubmittedApplyDrawer({
     saveDialogContent: DIALOG_CONTENT.saveApply,
     discardDialogContent: DIALOG_CONTENT.discardApplyChanges,
     isSaving,
-    onSave: (values) => editApply({ applyId, body: toSubmittedEditApplyRequest(values) }),
+    onSave: async (values) => {
+      await editApply({ applyId, body: toSubmittedEditApplyRequest(values) });
+      // 저장 후 reset은 현재 값을 기본값으로 남기므로 직접 비운다.
+      form.setValue("deletePortfolioIds", []);
+    },
     onClose,
     isDeletedError: isApplyDeletedError,
   });
+
+  useInvalidateListsOnApplyUnavailable(applyId, isDeleted, errorUpdatedAt);
 
   const openDeleteDialog = () => {
     void showDialog(DIALOG_CONTENT.deleteApply, {

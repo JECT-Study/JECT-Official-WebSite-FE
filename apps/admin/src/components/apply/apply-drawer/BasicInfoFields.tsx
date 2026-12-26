@@ -187,14 +187,25 @@ export function BasicInfoFields({
           />
         </TextField>
       </div>
-      <Textarea readonly={!isEditing}>
+      <Textarea readonly={!isEditing} status={errors.note ? "error" : "default"}>
         <Textarea.Label>비고</Textarea.Label>
-        <Textarea.Control
-          maxLength={MAX_NOTE_LENGTH}
-          placeholder={isEditing ? "비고를 입력해주세요" : undefined}
-          {...register("note")}
+        <Controller
+          control={control}
+          name="note"
+          render={({ field }) => (
+            <Textarea.Control
+              ref={field.ref}
+              name={field.name}
+              maxLength={MAX_NOTE_LENGTH}
+              placeholder={isEditing ? "비고를 입력해주세요" : undefined}
+              value={field.value ?? ""}
+              onChange={field.onChange}
+              onBlur={field.onBlur}
+            />
+          )}
         />
         <Textarea.Footer>
+          {errors.note && <Textarea.Helper>{errors.note.message}</Textarea.Helper>}
           <Textarea.Counter />
         </Textarea.Footer>
       </Textarea>

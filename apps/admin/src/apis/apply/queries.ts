@@ -9,7 +9,8 @@ import {
 
 export const applyQueries = {
   all: () => ["apply"] as const,
-  submittedAppliesLists: () => [...applyQueries.all(), "submitted"] as const,
+  lists: () => [...applyQueries.all(), "list"] as const,
+  submittedAppliesLists: () => [...applyQueries.lists(), "submitted"] as const,
   submittedApplies: (condition: Omit<SubmittedAppliesCondition, "cursor">) =>
     infiniteQueryOptions({
       queryKey: [...applyQueries.submittedAppliesLists(), condition],
@@ -29,7 +30,7 @@ export const applyQueries = {
         return totalCount;
       },
     }),
-  draftAppliesLists: () => [...applyQueries.all(), "draft"] as const,
+  draftAppliesLists: () => [...applyQueries.lists(), "draft"] as const,
   draftApplies: (condition: Omit<DraftAppliesCondition, "cursor">) =>
     infiniteQueryOptions({
       queryKey: [...applyQueries.draftAppliesLists(), condition],

@@ -36,7 +36,7 @@ export const applyFormSchema = z.object({
     .array(z.string())
     .min(1, "관심 도메인을 1개 이상 선택해주세요.")
     .max(MAX_INTERESTED_DOMAINS),
-  note: z.string().max(MAX_NOTE_LENGTH),
+  note: z.string().max(MAX_NOTE_LENGTH, `${MAX_NOTE_LENGTH}자 이하로 입력해주세요.`),
   // 질문 ID를 키로 쓰면 react-hook-form이 숫자 경로를 배열 인덱스로 해석하므로 배열로 둔다.
   answers: z.array(z.object({ questionId: z.number(), answer: z.string() })),
   deletePortfolioIds: z.array(z.number()),
