@@ -6,7 +6,6 @@ import { BlockButton, ContentBadge, EmptyState, type ThemeVariant } from "@jects
 import { keepPreviousData, useInfiniteQuery, useIsMutating, useQuery } from "@tanstack/react-query";
 import type { RowSelectionState } from "@tanstack/react-table";
 
-import type { AccountListParams } from "@/apis/account/api";
 import { accountMutationKeys, accountQueries } from "@/apis/account/queries";
 import type { Account } from "@/apis/account/schemas";
 import { authQueries } from "@/apis/auth/queries";
@@ -19,11 +18,8 @@ import {
   useDataTable,
 } from "@/components/common/data-table";
 import { Filter } from "@/components/common/filter/Filter";
-import type {
-  FilterField,
-  FilterOptionValue,
-  FilterValues,
-} from "@/components/common/filter/types";
+import { toFilterCondition } from "@/components/common/filter/toFilterCondition";
+import type { FilterField, FilterValues } from "@/components/common/filter/types";
 import { useFilterSearchParams } from "@/components/common/filter/useFilterSearchParams";
 import { ListToolbar } from "@/components/common/list-toolbar/ListToolbar";
 import { SelectionCount } from "@/components/common/list-toolbar/SelectionCount";
@@ -48,31 +44,18 @@ import { toOptions } from "@/utils/toOptions";
 
 const ACCOUNT_FILTER_FIELDS = [
   {
-    id: "role",
+    id: "roles",
     label: "계정 유형",
     options: toOptions(ACCOUNT_ROLES, ACCOUNT_ROLE_LABELS),
   },
   {
-    id: "status",
+    id: "statuses",
     label: "상태",
     options: toOptions(ACCOUNT_STATUSES, ACCOUNT_STATUS_LABELS),
   },
 ] as const satisfies readonly FilterField[];
 
 type AccountFilterValues = FilterValues<typeof ACCOUNT_FILTER_FIELDS>;
-
-function pickAllowed<T extends string>(allowed: readonly T[], selected: FilterOptionValue[] = []) {
-  return allowed.filter((value) => selected.includes(value));
-}
-
-function toAccountListFilter(
-  values: AccountFilterValues
-): Pick<AccountListParams, "roles" | "statuses"> {
-  return {
-    roles: pickAllowed(ACCOUNT_ROLES, values.role),
-    statuses: pickAllowed(ACCOUNT_STATUSES, values.status),
-  };
-}
 
 const ROLE_VARIANTS: Record<AccountRole, ThemeVariant> = {
   ADMIN: "teal",
@@ -136,7 +119,7 @@ export default function AccountsPage() {
     fetchNextPage,
     refetch,
   } = useInfiniteQuery({
-    ...accountQueries.list(toAccountListFilter(filterValues)),
+    ...accountQueries.list(toFilterCondition(filterValues)),
     placeholderData: keepPreviousData,
     meta: { refetchErrorToast: TOAST_CONTENT.loadAccountsFailed },
   });

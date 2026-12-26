@@ -1,14 +1,15 @@
 import { useRef, useState } from "react";
 
 import { BlockButton } from "@jects/jds";
-import { keepPreviousData, useInfiniteQuery, useQuery } from "@tanstack/react-query";
+import { hashKey, keepPreviousData, useInfiniteQuery, useQuery } from "@tanstack/react-query";
 
-import { memberApi, type SemesterMembersCondition } from "@/apis/member/api";
+import { memberApi } from "@/apis/member/api";
 import { memberQueries } from "@/apis/member/queries";
 import type { Team } from "@/apis/member/schemas";
 import { semesterQueries } from "@/apis/semester/queries";
 import type { Semester } from "@/apis/semester/schemas";
 import { Filter } from "@/components/common/filter/Filter";
+import { toFilterCondition } from "@/components/common/filter/toFilterCondition";
 import type { FilterField, FilterValues } from "@/components/common/filter/types";
 import { useFilterSearchParams } from "@/components/common/filter/useFilterSearchParams";
 import { MemberListSection } from "@/components/member/member-list-section/MemberListSection";
@@ -78,18 +79,6 @@ function createFilterFields(semesters?: Semester[], teams?: Team[]) {
 
 type MembersFilterValues = FilterValues<ReturnType<typeof createFilterFields>>;
 
-function toFilterCondition(filterValues: MembersFilterValues) {
-  const { semesterId, teamId, jobFamily, recruitTypeDetail, activityStatus } = filterValues;
-
-  return {
-    semesterId: semesterId ?? undefined,
-    teamId: teamId ?? undefined,
-    jobFamily: jobFamily ?? undefined,
-    recruitTypeDetail: recruitTypeDetail ?? undefined,
-    activityStatus: activityStatus ?? undefined,
-  } satisfies SemesterMembersCondition;
-}
-
 function useMembersFilter() {
   const { data: semesters, isPending: isSemestersPending } = useQuery(semesterQueries.list());
   const [{ semesterId }] = useFilterSearchParams([createSemesterField(semesters)]);
@@ -140,7 +129,7 @@ export default function MembersPage() {
     enabled: filter.isReady,
     meta: { refetchErrorToast: TOAST_CONTENT.loadMembersFailed },
   });
-  const isFiltered = Object.values(filter.condition).some((value) => value !== undefined);
+  const isFiltered = Object.keys(filter.condition).length > 0;
 
   return (
     <>
@@ -149,7 +138,7 @@ export default function MembersPage() {
         query={query}
         deleteMembers={memberApi.deleteSemesterMembers}
         isFiltered={isFiltered}
-        selectionResetKey={JSON.stringify(filter.condition)}
+        selectionResetKey={hashKey([filter.condition])}
         onAddMember={() => setIsCreateDrawerOpen(true)}
         listRef={listRef}
         actions={
