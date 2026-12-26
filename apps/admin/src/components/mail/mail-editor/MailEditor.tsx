@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect } from "react";
 
+import { IconButton, Tooltip } from "@jects/jds";
 import { type Editor, EditorContent, useEditor } from "@tiptap/react";
 
 import { cn } from "@/utils/cn";
@@ -10,6 +11,7 @@ import { Toolbar } from "./Toolbar";
 
 interface MailEditorProps {
   label?: ReactNode;
+  tooltip?: string;
   helperText?: ReactNode;
   /** toMailHtml로 변환한 HTML이다. 내용이 없으면 빈 문자열이다. */
   value: string;
@@ -27,6 +29,7 @@ function getValue(editor: Editor) {
 
 export function MailEditor({
   label,
+  tooltip,
   helperText,
   value,
   onChange,
@@ -75,17 +78,29 @@ export function MailEditor({
   return (
     <div className="flex flex-col">
       {label != null && (
-        <span className="mb-4 flex items-start gap-2">
-          <span
-            onClick={handleLabelClick}
-            className="font-label text-label-sm font-label-normal text-object-neutral"
-          >
-            {label}
-          </span>
-          {required && (
-            <span className="mt-[-2px] font-label text-label-sm font-label-normal text-feedback-notifying-static-inverse-bold">
-              *
+        <span className="mb-4 flex items-center gap-4">
+          <span className="flex items-start gap-2">
+            <span
+              onClick={handleLabelClick}
+              className="font-label text-label-sm font-label-normal text-object-neutral"
+            >
+              {label}
             </span>
+            {required && (
+              <span className="mt-[-2px] font-label text-label-sm font-label-normal text-feedback-notifying-static-inverse-bold">
+                *
+              </span>
+            )}
+          </span>
+          {tooltip != null && (
+            <Tooltip.Provider>
+              <Tooltip.Root>
+                <Tooltip.Trigger asChild>
+                  <IconButton hierarchy="tertiary" size="2xs" icon="info" />
+                </Tooltip.Trigger>
+                <Tooltip.Content>{tooltip}</Tooltip.Content>
+              </Tooltip.Root>
+            </Tooltip.Provider>
           )}
         </span>
       )}
