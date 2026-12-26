@@ -1,10 +1,14 @@
-import { useMemo, useRef } from "react";
+import { useMemo, useRef, useState } from "react";
 
 import { EmptyState } from "@jects/jds";
 import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query";
 
 import { mailQueries } from "@/apis/mail/queries";
-import { mailTemplateCategorySchema, mailTemplateTypeSchema } from "@/apis/mail/schemas";
+import {
+  type MailTemplate,
+  mailTemplateCategorySchema,
+  mailTemplateTypeSchema,
+} from "@/apis/mail/schemas";
 import { Filter } from "@/components/common/filter/Filter";
 import { toFilterCondition } from "@/components/common/filter/toFilterCondition";
 import type { FilterField } from "@/components/common/filter/types";
@@ -13,6 +17,7 @@ import { ListToolbar } from "@/components/common/list-toolbar/ListToolbar";
 import { LoadErrorState } from "@/components/common/load-error-state/LoadErrorState";
 import { LoadMoreButton } from "@/components/common/load-more-button/LoadMoreButton";
 import { PageSection } from "@/components/layout/PageSection";
+import { MailTemplateDrawer } from "@/components/mail/mail-template-drawer/MailTemplateDrawer";
 import { MailTemplatesTable } from "@/components/mail/mail-templates-table/MailTemplatesTable";
 import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
 import {
@@ -63,6 +68,10 @@ export default function MailTemplatesPage() {
   const totalCount = data?.pages.at(-1)?.totalCount;
   const isEmpty = data?.pages[0].content.length === 0;
 
+  // 닫힘 애니메이션이 끝날 때까지 내용을 유지하도록 닫힌 후에도 템플릿을 남긴다.
+  const [openedTemplate, setOpenedTemplate] = useState<MailTemplate | null>(null);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+
   const handleRetry = () => {
     listRef.current?.focus();
     void refetch();
@@ -70,6 +79,11 @@ export default function MailTemplatesPage() {
 
   const handleLoadMore = () => {
     void fetchNextPage({ cancelRefetch: false });
+  };
+
+  const handleRowClick = (template: MailTemplate) => {
+    setOpenedTemplate(template);
+    setIsDrawerOpen(true);
   };
 
   return (
@@ -100,6 +114,7 @@ export default function MailTemplatesPage() {
             <>
               <MailTemplatesTable
                 templates={templates}
+                onRowClick={handleRowClick}
                 loading={listLoading}
                 skeletonRowCount={MAIL_TEMPLATE_PAGE_SIZE}
               />
@@ -114,6 +129,15 @@ export default function MailTemplatesPage() {
           )}
         </div>
       </PageSection>
+      {openedTemplate !== null && (
+        <MailTemplateDrawer
+          key={openedTemplate.id}
+          template={openedTemplate}
+          open={isDrawerOpen}
+          onClose={() => setIsDrawerOpen(false)}
+          fallbackFocusRef={listRef}
+        />
+      )}
     </>
   );
 }

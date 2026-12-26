@@ -69,12 +69,14 @@ function getTemplateRowId(template: MailTemplate) {
 
 interface MailTemplatesTableProps {
   templates: MailTemplate[];
+  onRowClick: (template: MailTemplate) => void;
   loading: DelayedLoading;
   skeletonRowCount: number;
 }
 
 export function MailTemplatesTable({
   templates,
+  onRowClick,
   loading,
   skeletonRowCount,
 }: MailTemplatesTableProps) {
@@ -84,6 +86,7 @@ export function MailTemplatesTable({
     data: templates,
     columns: isMobile ? mobileColumns : columns,
     getRowId: getTemplateRowId,
+    rowClick: { onRowClick },
   });
 
   return <DataTable table={table} loading={loading} skeletonRowCount={skeletonRowCount} />;
