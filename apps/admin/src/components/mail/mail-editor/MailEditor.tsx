@@ -45,6 +45,8 @@ export function MailEditor({
     shouldRerenderOnTransaction: false,
     editorProps: {
       attributes: {
+        // Tiptap은 읽기 전용일 때 tabindex를 제거하므로 JDS 필드처럼 포커스할 수 있도록 직접 지정한다.
+        tabindex: "0",
         class: cn(
           "mail-editor-content min-h-[160px] resize-y overflow-auto px-12 py-10 font-body text-body-md font-body-normal text-object-bolder outline-none group-data-[readonly=true]:cursor-default group-data-[readonly=true]:resize-none"
         ),
@@ -64,12 +66,18 @@ export function MailEditor({
     editor.commands.setContent(toEditorContent(value), { emitUpdate: false });
   }, [editor, value]);
 
+  const handleLabelClick = () => {
+    // 읽기 전용에서는 focus 명령이 동작하지 않으므로 본문 요소에 직접 포커스한다.
+    if (readOnly) editor.view.dom.focus();
+    else editor.commands.focus();
+  };
+
   return (
     <div className="flex flex-col">
       {label != null && (
         <span className="mb-4 flex items-start gap-2">
           <span
-            onClick={() => editor.commands.focus()}
+            onClick={handleLabelClick}
             className="font-label text-label-sm font-label-normal text-object-neutral"
           >
             {label}
@@ -84,10 +92,16 @@ export function MailEditor({
       <div
         data-readonly={readOnly}
         className={cn(
-          "group relative flex flex-col overflow-clip rounded-8 border bg-surface-standard transition-[border-color,box-shadow] duration-100 ease-fluent has-[:focus-visible]:ring-2",
+          "group relative flex flex-col overflow-clip rounded-8 border bg-surface-standard transition-[border-color,box-shadow] duration-100 ease-fluent",
           invalid
-            ? "border-feedback-destructive-alpha-alternative focus-within:border-feedback-destructive-normal hover:border-feedback-destructive-normal has-[:focus-visible]:ring-feedback-destructive-alpha-alternative"
-            : "border-stroke-alpha-assistive focus-within:border-accent-normal hover:border-accent-normal has-[:focus-visible]:ring-accent-alpha-alternative"
+            ? "border-feedback-destructive-alpha-alternative ring-feedback-destructive-alpha-alternative"
+            : "border-stroke-alpha-assistive ring-accent-alpha-alternative",
+          // 읽기 전용 본문은 마우스 클릭 시 :focus-visible이 적용되지 않으므로 :focus-within으로 표시한다.
+          readOnly ? "focus-within:ring-2" : "has-[:focus-visible]:ring-2",
+          !readOnly &&
+            (invalid
+              ? "focus-within:border-feedback-destructive-normal"
+              : "focus-within:border-accent-normal")
         )}
       >
         {!readOnly && <Toolbar editor={editor} />}
