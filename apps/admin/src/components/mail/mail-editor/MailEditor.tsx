@@ -13,7 +13,7 @@ interface MailEditorProps {
   helperText?: ReactNode;
   /** toMailHtml로 변환한 HTML이다. 내용이 없으면 빈 문자열이다. */
   value: string;
-  onChange: (value: string) => void;
+  onChange?: (value: string) => void;
   onBlur?: () => void;
   placeholder?: string;
   invalid?: boolean;
@@ -52,7 +52,7 @@ export function MailEditor({
         ),
       },
     },
-    onUpdate: ({ editor }) => onChange(getValue(editor)),
+    onUpdate: ({ editor }) => onChange?.(getValue(editor)),
     onBlur: () => onBlur?.(),
   });
 
