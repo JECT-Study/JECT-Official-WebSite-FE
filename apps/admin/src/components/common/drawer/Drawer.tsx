@@ -8,6 +8,7 @@ import { useDialogOpenerFocus } from "@/hooks/useDialogOpenerFocus";
 interface DrawerProps {
   open: boolean;
   title: string;
+  maxWidth?: number;
   headerAction?: ReactNode;
   onOpenChange: (open: boolean) => void;
   onCloseComplete?: () => void;
@@ -19,6 +20,7 @@ interface DrawerProps {
 export function Drawer({
   open,
   title,
+  maxWidth = 700,
   headerAction,
   onOpenChange,
   onCloseComplete,
@@ -40,7 +42,8 @@ export function Drawer({
             openerFocus.onCloseAutoFocus(event);
             onCloseComplete?.();
           }}
-          className="sheet-panel fixed inset-y-0 right-0 z-raised flex w-full max-w-[700px] flex-col bg-surface-standard [--sheet-offset:100%]"
+          style={{ maxWidth }}
+          className="sheet-panel fixed inset-y-0 right-0 z-raised flex w-full flex-col bg-surface-standard [--sheet-offset:100%]"
         >
           <div className="border-b border-b-stroke-alpha-subtler px-margin-lg pt-24 pb-8">
             <LocalNavigation
