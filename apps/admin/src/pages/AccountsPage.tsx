@@ -45,7 +45,6 @@ import { PAGE_TITLE } from "@/constants/pageTitle";
 import { TOAST_CONTENT } from "@/constants/toast";
 import { useDeactivateAccountsMutation } from "@/hooks/account/useDeactivateAccountsMutation";
 import { useDelayedLoading } from "@/hooks/useDelayedLoading";
-import { showToast } from "@/utils/showToast";
 import { toOptions } from "@/utils/toOptions";
 
 const ACCOUNT_FILTER_FIELDS = [
@@ -156,7 +155,8 @@ export default function AccountsPage() {
   const isEmpty = data?.pages[0].content.length === 0;
   const isForbidden = hasErrorCode(error, "GLOBAL-7");
   // 이전 조건의 행이 보이는 동안 선택하면 화면에 없는 계정이 비활성화 대상이 되므로 막는다.
-  const canSelectAccount = (account: Account) => !isPlaceholderData && account.status === "ACTIVE";
+  const canSelectAccount = (account: Account) =>
+    !isPlaceholderData && account.status === "ACTIVE" && account.id !== authInfo?.memberId;
 
   const handleFilterChange = (values: AccountFilterValues) => {
     setFilterValues(values);
@@ -165,10 +165,6 @@ export default function AccountsPage() {
 
   const handleOpenDeactivateDialog = () => {
     const ids = selectedIds;
-    if (authInfo && ids.includes(authInfo.memberId)) {
-      showToast(TOAST_CONTENT.deactivateSelfNotAllowed);
-      return;
-    }
     void showDialog(DIALOG_CONTENT.deactivateAccounts(ids.length), {
       onPrimaryClick: () =>
         deactivateAccounts(ids, {
