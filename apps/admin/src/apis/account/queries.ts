@@ -1,4 +1,4 @@
-import { infiniteQueryOptions } from "@tanstack/react-query";
+import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
 
 import { accountApi, type AccountListParams } from "./api";
 
@@ -11,6 +11,11 @@ export const accountQueries = {
       queryFn: ({ pageParam }) => accountApi.getAccounts({ ...params, cursor: pageParam }),
       initialPageParam: undefined as number | undefined,
       getNextPageParam: (lastPage) => (lastPage.hasNext ? lastPage.nextCursor : undefined),
+    }),
+  detail: (memberId: number) =>
+    queryOptions({
+      queryKey: [...accountQueries.all(), "detail", memberId],
+      queryFn: () => accountApi.getAccount(memberId),
     }),
 };
 

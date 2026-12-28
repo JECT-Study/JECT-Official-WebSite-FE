@@ -108,4 +108,12 @@ export const EMPTY_STATE_CONTENT = {
     header: "계정 목록을 불러오지 못했어요",
     body: LOAD_ERROR_BODY,
   },
+  accountNotFound: {
+    header: "존재하지 않는 계정입니다",
+    body: "목록에서 다른 계정을 선택해주세요.",
+  },
+  accountLoadFailed: {
+    header: "계정 정보를 불러오지 못했어요",
+    body: LOAD_ERROR_BODY,
+  },
 } satisfies Record<string, EmptyStateContent>;

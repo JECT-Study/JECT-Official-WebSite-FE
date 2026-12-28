@@ -3,7 +3,7 @@ import type { components } from "@ject/api-types/admin";
 import { httpClient } from "@/apis/httpClient";
 import { ACCOUNT_PAGE_SIZE, type AccountRole, type AccountStatus } from "@/constants/account";
 
-import { accountPageSchema } from "./schemas";
+import { accountPageSchema, accountSchema } from "./schemas";
 
 export type CreateAccountRequest = components["schemas"]["AdminAccountCreateRequest"];
 export type EditAccountRequest = components["schemas"]["AdminAccountUpdateRequest"];
@@ -28,6 +28,14 @@ export const accountApi = {
     });
 
     return accountPageSchema.parse(data);
+  },
+
+  getAccount: async (memberId: number) => {
+    const { data } = await httpClient.GET("/admin/accounts/{memberId}", {
+      params: { path: { memberId } },
+    });
+
+    return accountSchema.parse(data);
   },
 
   createAccount: async (body: CreateAccountRequest) => {

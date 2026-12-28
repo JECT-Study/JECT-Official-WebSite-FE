@@ -123,7 +123,7 @@ export default function AccountsPage() {
   const [filterValues, setFilterValues] = useFilterSearchParams(ACCOUNT_FILTER_FIELDS);
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
   const [isCreateDrawerOpen, setIsCreateDrawerOpen] = useState(false);
-  const [openedAccount, setOpenedAccount] = useState<Account | null>(null);
+  const [openedAccountId, setOpenedAccountId] = useState<number | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const {
     data,
@@ -149,9 +149,6 @@ export default function AccountsPage() {
   const hasSelection = selectedIds.length > 0;
   const accounts = useMemo(() => data?.pages.flatMap((page) => page.content) ?? [], [data]);
   const totalCount = data?.pages.at(-1)?.totalCount;
-  // 수정 후 필터 조건에서 벗어나 목록에 없어도 드로어를 유지하도록 연 시점의 계정으로 대신한다.
-  const drawerAccount =
-    openedAccount && (accounts.find(({ id }) => id === openedAccount.id) ?? openedAccount);
   const isEmpty = data?.pages[0].content.length === 0;
   const isForbidden = hasErrorCode(error, "GLOBAL-7");
   // 이전 조건의 행이 보이는 동안 선택하면 화면에 없는 계정이 비활성화 대상이 되므로 막는다.
@@ -189,7 +186,7 @@ export default function AccountsPage() {
   };
 
   const handleRowClick = (account: Account) => {
-    setOpenedAccount(account);
+    setOpenedAccountId(account.id);
     setIsDrawerOpen(true);
   };
 
@@ -269,12 +266,12 @@ export default function AccountsPage() {
           )}
         </div>
       </PageSection>
-      {drawerAccount && (
+      {openedAccountId !== null && (
         <AccountDrawer
-          key={drawerAccount.id}
-          account={drawerAccount}
+          key={openedAccountId}
+          memberId={openedAccountId}
           canEdit={isAdmin}
-          isSelf={drawerAccount.id === authInfo?.memberId}
+          isSelf={openedAccountId === authInfo?.memberId}
           open={isDrawerOpen}
           onClose={() => setIsDrawerOpen(false)}
           fallbackFocusRef={listRef}

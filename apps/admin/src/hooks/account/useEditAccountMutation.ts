@@ -1,5 +1,5 @@
 import { hasErrorCode } from "@ject/api-client";
-import { useMutation } from "@tanstack/react-query";
+import { type QueryKey, useMutation } from "@tanstack/react-query";
 
 import { accountApi, type EditAccountRequest } from "@/apis/account/api";
 import { accountQueries } from "@/apis/account/queries";
@@ -21,8 +21,7 @@ function getEditAccountErrorToast(error: Error) {
   return TOAST_CONTENT.editAccountFailed;
 }
 
-async function refetchAccountLists() {
-  const queryKey = accountQueries.lists();
+async function refetchAccounts(queryKey: QueryKey) {
   await queryClient.cancelQueries({ queryKey });
   await queryClient.invalidateQueries({ queryKey });
 }
@@ -38,12 +37,17 @@ export function useEditAccountMutation() {
         void queryClient.invalidateQueries({ queryKey });
       }
 
-      await refetchAccountLists();
+      await refetchAccounts(accountQueries.all());
       showToast(TOAST_CONTENT.accountEdited);
     },
-    onError: async (error) => {
+    onError: async (error, { memberId }) => {
       if (hasErrorCode(error, "ADMIN-1")) {
-        await refetchAccountLists();
+        // 드로어가 닫히기 전에 상세를 재조회하면 ADMIN-1이 다시 발생하므로 stale로만 표시한다.
+        void queryClient.invalidateQueries({
+          queryKey: accountQueries.detail(memberId).queryKey,
+          refetchType: "none",
+        });
+        await refetchAccounts(accountQueries.lists());
       }
       showToast(getEditAccountErrorToast(error));
     },
