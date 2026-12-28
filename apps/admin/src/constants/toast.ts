@@ -80,6 +80,11 @@ export const TOAST_CONTENT = {
     title: "계정 목록을 불러오지 못했어요",
     description: RETRY_DESCRIPTION,
   },
+  deactivateIncludesNotFoundAccounts: {
+    variant: "destructive",
+    title: "존재하지 않는 계정이 포함되어 있어요",
+    description: "목록을 확인한 뒤 다시 시도해주세요.",
+  },
   deactivateFailed: {
     variant: "destructive",
     title: "비활성화에 실패했어요",
