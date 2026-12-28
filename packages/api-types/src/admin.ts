@@ -641,7 +641,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /**
+         * 관리자 계정 상세 조회
+         * @description 관리자 계정 정보를 조회합니다. 비활성화된 계정도 조회할 수 있습니다.
+         */
+        get: operations["findAccount"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1937,7 +1941,7 @@ export interface components {
          * @example MEMBER
          * @enum {string}
          */
-        ChangeHistoryDomain: "MEMBER" | "ADMIN_ACCOUNT" | "APPLY";
+        ChangeHistoryDomain: "MEMBER" | "ADMIN_ACCOUNT" | "APPLY" | "MAIL_TEMPLATE" | "MAIL_DISPATCH";
         /** @enum {string} */
         AuditActorType: "USER" | "SYSTEM";
         ChangeHistoryResponse: {
@@ -3768,6 +3772,37 @@ export interface operations {
                         /** @example SUCCESS */
                         status: string;
                         data: Record<string, never> | null;
+                        /**
+                         * Format: date-time
+                         * @example 2025-08-08T14:10:32.123
+                         */
+                        timestamp: string;
+                    };
+                };
+            };
+        };
+    };
+    findAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                memberId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        /** @example SUCCESS */
+                        status: string;
+                        data: components["schemas"]["AdminAccountResponse"];
                         /**
                          * Format: date-time
                          * @example 2025-08-08T14:10:32.123

@@ -3041,6 +3041,59 @@
       }
     },
     "/admin/accounts/{memberId}": {
+      "get": {
+        "tags": [
+          "Admin Account"
+        ],
+        "summary": "관리자 계정 상세 조회",
+        "description": "관리자 계정 정보를 조회합니다. 비활성화된 계정도 조회할 수 있습니다.",
+        "operationId": "findAccount",
+        "parameters": [
+          {
+            "name": "memberId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "required": [
+                    "data",
+                    "status",
+                    "timestamp"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "nullable": false,
+                      "example": "SUCCESS"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/AdminAccountResponse"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": false,
+                      "example": "2025-08-08T14:10:32.123"
+                    }
+                  },
+                  "nullable": false
+                }
+              }
+            }
+          }
+        }
+      },
       "patch": {
         "tags": [
           "Admin Account"
@@ -4695,7 +4748,7 @@
             "$ref": "#/components/schemas/MailScenarioType"
           },
           "subjectTemplate": {
-            "maxLength": 40,
+            "maxLength": 50,
             "minLength": 2,
             "type": "string"
           },
@@ -7038,7 +7091,9 @@
         "enum": [
           "MEMBER",
           "ADMIN_ACCOUNT",
-          "APPLY"
+          "APPLY",
+          "MAIL_TEMPLATE",
+          "MAIL_DISPATCH"
         ]
       },
       "AuditActorType": {
