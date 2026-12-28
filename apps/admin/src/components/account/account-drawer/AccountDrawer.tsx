@@ -47,10 +47,7 @@ export function AccountDrawer({
     saveDialogContent: DIALOG_CONTENT.saveAccount,
     discardDialogContent: DIALOG_CONTENT.discardAccountChanges,
     isSaving,
-    onSave: async (values) => {
-      await editAccount({ memberId: account.id, body: toEditAccountRequest(values) });
-      onClose();
-    },
+    onSave: (values) => editAccount({ memberId: account.id, body: toEditAccountRequest(values) }),
     onClose,
     isDeletedError: isAccountNotFoundError,
   });
