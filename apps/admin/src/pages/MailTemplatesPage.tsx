@@ -1,0 +1,126 @@
+import { useMemo, useRef } from "react";
+
+import { EmptyState } from "@jects/jds";
+import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query";
+
+import { mailQueries } from "@/apis/mail/queries";
+import { mailTemplateCategorySchema, mailTemplateTypeSchema } from "@/apis/mail/schemas";
+import { Filter } from "@/components/common/filter/Filter";
+import type { FilterField, FilterValues } from "@/components/common/filter/types";
+import { useFilterSearchParams } from "@/components/common/filter/useFilterSearchParams";
+import { ListToolbar } from "@/components/common/list-toolbar/ListToolbar";
+import { LoadErrorState } from "@/components/common/load-error-state/LoadErrorState";
+import { LoadMoreButton } from "@/components/common/load-more-button/LoadMoreButton";
+import { PageSection } from "@/components/layout/PageSection";
+import { MailTemplatesTable } from "@/components/mail/mail-templates-table/MailTemplatesTable";
+import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
+import {
+  MAIL_TEMPLATE_CATEGORY_LABELS,
+  MAIL_TEMPLATE_PAGE_SIZE,
+  MAIL_TEMPLATE_TYPE_LABELS,
+} from "@/constants/mail";
+import { PAGE_TITLE } from "@/constants/pageTitle";
+import { TOAST_CONTENT } from "@/constants/toast";
+import { useDelayedLoading } from "@/hooks/useDelayedLoading";
+import { toOptions } from "@/utils/toOptions";
+
+const FILTER_FIELDS = [
+  {
+    id: "category",
+    label: "수신 대상",
+    options: toOptions(mailTemplateCategorySchema.options, MAIL_TEMPLATE_CATEGORY_LABELS),
+  },
+  {
+    id: "type",
+    label: "안내 유형",
+    options: toOptions(mailTemplateTypeSchema.options, MAIL_TEMPLATE_TYPE_LABELS),
+  },
+] as const satisfies readonly FilterField[];
+
+// 칩만 추가하고 고르지 않은 필터는 조건에서 빼야 같은 쿼리 키로 유지된다.
+function toFilterCondition({ category, type }: FilterValues<typeof FILTER_FIELDS>) {
+  return {
+    category: category?.length ? category : undefined,
+    type: type?.length ? type : undefined,
+  };
+}
+
+export default function MailTemplatesPage() {
+  const listRef = useRef<HTMLDivElement>(null);
+  const [filterValues, setFilterValues] = useFilterSearchParams(FILTER_FIELDS);
+  const filterCondition = toFilterCondition(filterValues);
+  const isFiltered = Object.values(filterCondition).some(Boolean);
+  const {
+    data,
+    isPending,
+    isError,
+    isPlaceholderData,
+    hasNextPage,
+    isFetching,
+    isFetchingNextPage,
+    fetchNextPage,
+    refetch,
+  } = useInfiniteQuery({
+    ...mailQueries.templateList({ size: MAIL_TEMPLATE_PAGE_SIZE, ...filterCondition }),
+    placeholderData: keepPreviousData,
+    meta: { refetchErrorToast: TOAST_CONTENT.loadMailTemplatesFailed },
+  });
+  const listLoading = useDelayedLoading(isPending || isPlaceholderData);
+  const templates = useMemo(() => data?.pages.flatMap((page) => page.content) ?? [], [data]);
+  const totalCount = data?.pages.at(-1)?.totalCount;
+  const isEmpty = data?.pages[0].content.length === 0;
+
+  const handleRetry = () => {
+    listRef.current?.focus();
+    void refetch();
+  };
+
+  const handleLoadMore = () => {
+    void fetchNextPage({ cancelRefetch: false });
+  };
+
+  return (
+    <>
+      <title>{PAGE_TITLE.mailTemplates}</title>
+      <PageSection title="메일 템플릿 목록">
+        <ListToolbar
+          totalCount={totalCount}
+          filter={
+            <Filter fields={FILTER_FIELDS} values={filterValues} onValuesChange={setFilterValues} />
+          }
+        />
+        <div ref={listRef} tabIndex={-1} className="flex flex-col items-center gap-10 outline-none">
+          {!listLoading.isLoading && !data ? (
+            isError && (
+              <LoadErrorState
+                {...EMPTY_STATE_CONTENT.mailTemplatesLoadFailed}
+                onRetry={handleRetry}
+              />
+            )
+          ) : !listLoading.isLoading && isEmpty ? (
+            <EmptyState
+              {...(isFiltered
+                ? EMPTY_STATE_CONTENT.mailTemplatesFilteredEmpty
+                : EMPTY_STATE_CONTENT.mailTemplatesEmpty)}
+            />
+          ) : (
+            <>
+              <MailTemplatesTable
+                templates={templates}
+                loading={listLoading}
+                skeletonRowCount={MAIL_TEMPLATE_PAGE_SIZE}
+              />
+              {!listLoading.isVisible && hasNextPage && (
+                <LoadMoreButton
+                  isFetching={isFetching}
+                  isFetchingNextPage={isFetchingNextPage}
+                  onLoadMore={handleLoadMore}
+                />
+              )}
+            </>
+          )}
+        </div>
+      </PageSection>
+    </>
+  );
+}

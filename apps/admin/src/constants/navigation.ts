@@ -29,7 +29,7 @@ export const NAVIGATION_SECTIONS: NavigationSection[] = [
   {
     name: "단체 메일 관리",
     links: [
-      { label: "템플릿 설정", href: ROUTES.mailTemplates },
+      { label: "메일 템플릿 설정", href: ROUTES.mailTemplates },
       { label: "메일 발송", href: ROUTES.mailSend },
     ],
   },

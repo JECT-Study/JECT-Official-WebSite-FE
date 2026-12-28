@@ -40,7 +40,7 @@ export function SkeletonRow<TData extends RowData>({ columns, visible }: Skeleto
           return (
             <DataTableTitleCell
               key={column.id}
-              description={<TextSkeleton width={DESCRIPTION_WIDTH} />}
+              description={meta.getDescription && <TextSkeleton width={DESCRIPTION_WIDTH} />}
             >
               <TextSkeleton width={TITLE_WIDTH} />
             </DataTableTitleCell>

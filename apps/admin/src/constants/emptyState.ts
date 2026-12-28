@@ -86,6 +86,18 @@ export const EMPTY_STATE_CONTENT = {
     header: "구성원 목록을 불러오지 못했어요",
     body: LOAD_ERROR_BODY,
   },
+  mailTemplatesEmpty: {
+    header: "메일 템플릿이 없습니다",
+    body: "메일 템플릿이 추가되면 확인할 수 있어요.",
+  },
+  mailTemplatesFilteredEmpty: {
+    header: "선택한 조건에 맞는 메일 템플릿이 없습니다",
+    body: "필터 조건을 바꾸거나 해제해 보세요.",
+  },
+  mailTemplatesLoadFailed: {
+    header: "메일 템플릿 목록을 불러오지 못했어요",
+    body: LOAD_ERROR_BODY,
+  },
   accountsEmpty: {
     body: "조건에 맞는 계정이 없습니다.",
   },

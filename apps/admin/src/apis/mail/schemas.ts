@@ -1,0 +1,45 @@
+import { localDateTimeSchema } from "@ject/api-client/schemas";
+import type { components } from "@ject/api-types/admin";
+import { z } from "zod";
+
+type Schemas = components["schemas"];
+
+export const mailTemplateCategorySchema = z.enum([
+  "GENERAL",
+  "CLUB_MEMBER",
+  "MAKERS",
+  "SUPPORTERS",
+]) satisfies z.ZodType<Schemas["MailScenarioCategory"]>;
+
+export type MailTemplateCategory = z.infer<typeof mailTemplateCategorySchema>;
+
+export const mailTemplateTypeSchema = z.enum([
+  "FIRST_PASS",
+  "FINAL_PASS",
+  "STANDBY_PASS",
+  "REJECT",
+  "ETC",
+]) satisfies z.ZodType<Schemas["MailScenarioType"]>;
+
+export type MailTemplateType = z.infer<typeof mailTemplateTypeSchema>;
+
+const mailTemplateSchema = z.object({
+  id: z.number(),
+  name: z.string(),
+  category: mailTemplateCategorySchema,
+  type: mailTemplateTypeSchema,
+  subjectTemplate: z.string(),
+  bodyTemplate: z.string(),
+  active: z.boolean(),
+  createdAt: localDateTimeSchema,
+}) satisfies z.ZodType<Schemas["MailScenarioResponse"]>;
+
+export type MailTemplate = z.infer<typeof mailTemplateSchema>;
+
+export const mailTemplatePageSchema = z.object({
+  content: z.array(mailTemplateSchema),
+  size: z.number(),
+  hasNext: z.boolean(),
+  nextCursor: z.number().nullable(),
+  totalCount: z.number(),
+}) satisfies z.ZodType<Schemas["CursorPageResponseMailScenarioResponse"]>;
