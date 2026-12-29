@@ -1,10 +1,11 @@
-import type { operations } from "@ject/api-types/admin";
+import type { components, operations } from "@ject/api-types/admin";
 
 import { httpClient } from "@/apis/httpClient";
 
 import { mailTemplatePageSchema, mailTemplateSchema } from "./schemas";
 
 export type MailTemplatesParams = NonNullable<operations["searchScenarios"]["parameters"]["query"]>;
+export type EditMailTemplateRequest = components["schemas"]["MailScenarioRequest"];
 
 export const mailApi = {
   getTemplates: async (query: MailTemplatesParams) => {
@@ -19,5 +20,12 @@ export const mailApi = {
     });
 
     return mailTemplateSchema.parse(data);
+  },
+
+  editTemplate: async (scenarioId: number, body: EditMailTemplateRequest) => {
+    await httpClient.PUT("/admin/mails/scenarios/{scenarioId}", {
+      params: { path: { scenarioId } },
+      body,
+    });
   },
 } as const;
