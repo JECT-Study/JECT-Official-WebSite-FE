@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect } from "react";
+import { type ReactNode, type Ref, useEffect, useImperativeHandle } from "react";
 
 import { IconButton, Tooltip } from "@jects/jds";
 import { type Editor, EditorContent, useEditor } from "@tiptap/react";
@@ -10,7 +10,12 @@ import { getMailBodyLength } from "./getMailBodyLength";
 import { toEditorContent, toMailHtml } from "./serializer";
 import { Toolbar } from "./Toolbar";
 
+interface MailEditorHandle {
+  focus: () => void;
+}
+
 interface MailEditorProps {
+  ref?: Ref<MailEditorHandle>;
   label?: ReactNode;
   tooltip?: string;
   helperText?: ReactNode;
@@ -31,6 +36,7 @@ function getValue(editor: Editor) {
 }
 
 export function MailEditor({
+  ref,
   label,
   tooltip,
   helperText,
@@ -62,6 +68,8 @@ export function MailEditor({
     onUpdate: ({ editor }) => onChange?.(getValue(editor)),
     onBlur: () => onBlur?.(),
   });
+
+  useImperativeHandle(ref, () => ({ focus: () => editor.commands.focus() }), [editor]);
 
   // useEditor는 리렌더 시 editable 옵션을 반영하지 않는다.
   useEffect(() => {
