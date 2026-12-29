@@ -52,11 +52,15 @@ export function MailTemplateFields({ template }: MailTemplateFieldsProps) {
         </TextField>
         <SelectField readonly>
           <SelectField.Label>수신 대상</SelectField.Label>
-          <SelectField.Input options={CATEGORY_OPTIONS} defaultValue={template.category} />
+          <SelectField.Input
+            options={CATEGORY_OPTIONS}
+            value={template.category}
+            onChange={() => {}}
+          />
         </SelectField>
         <SelectField readonly>
           <SelectField.Label>안내 유형</SelectField.Label>
-          <SelectField.Input options={TYPE_OPTIONS} defaultValue={template.type} />
+          <SelectField.Input options={TYPE_OPTIONS} value={template.type} onChange={() => {}} />
         </SelectField>
       </FieldSection>
       <FieldSection title="메일 내용">
