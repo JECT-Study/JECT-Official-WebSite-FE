@@ -150,6 +150,18 @@ export const DIALOG_CONTENT = {
     secondaryLabel: "취소",
     destructive: true,
   },
+  saveMailTemplate: {
+    header: "변경사항을 저장합니다",
+    body: "저장하면 수정한 내용이 반영돼요.",
+    primaryLabel: "저장",
+    secondaryLabel: "취소",
+  },
+  discardMailTemplateChanges: {
+    header: "변경사항이 저장되지 않습니다",
+    body: "저장하지 않은 수정 내용은 반영되지 않아요.",
+    primaryLabel: "계속 편집",
+    secondaryLabel: "편집 취소",
+  },
   saveWaitlistOrder: {
     header: "변경사항을 저장합니다",
     body: "저장하면 변경한 예비번호 순서가 반영돼요.",
