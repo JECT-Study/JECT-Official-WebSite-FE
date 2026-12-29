@@ -139,7 +139,11 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /**
+         * 메일 템플릿 상세 조회
+         * @description 비활성 템플릿도 조회할 수 있습니다.
+         */
+        get: operations["getScenario"];
         /**
          * 시나리오 수정
          * @description 기존 메일 발송 시나리오를 수정합니다.
@@ -406,13 +410,13 @@ export interface paths {
         };
         /**
          * 단체 메일 발송 작업 목록 조회
-         * @description 관리자 본인의 발송 작업을 최신순으로 조회합니다.
+         * @description 전체 관리자의 발송 작업을 최신순으로 조회합니다.
          */
         get: operations["searchJobs"];
         put?: never;
         /**
          * 단체 메일 발송
-         * @description 선택한 제출 지원자의 발송 의도를 저장합니다. worker 활성화 시 최종 발송을 기다리지 않고
+         * @description 선정 결과가 같은 제출 지원자의 발송 의도를 저장합니다. worker 활성화 시 최종 발송을 기다리지 않고
          *     현재 상태를 반환하므로 작업 상세 조회로 결과를 확인합니다. 비활성 시 즉시 발송합니다.
          */
         post: operations["sendMail"];
@@ -433,7 +437,7 @@ export interface paths {
         put?: never;
         /**
          * 예약 발송 취소
-         * @description 관리자 본인의 예약 발송 작업을 발송 처리가 시작되기 전에 취소합니다.
+         * @description 등록자와 관계없이 발송 처리가 시작되기 전의 예약을 취소합니다.
          */
         post: operations["cancelMail"];
         delete?: never;
@@ -453,7 +457,7 @@ export interface paths {
         put?: never;
         /**
          * 단체 메일 예약
-         * @description 예약 시점에 선택된 대상자와 렌더링된 메일 제목·본문을 snapshot으로 저장합니다.
+         * @description 선정 결과가 같은 대상자와 렌더링된 메일 제목·본문을 예약 시점의 snapshot으로 저장합니다.
          *     scheduledAt은 시간대가 포함된 ISO-8601 형식이며 UTC Instant로 저장합니다. 한국 시간 예시는 2026-10-07T10:00:00+09:00입니다.
          *     worker 활성화 환경에서 예약 시각 도래 후 자동 실행하며, 서버가 시각을 놓치면 복구 후 처리합니다.
          *     발송 직전 자격을 다시 확인해 조건을 벗어난 대상만 제외하고 저장된 내용으로 발송합니다.
@@ -827,7 +831,7 @@ export interface paths {
         };
         /**
          * 단체 메일 발송 작업 상세 조회
-         * @description 관리자 본인의 발송 작업 요약을 조회합니다.
+         * @description 전체 관리자의 발송 작업 요약을 조회합니다.
          */
         get: operations["getJob"];
         put?: never;
@@ -847,7 +851,7 @@ export interface paths {
         };
         /**
          * 단체 메일 수신자별 결과 조회
-         * @description 관리자 본인의 발송 작업에서 수신자별 결과와 시도 횟수·다음 재시도 시각·마지막 시도 오류를
+         * @description 전체 관리자의 발송 작업에서 수신자별 결과와 시도 횟수·다음 재시도 시각·마지막 시도 오류를
          *     상태로 필터링해 조회합니다. 예약에서 제외된 대상은 EXCLUDED와 exclusionReason으로 확인합니다.
          *     Outbox 없는 과거 이력의 재시도 정보는 null입니다.
          */
@@ -1267,7 +1271,7 @@ export interface components {
             deletePortfolioIds?: number[];
         };
         /** @enum {string} */
-        SelectionResult: "UNDECIDED" | "PASSED" | "WAITLISTED" | "FAILED";
+        SelectionResult: "UNDECIDED" | "FIRST_PASSED" | "PASSED" | "WAITLISTED" | "FAILED";
         RecruitRegisterRequest: {
             title: string;
             jobFamily: components["schemas"]["JobFamily"];
@@ -1369,6 +1373,10 @@ export interface components {
             scenarioId: number;
             /** Format: int64 */
             applyId: number;
+            /** @description 수정한 제목. 생략 또는 null이면 템플릿 제목 사용 */
+            subjectOverride?: string | null;
+            /** @description 수정한 HTML 본문. 생략 또는 null이면 템플릿 본문 사용. 500자 제한 없음 */
+            bodyOverride?: string | null;
         };
         MailPreviewResponse: {
             /** Format: int64 */
@@ -1385,7 +1393,10 @@ export interface components {
             /** Format: int64 */
             scenarioId: number;
             applyIds: number[];
-            subjectOverride?: string;
+            /** @description 수정한 제목. 생략 또는 null이면 템플릿 제목 사용 */
+            subjectOverride?: string | null;
+            /** @description 수정한 HTML 본문. 생략 또는 null이면 템플릿 본문 사용. 500자 제한 없음 */
+            bodyOverride?: string | null;
         };
         /** @enum {string} */
         MailDispatchJobStatus: "SCHEDULED" | "CANCELLED" | "REQUESTED" | "PROCESSING" | "COMPLETED" | "FAILED" | "UNKNOWN";
@@ -1412,7 +1423,10 @@ export interface components {
             /** Format: int64 */
             scenarioId: number;
             applyIds: number[];
-            subjectOverride?: string;
+            /** @description 수정한 제목. 생략 또는 null이면 템플릿 제목 사용 */
+            subjectOverride?: string | null;
+            /** @description 수정한 HTML 본문. 생략 또는 null이면 템플릿 본문 사용. 500자 제한 없음 */
+            bodyOverride?: string | null;
             /**
              * Format: date-time
              * @description 시간대가 포함된 예약 시각. 한국 시간은 +09:00으로 입력
@@ -1746,7 +1760,7 @@ export interface components {
          * @example PASSED
          * @enum {string|null}
          */
-        MailTargetSelectionResult: "PASSED" | "WAITLISTED" | "FAILED" | null;
+        MailTargetSelectionResult: "FIRST_PASSED" | "PASSED" | "WAITLISTED" | "FAILED" | null;
         MailTargetResponse: {
             /** Format: int64 */
             applyId: number;
@@ -1870,6 +1884,14 @@ export interface components {
             scheduledAt: string | null;
             /** Format: int32 */
             excludedCount: number;
+            /** @description 대표 수신자의 발송 제목. 과거 이력은 저장된 제목 원문 사용 */
+            subject: string;
+            /** @description 첫 번째 발송 대상의 현재 이름 */
+            representativeRecipientName: string | null;
+            recruitType: components["schemas"]["RecruitType"];
+            selectionResult: components["schemas"]["SelectionResult"];
+            /** @description 등록자의 현재 이름 */
+            requestedByAdminName: string | null;
         };
         /** @enum {string} */
         MailDispatchTargetStatus: "CANCELLED" | "PENDING" | "SENT" | "FAILED" | "UNKNOWN" | "EXCLUDED";
@@ -2541,6 +2563,37 @@ export interface operations {
                         /** @example SUCCESS */
                         status: string;
                         data: Record<string, never> | null;
+                        /**
+                         * Format: date-time
+                         * @example 2025-08-08T14:10:32.123
+                         */
+                        timestamp: string;
+                    };
+                };
+            };
+        };
+    };
+    getScenario: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                scenarioId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": {
+                        /** @example SUCCESS */
+                        status: string;
+                        data: components["schemas"]["MailScenarioResponse"];
                         /**
                          * Format: date-time
                          * @example 2025-08-08T14:10:32.123
