@@ -9,8 +9,15 @@ import { showToast } from "@/utils/showToast";
 
 function getDeactivateErrorToast(error: Error) {
   if (hasErrorCode(error, "GLOBAL-7")) return TOAST_CONTENT.accountActionForbidden;
+  if (hasErrorCode(error, "ADMIN-1")) return TOAST_CONTENT.deactivateIncludesNotFoundAccounts;
   if (hasErrorCode(error, "ADMIN-10")) return TOAST_CONTENT.deactivateSelfNotAllowed;
   return TOAST_CONTENT.deactivateFailed;
+}
+
+async function refetchAccounts() {
+  const queryKey = accountQueries.all();
+  await queryClient.cancelQueries({ queryKey });
+  await queryClient.invalidateQueries({ queryKey });
 }
 
 export function useDeactivateAccountsMutation() {
@@ -18,9 +25,12 @@ export function useDeactivateAccountsMutation() {
     mutationKey: accountMutationKeys.deactivate(),
     mutationFn: accountApi.deactivateAccounts,
     onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: accountQueries.lists() });
+      await refetchAccounts();
       showToast(TOAST_CONTENT.accountsDeactivated);
     },
-    onError: (error) => showToast(getDeactivateErrorToast(error)),
+    onError: async (error) => {
+      if (hasErrorCode(error, "ADMIN-1")) await refetchAccounts();
+      showToast(getDeactivateErrorToast(error));
+    },
   });
 }

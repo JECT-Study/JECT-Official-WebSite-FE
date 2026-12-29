@@ -11,6 +11,7 @@ import { accountMutationKeys, accountQueries } from "@/apis/account/queries";
 import type { Account } from "@/apis/account/schemas";
 import { authQueries } from "@/apis/auth/queries";
 import { AccountCreateDrawer } from "@/components/account/account-create-drawer/AccountCreateDrawer";
+import { AccountDrawer } from "@/components/account/account-drawer/AccountDrawer";
 import {
   createDataTableColumnHelper,
   DataTable,
@@ -117,13 +118,13 @@ function getAccountRowId(account: Account) {
 }
 
 export default function AccountsPage() {
-  const { data: isAdmin = false } = useQuery({
-    ...authQueries.info(),
-    select: (authInfo) => authInfo.isAdmin,
-  });
+  const { data: authInfo } = useQuery(authQueries.info());
+  const isAdmin = authInfo?.isAdmin ?? false;
   const [filterValues, setFilterValues] = useFilterSearchParams(ACCOUNT_FILTER_FIELDS);
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
   const [isCreateDrawerOpen, setIsCreateDrawerOpen] = useState(false);
+  const [openedAccountId, setOpenedAccountId] = useState<number | null>(null);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const {
     data,
     error,
@@ -149,10 +150,10 @@ export default function AccountsPage() {
   const accounts = useMemo(() => data?.pages.flatMap((page) => page.content) ?? [], [data]);
   const totalCount = data?.pages.at(-1)?.totalCount;
   const isEmpty = data?.pages[0].content.length === 0;
-  // TODO: 목록 조회부터 ADMIN만 허용하므로 권한 라우트를 두어 진입 전에 다른 화면으로 이동시킨다.
   const isForbidden = hasErrorCode(error, "GLOBAL-7");
   // 이전 조건의 행이 보이는 동안 선택하면 화면에 없는 계정이 비활성화 대상이 되므로 막는다.
-  const canSelectAccount = (account: Account) => !isPlaceholderData && account.status === "ACTIVE";
+  const canSelectAccount = (account: Account) =>
+    !isPlaceholderData && account.status === "ACTIVE" && account.id !== authInfo?.memberId;
 
   const handleFilterChange = (values: AccountFilterValues) => {
     setFilterValues(values);
@@ -184,15 +185,18 @@ export default function AccountsPage() {
     setIsCreateDrawerOpen(true);
   };
 
-  const handleRowClick = () => {
-    // 상세 드로어 이슈에서 연결한다.
+  const handleRowClick = (account: Account) => {
+    setOpenedAccountId(account.id);
+    setIsDrawerOpen(true);
   };
 
   const table = useDataTable({
     data: accounts,
     columns: accountColumns,
     getRowId: getAccountRowId,
-    selection: { rowSelection, onRowSelectionChange: setRowSelection, canSelect: canSelectAccount },
+    selection: isAdmin
+      ? { rowSelection, onRowSelectionChange: setRowSelection, canSelect: canSelectAccount }
+      : undefined,
     rowClick: { onRowClick: handleRowClick },
   });
 
@@ -262,6 +266,17 @@ export default function AccountsPage() {
           )}
         </div>
       </PageSection>
+      {openedAccountId !== null && (
+        <AccountDrawer
+          key={openedAccountId}
+          memberId={openedAccountId}
+          canEdit={isAdmin}
+          isSelf={openedAccountId === authInfo?.memberId}
+          open={isDrawerOpen}
+          onClose={() => setIsDrawerOpen(false)}
+          fallbackFocusRef={listRef}
+        />
+      )}
       {isAdmin && (
         <AccountCreateDrawer
           open={isCreateDrawerOpen}
