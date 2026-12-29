@@ -198,6 +198,19 @@ export const TOAST_CONTENT = {
     title: "메일 템플릿 목록을 불러오지 못했어요",
     description: RETRY_DESCRIPTION,
   },
+  mailTemplateEdited: {
+    variant: "positive",
+    title: "변경사항을 저장했어요",
+  },
+  mailTemplateAlreadyDeleted: {
+    variant: "basic",
+    title: "이미 삭제된 메일 템플릿이에요",
+  },
+  editMailTemplateFailed: {
+    variant: "destructive",
+    title: "메일 템플릿을 저장하지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
   appliesDeleted: (count: number) => ({
     variant: "positive",
     title: `${count}개를 삭제했어요`,
