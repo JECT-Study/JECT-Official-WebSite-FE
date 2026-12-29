@@ -23,7 +23,7 @@ export const mailTemplateTypeSchema = z.enum([
 
 export type MailTemplateType = z.infer<typeof mailTemplateTypeSchema>;
 
-const mailTemplateSchema = z.object({
+export const mailTemplateSchema = z.object({
   id: z.number(),
   name: z.string(),
   category: mailTemplateCategorySchema,
