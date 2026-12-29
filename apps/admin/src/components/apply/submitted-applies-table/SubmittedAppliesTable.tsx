@@ -16,6 +16,7 @@ import { formatPhoneNumber } from "@/utils/phoneNumber";
 
 const SELECTION_RESULT_BADGE_STYLES = {
   UNDECIDED: { badgeStyle: "alpha", hierarchy: "tertiary" },
+  FIRST_PASSED: { badgeStyle: "outlined", hierarchy: "primary" },
   PASSED: { badgeStyle: "outlined", hierarchy: "accent" },
   WAITLISTED: { badgeStyle: "outlined", hierarchy: "secondary" },
   FAILED: { badgeStyle: "outlined", feedback: "destructive" },

@@ -788,6 +788,59 @@
       }
     },
     "/admin/mails/scenarios/{scenarioId}": {
+      "get": {
+        "tags": [
+          "AdminMailScenario"
+        ],
+        "summary": "메일 템플릿 상세 조회",
+        "description": "비활성 템플릿도 조회할 수 있습니다.",
+        "operationId": "getScenario",
+        "parameters": [
+          {
+            "name": "scenarioId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "required": [
+                    "data",
+                    "status",
+                    "timestamp"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "nullable": false,
+                      "example": "SUCCESS"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/MailScenarioResponse"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": false,
+                      "example": "2025-08-08T14:10:32.123"
+                    }
+                  },
+                  "nullable": false
+                }
+              }
+            }
+          }
+        }
+      },
       "put": {
         "tags": [
           "AdminMailScenario"
@@ -2186,7 +2239,7 @@
           "AdminMailDispatch"
         ],
         "summary": "단체 메일 발송 작업 목록 조회",
-        "description": "관리자 본인의 발송 작업을 최신순으로 조회합니다.",
+        "description": "전체 관리자의 발송 작업을 최신순으로 조회합니다.",
         "operationId": "searchJobs",
         "parameters": [
           {
@@ -2275,7 +2328,7 @@
           "AdminMailDispatch"
         ],
         "summary": "단체 메일 발송",
-        "description": "선택한 제출 지원자의 발송 의도를 저장합니다. worker 활성화 시 최종 발송을 기다리지 않고\n현재 상태를 반환하므로 작업 상세 조회로 결과를 확인합니다. 비활성 시 즉시 발송합니다.\n",
+        "description": "선정 결과가 같은 제출 지원자의 발송 의도를 저장합니다. worker 활성화 시 최종 발송을 기다리지 않고\n현재 상태를 반환하므로 작업 상세 조회로 결과를 확인합니다. 비활성 시 즉시 발송합니다.\n",
         "operationId": "sendMail",
         "parameters": [
           {
@@ -2339,7 +2392,7 @@
           "AdminMailDispatch"
         ],
         "summary": "예약 발송 취소",
-        "description": "관리자 본인의 예약 발송 작업을 발송 처리가 시작되기 전에 취소합니다.",
+        "description": "등록자와 관계없이 발송 처리가 시작되기 전의 예약을 취소합니다.",
         "operationId": "cancelMail",
         "parameters": [
           {
@@ -2394,7 +2447,7 @@
           "AdminMailDispatch"
         ],
         "summary": "단체 메일 예약",
-        "description": "예약 시점에 선택된 대상자와 렌더링된 메일 제목·본문을 snapshot으로 저장합니다.\nscheduledAt은 시간대가 포함된 ISO-8601 형식이며 UTC Instant로 저장합니다. 한국 시간 예시는 2026-10-07T10:00:00+09:00입니다.\nworker 활성화 환경에서 예약 시각 도래 후 자동 실행하며, 서버가 시각을 놓치면 복구 후 처리합니다.\n발송 직전 자격을 다시 확인해 조건을 벗어난 대상만 제외하고 저장된 내용으로 발송합니다.\n생성 응답에 예약 시각은 포함되지 않으므로 기존 작업 상세 조회에서 확인합니다.\n",
+        "description": "선정 결과가 같은 대상자와 렌더링된 메일 제목·본문을 예약 시점의 snapshot으로 저장합니다.\nscheduledAt은 시간대가 포함된 ISO-8601 형식이며 UTC Instant로 저장합니다. 한국 시간 예시는 2026-10-07T10:00:00+09:00입니다.\nworker 활성화 환경에서 예약 시각 도래 후 자동 실행하며, 서버가 시각을 놓치면 복구 후 처리합니다.\n발송 직전 자격을 다시 확인해 조건을 벗어난 대상만 제외하고 저장된 내용으로 발송합니다.\n생성 응답에 예약 시각은 포함되지 않으므로 기존 작업 상세 조회에서 확인합니다.\n",
         "operationId": "scheduleMail",
         "parameters": [
           {
@@ -3681,7 +3734,7 @@
           "AdminMailDispatch"
         ],
         "summary": "단체 메일 발송 작업 상세 조회",
-        "description": "관리자 본인의 발송 작업 요약을 조회합니다.",
+        "description": "전체 관리자의 발송 작업 요약을 조회합니다.",
         "operationId": "getJob",
         "parameters": [
           {
@@ -3736,7 +3789,7 @@
           "AdminMailDispatch"
         ],
         "summary": "단체 메일 수신자별 결과 조회",
-        "description": "관리자 본인의 발송 작업에서 수신자별 결과와 시도 횟수·다음 재시도 시각·마지막 시도 오류를\n상태로 필터링해 조회합니다. 예약에서 제외된 대상은 EXCLUDED와 exclusionReason으로 확인합니다.\nOutbox 없는 과거 이력의 재시도 정보는 null입니다.\n",
+        "description": "전체 관리자의 발송 작업에서 수신자별 결과와 시도 횟수·다음 재시도 시각·마지막 시도 오류를\n상태로 필터링해 조회합니다. 예약에서 제외된 대상은 EXCLUDED와 exclusionReason으로 확인합니다.\nOutbox 없는 과거 이력의 재시도 정보는 null입니다.\n",
         "operationId": "searchTargets_1",
         "parameters": [
           {
@@ -4882,6 +4935,7 @@
         "type": "string",
         "enum": [
           "UNDECIDED",
+          "FIRST_PASSED",
           "PASSED",
           "WAITLISTED",
           "FAILED"
@@ -5278,6 +5332,20 @@
           "applyId": {
             "type": "integer",
             "format": "int64"
+          },
+          "subjectOverride": {
+            "maxLength": 50,
+            "minLength": 2,
+            "pattern": "(?s).*\\S.*",
+            "type": "string",
+            "description": "수정한 제목. 생략 또는 null이면 템플릿 제목 사용",
+            "nullable": true
+          },
+          "bodyOverride": {
+            "pattern": "(?s).*\\S.*",
+            "type": "string",
+            "description": "수정한 HTML 본문. 생략 또는 null이면 템플릿 본문 사용. 500자 제한 없음",
+            "nullable": true
           }
         }
       },
@@ -5336,7 +5404,18 @@
             }
           },
           "subjectOverride": {
-            "type": "string"
+            "maxLength": 50,
+            "minLength": 2,
+            "pattern": "(?s).*\\S.*",
+            "type": "string",
+            "description": "수정한 제목. 생략 또는 null이면 템플릿 제목 사용",
+            "nullable": true
+          },
+          "bodyOverride": {
+            "pattern": "(?s).*\\S.*",
+            "type": "string",
+            "description": "수정한 HTML 본문. 생략 또는 null이면 템플릿 본문 사용. 500자 제한 없음",
+            "nullable": true
           }
         }
       },
@@ -5425,7 +5504,18 @@
             }
           },
           "subjectOverride": {
-            "type": "string"
+            "maxLength": 50,
+            "minLength": 2,
+            "pattern": "(?s).*\\S.*",
+            "type": "string",
+            "description": "수정한 제목. 생략 또는 null이면 템플릿 제목 사용",
+            "nullable": true
+          },
+          "bodyOverride": {
+            "pattern": "(?s).*\\S.*",
+            "type": "string",
+            "description": "수정한 HTML 본문. 생략 또는 null이면 템플릿 본문 사용. 500자 제한 없음",
+            "nullable": true
           },
           "scheduledAt": {
             "type": "string",
@@ -6590,6 +6680,7 @@
         "nullable": true,
         "example": "PASSED",
         "enum": [
+          "FIRST_PASSED",
           "PASSED",
           "WAITLISTED",
           "FAILED"
@@ -6814,12 +6905,17 @@
           "finishedAt",
           "processingCount",
           "recruitId",
+          "recruitType",
+          "representativeRecipientName",
           "requestedAt",
           "requestedByAdminId",
+          "requestedByAdminName",
           "scenarioId",
           "scheduledAt",
+          "selectionResult",
           "startedAt",
           "status",
+          "subject",
           "successCount",
           "targetCount",
           "unknownCount"
@@ -6887,6 +6983,26 @@
           "excludedCount": {
             "type": "integer",
             "format": "int32"
+          },
+          "subject": {
+            "type": "string",
+            "description": "대표 수신자의 발송 제목. 과거 이력은 저장된 제목 원문 사용"
+          },
+          "representativeRecipientName": {
+            "type": "string",
+            "description": "첫 번째 발송 대상의 현재 이름",
+            "nullable": true
+          },
+          "recruitType": {
+            "$ref": "#/components/schemas/RecruitType"
+          },
+          "selectionResult": {
+            "$ref": "#/components/schemas/SelectionResult"
+          },
+          "requestedByAdminName": {
+            "type": "string",
+            "description": "등록자의 현재 이름",
+            "nullable": true
           }
         }
       },
