@@ -15,6 +15,7 @@ export const careerDetailsSchema = z.enum([
 
 export const selectionResultSchema = z.enum([
   "UNDECIDED",
+  "FIRST_PASSED",
   "PASSED",
   "WAITLISTED",
   "FAILED",
