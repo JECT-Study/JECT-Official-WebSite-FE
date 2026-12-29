@@ -15,7 +15,7 @@ interface MailEditorProps {
   tooltip?: string;
   helperText?: ReactNode;
   /** toMailHtml로 변환한 HTML이다. 내용이 없으면 빈 문자열이다. */
-  value: string;
+  value?: string;
   onChange?: (value: string) => void;
   onBlur?: () => void;
   placeholder?: string;
@@ -34,7 +34,7 @@ export function MailEditor({
   label,
   tooltip,
   helperText,
-  value,
+  value = "",
   onChange,
   onBlur,
   placeholder,
@@ -70,7 +70,11 @@ export function MailEditor({
 
   useEffect(() => {
     if (value === getValue(editor)) return;
-    editor.commands.setContent(toEditorContent(value), { emitUpdate: false });
+    editor
+      .chain()
+      .setMeta("addToHistory", false)
+      .setContent(toEditorContent(value), { emitUpdate: false })
+      .run();
   }, [editor, value]);
 
   const handleLabelClick = () => {
