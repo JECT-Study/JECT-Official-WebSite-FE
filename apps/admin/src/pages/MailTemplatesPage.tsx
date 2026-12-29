@@ -69,8 +69,7 @@ export default function MailTemplatesPage() {
   const totalCount = data?.pages.at(-1)?.totalCount;
   const isEmpty = data?.pages[0].content.length === 0;
 
-  // 닫힘 애니메이션이 끝날 때까지 내용을 유지하도록 닫힌 후에도 템플릿을 남긴다.
-  const [openedTemplate, setOpenedTemplate] = useState<MailTemplate | null>(null);
+  const [openedTemplateId, setOpenedTemplateId] = useState<number | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   const handleRetry = () => {
@@ -83,7 +82,7 @@ export default function MailTemplatesPage() {
   };
 
   const handleRowClick = (template: MailTemplate) => {
-    setOpenedTemplate(template);
+    setOpenedTemplateId(template.id);
     setIsDrawerOpen(true);
   };
 
@@ -130,10 +129,10 @@ export default function MailTemplatesPage() {
           )}
         </div>
       </PageSection>
-      {openedTemplate !== null && (
+      {openedTemplateId !== null && (
         <MailTemplateDrawer
-          key={openedTemplate.id}
-          template={openedTemplate}
+          key={openedTemplateId}
+          templateId={openedTemplateId}
           open={isDrawerOpen}
           onClose={() => setIsDrawerOpen(false)}
           fallbackFocusRef={listRef}
