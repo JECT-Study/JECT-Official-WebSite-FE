@@ -96,6 +96,7 @@ export function LinkPopover({ editor }: LinkPopoverProps) {
         <Popover.Content
           align="start"
           sideOffset={8}
+          collisionPadding={28}
           className="z-floated outline-none"
           onEscapeKeyDown={() => {
             isClosedByEscapeRef.current = true;
