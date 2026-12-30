@@ -5,6 +5,7 @@ import { Controller, useFormContext } from "react-hook-form";
 
 import { careerDetailsSchema, experiencePeriodSchema, regionSchema } from "@/apis/apply/schemas";
 import { recruitTypeSchema } from "@/apis/schemas";
+import { FormSelectField } from "@/components/common/form-select-field/FormSelectField";
 import {
   CAREER_DETAILS_LABELS,
   EXPERIENCE_PERIOD_LABELS,
@@ -51,34 +52,24 @@ export function BasicInfoFields({
   return (
     <div className="flex flex-col gap-16 border-b border-stroke-alpha-subtler px-margin-lg pt-8 pb-20">
       <div className="grid grid-cols-1 items-start gap-12 tablet:grid-cols-2">
-        <SelectField readonly required>
-          <SelectField.Label>포지션</SelectField.Label>
-          <Controller
-            control={control}
-            name="jobFamily"
-            render={({ field }) => (
-              <SelectField.Input
-                options={JOB_FAMILY_OPTIONS}
-                value={field.value ?? null}
-                onChange={field.onChange}
-              />
-            )}
-          />
-        </SelectField>
-        <SelectField readonly required>
-          <SelectField.Label>모집 단위</SelectField.Label>
-          <Controller
-            control={control}
-            name="recruitType"
-            render={({ field }) => (
-              <SelectField.Input
-                options={RECRUIT_TYPE_OPTIONS}
-                value={field.value ?? null}
-                onChange={field.onChange}
-              />
-            )}
-          />
-        </SelectField>
+        <FormSelectField
+          control={control}
+          name="jobFamily"
+          label="포지션"
+          placeholder="포지션을 선택해주세요"
+          options={JOB_FAMILY_OPTIONS}
+          readonly
+          required
+        />
+        <FormSelectField
+          control={control}
+          name="recruitType"
+          label="모집 단위"
+          placeholder="모집 단위를 선택해주세요"
+          options={RECRUIT_TYPE_OPTIONS}
+          readonly
+          required
+        />
         <TextField readonly={!isEditing} required status={errors.name ? "error" : "default"}>
           <TextField.Label>이름</TextField.Label>
           <TextField.Input withClearButton {...register("name")} />
@@ -97,20 +88,15 @@ export function BasicInfoFields({
             </TextField.Footer>
           )}
         </TextField>
-        <SelectField readonly={!isEditing} required>
-          <SelectField.Label>지원자 신분</SelectField.Label>
-          <Controller
-            control={control}
-            name="careerDetails"
-            render={({ field }) => (
-              <SelectField.Input
-                options={CAREER_DETAILS_OPTIONS}
-                value={field.value ?? null}
-                onChange={field.onChange}
-              />
-            )}
-          />
-        </SelectField>
+        <FormSelectField
+          control={control}
+          name="careerDetails"
+          label="지원자 신분"
+          placeholder="지원자 신분을 선택해주세요"
+          options={CAREER_DETAILS_OPTIONS}
+          readonly={!isEditing}
+          required
+        />
         <TextField readonly={!isEditing} required status={errors.email ? "error" : "default"}>
           <TextField.Label>이메일</TextField.Label>
           <TextField.Input type="email" withClearButton {...register("email")} />
@@ -120,34 +106,22 @@ export function BasicInfoFields({
             </TextField.Footer>
           )}
         </TextField>
-        <SelectField readonly={!isEditing}>
-          <SelectField.Label>거주 지역</SelectField.Label>
-          <Controller
-            control={control}
-            name="region"
-            render={({ field }) => (
-              <SelectField.Input
-                options={REGION_OPTIONS}
-                value={field.value ?? null}
-                onChange={field.onChange}
-              />
-            )}
-          />
-        </SelectField>
-        <SelectField readonly={!isEditing}>
-          <SelectField.Label>직무 관련 경험 기간</SelectField.Label>
-          <Controller
-            control={control}
-            name="experiencePeriod"
-            render={({ field }) => (
-              <SelectField.Input
-                options={EXPERIENCE_PERIOD_OPTIONS}
-                value={field.value ?? null}
-                onChange={field.onChange}
-              />
-            )}
-          />
-        </SelectField>
+        <FormSelectField
+          control={control}
+          name="region"
+          label="거주 지역"
+          placeholder="거주 지역을 선택해주세요"
+          options={REGION_OPTIONS}
+          readonly={!isEditing}
+        />
+        <FormSelectField
+          control={control}
+          name="experiencePeriod"
+          label="직무 관련 경험 기간"
+          placeholder="직무 관련 경험 기간을 선택해주세요"
+          options={EXPERIENCE_PERIOD_OPTIONS}
+          readonly={!isEditing}
+        />
         <MultiSelectField
           readonly={!isEditing}
           status={errors.interestedDomains ? "error" : "default"}
