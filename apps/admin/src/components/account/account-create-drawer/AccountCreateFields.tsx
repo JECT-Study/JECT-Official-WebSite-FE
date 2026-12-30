@@ -1,6 +1,7 @@
-import { RadioGroup, SelectField, TextField } from "@jects/jds";
+import { RadioGroup, TextField } from "@jects/jds";
 import { Controller, useFormContext } from "react-hook-form";
 
+import { FormSelectField } from "@/components/common/form-select-field/FormSelectField";
 import { ACCOUNT_ROLE_LABELS, ACCOUNT_ROLES } from "@/constants/account";
 import { toOptions } from "@/utils/toOptions";
 
@@ -84,25 +85,13 @@ export function AccountCreateFields() {
             </TextField.Footer>
           )}
         </TextField>
-        <SelectField status={errors.role ? "error" : "default"}>
-          <SelectField.Label>계정 유형</SelectField.Label>
-          <Controller
-            control={control}
-            name="role"
-            render={({ field }) => (
-              <SelectField.Input
-                ref={field.ref}
-                name={field.name}
-                options={ROLE_OPTIONS}
-                placeholder="계정 유형을 선택해주세요"
-                value={field.value}
-                onChange={field.onChange}
-                onBlur={field.onBlur}
-              />
-            )}
-          />
-          {errors.role && <SelectField.Helper>{errors.role.message}</SelectField.Helper>}
-        </SelectField>
+        <FormSelectField
+          control={control}
+          name="role"
+          label="계정 유형"
+          placeholder="계정 유형을 선택해주세요"
+          options={ROLE_OPTIONS}
+        />
       </section>
       <section className="flex flex-col gap-12 px-margin-lg py-20">
         <p id="account-active-label" className="text-label-md font-label-bold text-object-bolder">
