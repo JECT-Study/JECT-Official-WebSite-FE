@@ -2,6 +2,8 @@ import { type RefObject, useEffect } from "react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { hasErrorCode } from "@ject/api-client";
+import { showDialog } from "@ject/ui/dialog";
+import { LabelButton } from "@jects/jds";
 import { useQuery } from "@tanstack/react-query";
 import { FormProvider, useForm } from "react-hook-form";
 
@@ -14,6 +16,7 @@ import { useEditableDrawer } from "@/components/common/drawer/useEditableDrawer"
 import { ViewingActions } from "@/components/common/drawer/ViewingActions";
 import { DIALOG_CONTENT } from "@/constants/dialog";
 import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
+import { useDeleteMailTemplateMutation } from "@/hooks/mail/useDeleteMailTemplateMutation";
 import { useEditMailTemplateMutation } from "@/hooks/mail/useEditMailTemplateMutation";
 import { useDelayedLoading } from "@/hooks/useDelayedLoading";
 
@@ -49,6 +52,10 @@ export function MailTemplateDrawer({
     resetOptions: { keepDirtyValues: true },
   });
   const { mutateAsync: editMailTemplate, isPending: isSaving } = useEditMailTemplateMutation();
+  const { mutateAsync: deleteMailTemplate, isPending: isDeleting } =
+    useDeleteMailTemplateMutation();
+  const isViewingActionsDisabled = !data || detailLoading.isLoading || isDeleted || isDeleting;
+
   const drawer = useEditableDrawer({
     form,
     saveDialogContent: DIALOG_CONTENT.saveMailTemplate,
@@ -62,6 +69,19 @@ export function MailTemplateDrawer({
   useEffect(() => {
     if (isDeleted) void queryClient.invalidateQueries({ queryKey: mailQueries.templateLists() });
   }, [isDeleted, errorUpdatedAt]);
+
+  const openDeleteDialog = () => {
+    void showDialog(DIALOG_CONTENT.deleteMailTemplate, {
+      onPrimaryClick: () =>
+        deleteMailTemplate(templateId, {
+          onSuccess: onClose,
+          onError: (error) => {
+            if (isMailTemplateDeletedError(error)) onClose();
+          },
+        }),
+      fallbackFocusRef: drawer.editButtonRef,
+    });
+  };
 
   return (
     <Drawer
@@ -82,10 +102,19 @@ export function MailTemplateDrawer({
           />
         ) : (
           <ViewingActions
-            disabled={!data || detailLoading.isLoading || isDeleted}
+            disabled={isViewingActionsDisabled}
             editButtonRef={drawer.editButtonRef}
             onEdit={drawer.startEditing}
-          />
+          >
+            <LabelButton
+              feedback="destructive"
+              size="md"
+              disabled={isViewingActionsDisabled}
+              onClick={openDeleteDialog}
+            >
+              삭제
+            </LabelButton>
+          </ViewingActions>
         )
       }
     >
