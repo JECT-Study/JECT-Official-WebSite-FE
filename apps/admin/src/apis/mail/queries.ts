@@ -19,3 +19,7 @@ export const mailQueries = {
       queryFn: () => mailApi.getTemplate(templateId),
     }),
 };
+
+export const mailMutationKeys = {
+  deleteTemplates: () => [...mailQueries.all(), "deleteTemplates"] as const,
+};
