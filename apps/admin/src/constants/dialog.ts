@@ -157,6 +157,13 @@ export const DIALOG_CONTENT = {
     secondaryLabel: "취소",
     destructive: true,
   },
+  deleteMailTemplates: (count: number) => ({
+    header: `선택한 ${count}개 항목을 삭제합니다`,
+    body: "삭제 후에는 되돌릴 수 없으니 유의해주세요.",
+    primaryLabel: "삭제",
+    secondaryLabel: "취소",
+    destructive: true,
+  }),
   discardMailTemplateCreation: {
     header: "메일 템플릿 추가를 취소합니다",
     body: "입력한 내용은 저장되지 않아요.",

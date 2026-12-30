@@ -1,5 +1,6 @@
 import { ContentBadge, type ThemeVariant } from "@jects/jds";
 import { useMediaQueryFlags } from "@jects/jds/hooks";
+import type { OnChangeFn, RowSelectionState } from "@tanstack/react-table";
 
 import type { MailTemplate, MailTemplateCategory, MailTemplateType } from "@/apis/mail/schemas";
 import {
@@ -69,6 +70,8 @@ function getTemplateRowId(template: MailTemplate) {
 
 interface MailTemplatesTableProps {
   templates: MailTemplate[];
+  rowSelection: RowSelectionState;
+  onRowSelectionChange: OnChangeFn<RowSelectionState>;
   onRowClick: (template: MailTemplate) => void;
   loading: DelayedLoading;
   skeletonRowCount: number;
@@ -76,16 +79,21 @@ interface MailTemplatesTableProps {
 
 export function MailTemplatesTable({
   templates,
+  rowSelection,
+  onRowSelectionChange,
   onRowClick,
   loading,
   skeletonRowCount,
 }: MailTemplatesTableProps) {
-  const { isMobile } = useMediaQueryFlags();
+  const { isMobile, isDesktop } = useMediaQueryFlags();
 
   const table = useDataTable({
     data: templates,
     columns: isMobile ? mobileColumns : columns,
     getRowId: getTemplateRowId,
+    selection: isDesktop
+      ? { rowSelection, onRowSelectionChange, canSelect: () => !loading.isLoading }
+      : undefined,
     rowClick: { onRowClick },
   });
 
