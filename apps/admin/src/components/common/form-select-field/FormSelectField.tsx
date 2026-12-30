@@ -7,11 +7,11 @@ import {
   useController,
 } from "react-hook-form";
 
-interface MemberSelectOption<TValue extends string> extends SelectOption {
+interface FormSelectOption<TValue extends string> extends SelectOption {
   value: TValue;
 }
 
-interface MemberSelectFieldProps<
+interface FormSelectFieldProps<
   TValues extends FieldValues,
   TName extends FieldPathByValue<TValues, string | null>,
 > {
@@ -19,13 +19,13 @@ interface MemberSelectFieldProps<
   name: TName;
   label: string;
   placeholder: string;
-  options: MemberSelectOption<Extract<PathValue<TValues, TName>, string>>[];
+  options: FormSelectOption<Extract<PathValue<TValues, TName>, string>>[];
   tooltip?: string;
   readonly?: boolean;
   required?: boolean;
 }
 
-export function MemberSelectField<
+export function FormSelectField<
   TValues extends FieldValues,
   TName extends FieldPathByValue<TValues, string | null>,
 >({
@@ -37,7 +37,7 @@ export function MemberSelectField<
   tooltip,
   readonly = false,
   required,
-}: MemberSelectFieldProps<TValues, TName>) {
+}: FormSelectFieldProps<TValues, TName>) {
   const {
     field: { ref, value, onChange, onBlur },
     fieldState: { error },

@@ -1,9 +1,9 @@
 import { TextField } from "@jects/jds";
 import { useFormContext, useWatch } from "react-hook-form";
 
+import { FormSelectField } from "@/components/common/form-select-field/FormSelectField";
 import { MemberDateField } from "@/components/member/member-fields/MemberDateField";
 import { MemberMemoField } from "@/components/member/member-fields/MemberMemoField";
-import { MemberSelectField } from "@/components/member/member-fields/MemberSelectField";
 import { MemberTextField } from "@/components/member/member-fields/MemberTextField";
 import {
   MAX_ACTIVITY_CERT_NUMBER_LENGTH,
@@ -79,7 +79,7 @@ export function SupportersMemberFields({
           <TextField.Label>소속</TextField.Label>
           <TextField.Input value="운영 서포터즈" readOnly />
         </TextField>
-        <MemberSelectField
+        <FormSelectField
           control={control}
           name="jobFamily"
           label="포지션"
@@ -89,7 +89,7 @@ export function SupportersMemberFields({
           readonly={!isCreating}
           required
         />
-        <MemberSelectField
+        <FormSelectField
           control={control}
           name="recruitTypeDetail"
           label="모집 단위"
@@ -99,7 +99,7 @@ export function SupportersMemberFields({
           readonly={!isCreating}
           required
         />
-        <MemberSelectField
+        <FormSelectField
           control={control}
           name="activityStatus"
           label="활동 상태"

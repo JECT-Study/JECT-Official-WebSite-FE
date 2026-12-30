@@ -1,8 +1,8 @@
 import { useFormContext, useWatch } from "react-hook-form";
 
 import { careerDetailsSchema, experiencePeriodSchema, regionSchema } from "@/apis/apply/schemas";
+import { FormSelectField } from "@/components/common/form-select-field/FormSelectField";
 import { MemberMemoField } from "@/components/member/member-fields/MemberMemoField";
-import { MemberSelectField } from "@/components/member/member-fields/MemberSelectField";
 import { MemberTextField } from "@/components/member/member-fields/MemberTextField";
 import {
   MAX_EMAIL_LENGTH,
@@ -46,7 +46,7 @@ export function SemesterMemberCreateFields() {
   return (
     <div className="flex flex-col gap-16 px-margin-lg pt-8 pb-20">
       <div className="grid grid-cols-1 items-start gap-12 tablet:grid-cols-2">
-        <MemberSelectField
+        <FormSelectField
           control={control}
           name="jobFamily"
           label="포지션"
@@ -55,7 +55,7 @@ export function SemesterMemberCreateFields() {
           tooltip={FIXED_MEMBER_FIELD_TOOLTIP}
           required
         />
-        <MemberSelectField
+        <FormSelectField
           control={control}
           name="recruitTypeDetail"
           label="모집 단위"
@@ -90,7 +90,7 @@ export function SemesterMemberCreateFields() {
           maxLength={MAX_EMAIL_LENGTH}
           required
         />
-        <MemberSelectField
+        <FormSelectField
           control={control}
           name="careerDetails"
           label="구성원 신분"
@@ -98,7 +98,7 @@ export function SemesterMemberCreateFields() {
           options={CAREER_DETAILS_OPTIONS}
           required
         />
-        <MemberSelectField
+        <FormSelectField
           control={control}
           name="activityStatus"
           label="활동 상태"
@@ -106,14 +106,14 @@ export function SemesterMemberCreateFields() {
           options={ACTIVITY_STATUS_OPTIONS}
           required
         />
-        <MemberSelectField
+        <FormSelectField
           control={control}
           name="region"
           label="거주 지역"
           placeholder="거주 지역을 선택해주세요"
           options={REGION_OPTIONS}
         />
-        <MemberSelectField
+        <FormSelectField
           control={control}
           name="experiencePeriod"
           label="직무 관련 경험 기간"
