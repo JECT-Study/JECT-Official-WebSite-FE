@@ -3,7 +3,9 @@ import { z } from "zod";
 import type { EditMailTemplateRequest } from "@/apis/mail/api";
 import {
   type MailTemplate,
+  type MailTemplateCategory,
   mailTemplateCategorySchema,
+  type MailTemplateType,
   mailTemplateTypeSchema,
 } from "@/apis/mail/schemas";
 import { getMailBodyLength } from "@/components/mail/mail-editor/getMailBodyLength";
@@ -52,8 +54,12 @@ export const mailTemplateFormSchema = z.object({
       MAX_TEMPLATE_NAME_LENGTH,
       `템플릿명은 최대 ${MAX_TEMPLATE_NAME_LENGTH}자까지 입력할 수 있어요.`
     ),
-  category: z.enum(mailTemplateCategorySchema.options, "수신 대상을 선택해주세요."),
-  type: z.enum(mailTemplateTypeSchema.options, "안내 유형을 선택해주세요."),
+  category: mailTemplateCategorySchema
+    .nullable()
+    .refine((value): value is MailTemplateCategory => value !== null, "수신 대상을 선택해주세요."),
+  type: mailTemplateTypeSchema
+    .nullable()
+    .refine((value): value is MailTemplateType => value !== null, "안내 유형을 선택해주세요."),
   subjectTemplate: z
     .string()
     .refine((value) => value.trim() !== "", { message: "메일 제목을 입력해주세요.", abort: true })
@@ -77,7 +83,7 @@ export const mailTemplateFormSchema = z.object({
   active: z.boolean(),
 }) satisfies z.ZodType<EditMailTemplateRequest>;
 
-export type MailTemplateFormValues = z.infer<typeof mailTemplateFormSchema>;
+export type MailTemplateFormValues = z.input<typeof mailTemplateFormSchema>;
 
 export function toMailTemplateFormValues({
   name,
