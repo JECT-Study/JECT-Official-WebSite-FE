@@ -5,6 +5,7 @@ import { httpClient } from "@/apis/httpClient";
 import { mailTemplatePageSchema, mailTemplateSchema } from "./schemas";
 
 export type MailTemplatesParams = NonNullable<operations["searchScenarios"]["parameters"]["query"]>;
+export type CreateMailTemplateRequest = components["schemas"]["MailScenarioRequest"];
 export type EditMailTemplateRequest = components["schemas"]["MailScenarioRequest"];
 
 export const mailApi = {
@@ -20,6 +21,10 @@ export const mailApi = {
     });
 
     return mailTemplateSchema.parse(data);
+  },
+
+  createTemplate: async (body: CreateMailTemplateRequest) => {
+    await httpClient.POST("/admin/mails/scenarios", { body });
   },
 
   editTemplate: async (scenarioId: number, body: EditMailTemplateRequest) => {
