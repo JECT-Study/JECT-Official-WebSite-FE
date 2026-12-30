@@ -2,7 +2,11 @@ import type { components, operations } from "@ject/api-types/admin";
 
 import { httpClient } from "@/apis/httpClient";
 
-import { mailTemplatePageSchema, mailTemplateSchema } from "./schemas";
+import {
+  deletedMailTemplatesCountSchema,
+  mailTemplatePageSchema,
+  mailTemplateSchema,
+} from "./schemas";
 
 export type MailTemplatesParams = NonNullable<operations["searchScenarios"]["parameters"]["query"]>;
 export type CreateMailTemplateRequest = components["schemas"]["MailScenarioRequest"];
@@ -32,5 +36,17 @@ export const mailApi = {
       params: { path: { scenarioId } },
       body,
     });
+  },
+
+  deleteTemplate: async (scenarioId: number) => {
+    await httpClient.DELETE("/admin/mails/scenarios/{scenarioId}", {
+      params: { path: { scenarioId } },
+    });
+  },
+
+  deleteTemplates: async (scenarioIds: number[]) => {
+    const { data } = await httpClient.DELETE("/admin/mails/scenarios", { body: { scenarioIds } });
+
+    return deletedMailTemplatesCountSchema.parse(data);
   },
 } as const;

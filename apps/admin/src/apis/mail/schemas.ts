@@ -1,5 +1,5 @@
 import { localDateTimeSchema } from "@ject/api-client/schemas";
-import type { components } from "@ject/api-types/admin";
+import type { components, operations } from "@ject/api-types/admin";
 import { z } from "zod";
 
 type Schemas = components["schemas"];
@@ -43,3 +43,9 @@ export const mailTemplatePageSchema = z.object({
   nextCursor: z.number().nullable(),
   totalCount: z.number(),
 }) satisfies z.ZodType<Schemas["CursorPageResponseMailScenarioResponse"]>;
+
+type DeletedMailTemplatesCount =
+  operations["deleteScenarios"]["responses"][200]["content"]["*/*"]["data"];
+
+export const deletedMailTemplatesCountSchema =
+  z.number() satisfies z.ZodType<DeletedMailTemplatesCount>;
