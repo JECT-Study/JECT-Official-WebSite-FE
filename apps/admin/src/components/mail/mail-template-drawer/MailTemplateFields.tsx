@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 
-import { SelectField, TextField } from "@jects/jds";
+import { TextField } from "@jects/jds";
 import { Controller, useFormContext } from "react-hook-form";
 
 import { mailTemplateCategorySchema, mailTemplateTypeSchema } from "@/apis/mail/schemas";
+import { FormSelectField } from "@/components/common/form-select-field/FormSelectField";
 import { MailEditor } from "@/components/mail/mail-editor/MailEditor";
 import {
   MAIL_TEMPLATE_CATEGORY_LABELS,
@@ -69,44 +70,22 @@ export function MailTemplateFields({ isEditing }: MailTemplateFieldsProps) {
             </TextField.Footer>
           )}
         </TextField>
-        <SelectField readonly={!isEditing} status={errors.category ? "error" : "default"}>
-          <SelectField.Label>수신 대상</SelectField.Label>
-          <Controller
-            control={control}
-            name="category"
-            render={({ field }) => (
-              <SelectField.Input
-                ref={field.ref}
-                name={field.name}
-                options={CATEGORY_OPTIONS}
-                placeholder="수신 대상을 선택해주세요"
-                value={field.value}
-                onChange={field.onChange}
-                onBlur={field.onBlur}
-              />
-            )}
-          />
-          {errors.category && <SelectField.Helper>{errors.category.message}</SelectField.Helper>}
-        </SelectField>
-        <SelectField readonly={!isEditing} status={errors.type ? "error" : "default"}>
-          <SelectField.Label>안내 유형</SelectField.Label>
-          <Controller
-            control={control}
-            name="type"
-            render={({ field }) => (
-              <SelectField.Input
-                ref={field.ref}
-                name={field.name}
-                options={TYPE_OPTIONS}
-                placeholder="안내 유형을 선택해주세요"
-                value={field.value}
-                onChange={field.onChange}
-                onBlur={field.onBlur}
-              />
-            )}
-          />
-          {errors.type && <SelectField.Helper>{errors.type.message}</SelectField.Helper>}
-        </SelectField>
+        <FormSelectField
+          control={control}
+          name="category"
+          label="수신 대상"
+          placeholder="수신 대상을 선택해주세요"
+          options={CATEGORY_OPTIONS}
+          readonly={!isEditing}
+        />
+        <FormSelectField
+          control={control}
+          name="type"
+          label="안내 유형"
+          placeholder="안내 유형을 선택해주세요"
+          options={TYPE_OPTIONS}
+          readonly={!isEditing}
+        />
       </FieldSection>
       <FieldSection title="메일 내용">
         <TextField readonly={!isEditing} status={errors.subjectTemplate ? "error" : "default"}>
