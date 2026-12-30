@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import type { EditMailTemplateRequest } from "@/apis/mail/api";
+import type { CreateMailTemplateRequest, EditMailTemplateRequest } from "@/apis/mail/api";
 import {
   type MailTemplate,
   type MailTemplateCategory,
@@ -81,9 +81,18 @@ export const mailTemplateFormSchema = z.object({
     )
     .superRefine(refineVariables),
   active: z.boolean(),
-}) satisfies z.ZodType<EditMailTemplateRequest>;
+}) satisfies z.ZodType<CreateMailTemplateRequest & EditMailTemplateRequest>;
 
 export type MailTemplateFormValues = z.input<typeof mailTemplateFormSchema>;
+
+export const MAIL_TEMPLATE_CREATE_DEFAULT_VALUES: MailTemplateFormValues = {
+  name: "",
+  category: null,
+  type: null,
+  subjectTemplate: "",
+  bodyTemplate: "",
+  active: true,
+};
 
 export function toMailTemplateFormValues({
   name,
