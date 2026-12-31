@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect } from "react";
+import { type ReactNode, type Ref, useEffect, useImperativeHandle } from "react";
 
 import { IconButton, Tooltip } from "@jects/jds";
 import { type Editor, EditorContent, useEditor } from "@tiptap/react";
@@ -10,12 +10,17 @@ import { getMailBodyLength } from "./getMailBodyLength";
 import { toEditorContent, toMailHtml } from "./serializer";
 import { Toolbar } from "./Toolbar";
 
+interface MailEditorHandle {
+  focus: () => void;
+}
+
 interface MailEditorProps {
+  ref?: Ref<MailEditorHandle>;
   label?: ReactNode;
   tooltip?: string;
   helperText?: ReactNode;
   /** toMailHtml로 변환한 HTML이다. 내용이 없으면 빈 문자열이다. */
-  value: string;
+  value?: string;
   onChange?: (value: string) => void;
   onBlur?: () => void;
   placeholder?: string;
@@ -31,10 +36,11 @@ function getValue(editor: Editor) {
 }
 
 export function MailEditor({
+  ref,
   label,
   tooltip,
   helperText,
-  value,
+  value = "",
   onChange,
   onBlur,
   placeholder,
@@ -63,6 +69,8 @@ export function MailEditor({
     onBlur: () => onBlur?.(),
   });
 
+  useImperativeHandle(ref, () => ({ focus: () => editor.commands.focus() }), [editor]);
+
   // useEditor는 리렌더 시 editable 옵션을 반영하지 않는다.
   useEffect(() => {
     editor.setEditable(!readOnly, false);
@@ -70,7 +78,11 @@ export function MailEditor({
 
   useEffect(() => {
     if (value === getValue(editor)) return;
-    editor.commands.setContent(toEditorContent(value), { emitUpdate: false });
+    editor
+      .chain()
+      .setMeta("addToHistory", false)
+      .setContent(toEditorContent(value), { emitUpdate: false })
+      .run();
   }, [editor, value]);
 
   const handleLabelClick = () => {
