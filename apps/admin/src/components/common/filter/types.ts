@@ -9,22 +9,24 @@ export interface FilterOption {
   label: string;
 }
 
-interface FilterFieldBase {
+interface FilterFieldBase<TId extends string> {
   /** 칩 순서가 `FilterValues`의 키 순서를 따르므로 `"1"`처럼 정수 형태의 문자열을 쓰지 않는다. */
-  id: string;
+  id: TId;
   label: string;
   options: readonly FilterOption[];
 }
 
-export interface MultipleFilterField extends FilterFieldBase {
+export interface MultipleFilterField<TId extends string = string> extends FilterFieldBase<TId> {
   selectionMode?: "multiple";
 }
 
-export interface SingleFilterField extends FilterFieldBase {
+export interface SingleFilterField<TId extends string = string> extends FilterFieldBase<TId> {
   selectionMode: "single";
 }
 
-export type FilterField = MultipleFilterField | SingleFilterField;
+export type FilterField<TId extends string = string> =
+  | MultipleFilterField<TId>
+  | SingleFilterField<TId>;
 
 type FilterFieldValue<TField extends FilterField> = TField extends SingleFilterField
   ? TField["options"][number]["value"] | null

@@ -15,6 +15,7 @@ import {
 import type { OnChangeFn, RowSelectionState } from "@tanstack/react-table";
 import { useParams } from "react-router-dom";
 
+import type { SubmittedAppliesCondition } from "@/apis/apply/api";
 import { applyMutationKeys, applyQueries } from "@/apis/apply/queries";
 import {
   careerDetailsSchema,
@@ -29,6 +30,7 @@ import { SubmittedAppliesTable } from "@/components/apply/submitted-applies-tabl
 import { WaitlistOrderModal } from "@/components/apply/waitlist-order-modal/WaitlistOrderModal";
 import { deselectRows } from "@/components/common/data-table";
 import { Filter } from "@/components/common/filter/Filter";
+import { toFilterCondition } from "@/components/common/filter/toFilterCondition";
 import type { FilterField, FilterValues } from "@/components/common/filter/types";
 import { useFilterSearchParams } from "@/components/common/filter/useFilterSearchParams";
 import { ListToolbar } from "@/components/common/list-toolbar/ListToolbar";
@@ -77,18 +79,7 @@ const FILTER_FIELDS = [
     label: "합격 여부",
     options: toOptions(selectionResultSchema.options, SELECTION_RESULT_LABELS),
   },
-] as const satisfies readonly FilterField[];
-
-// 칩만 추가하고 고르지 않은 필터는 조건에서 빼야 같은 쿼리 키로 유지된다.
-function toFilterCondition({
-  careerDetails,
-  selectionResults,
-}: FilterValues<typeof FILTER_FIELDS>) {
-  return {
-    careerDetails: careerDetails?.length ? careerDetails : undefined,
-    selectionResults: selectionResults?.length ? selectionResults : undefined,
-  };
-}
+] as const satisfies readonly FilterField<keyof SubmittedAppliesCondition>[];
 
 interface ApplyListProps {
   applies: SubmittedApply[];
@@ -166,7 +157,7 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
 
   const [filterValues, setFilterValues] = useFilterSearchParams(FILTER_FIELDS);
   const filterCondition = toFilterCondition(filterValues);
-  const isFiltered = Object.values(filterCondition).some(Boolean);
+  const isFiltered = Object.keys(filterCondition).length > 0;
   const condition = { recruitId, size: PAGE_SIZE, ...filterCondition };
 
   const {

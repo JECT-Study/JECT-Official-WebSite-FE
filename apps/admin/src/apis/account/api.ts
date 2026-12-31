@@ -9,8 +9,8 @@ export type CreateAccountRequest = components["schemas"]["AdminAccountCreateRequ
 export type EditAccountRequest = components["schemas"]["AdminAccountUpdateRequest"];
 
 export interface AccountListParams {
-  roles: AccountRole[];
-  statuses: AccountStatus[];
+  roles?: AccountRole[];
+  statuses?: AccountStatus[];
   cursor?: number;
 }
 
@@ -19,8 +19,8 @@ export const accountApi = {
     const { data } = await httpClient.GET("/admin/accounts", {
       params: {
         query: {
-          ...(roles.length > 0 && { roles }),
-          ...(statuses.length > 0 && { statuses }),
+          roles,
+          statuses,
           cursor,
           size: ACCOUNT_PAGE_SIZE,
         },
