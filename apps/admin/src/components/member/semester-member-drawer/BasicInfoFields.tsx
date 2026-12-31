@@ -2,8 +2,8 @@ import { useFormContext } from "react-hook-form";
 
 import { careerDetailsSchema, experiencePeriodSchema, regionSchema } from "@/apis/apply/schemas";
 import type { Team } from "@/apis/member/schemas";
+import { FormSelectField } from "@/components/common/form-select-field/FormSelectField";
 import { MemberMemoField } from "@/components/member/member-fields/MemberMemoField";
-import { MemberSelectField } from "@/components/member/member-fields/MemberSelectField";
 import { MemberTextField } from "@/components/member/member-fields/MemberTextField";
 import {
   MAX_ACTIVITY_CERT_NUMBER_LENGTH,
@@ -50,7 +50,7 @@ export function BasicInfoFields({ isEditing, semesterId, team }: BasicInfoFields
   return (
     <div className="flex flex-col gap-16 border-b border-stroke-alpha-subtler px-margin-lg pt-8 pb-20">
       <div className="grid grid-cols-1 items-start gap-12 tablet:grid-cols-2">
-        <MemberSelectField
+        <FormSelectField
           control={control}
           name="jobFamily"
           label="포지션"
@@ -59,7 +59,7 @@ export function BasicInfoFields({ isEditing, semesterId, team }: BasicInfoFields
           readonly
           required
         />
-        <MemberSelectField
+        <FormSelectField
           control={control}
           name="recruitTypeDetail"
           label="모집 단위"
@@ -104,7 +104,7 @@ export function BasicInfoFields({ isEditing, semesterId, team }: BasicInfoFields
           readonly={!isEditing}
           required
         />
-        <MemberSelectField
+        <FormSelectField
           control={control}
           name="careerDetails"
           label="구성원 신분"
@@ -113,7 +113,7 @@ export function BasicInfoFields({ isEditing, semesterId, team }: BasicInfoFields
           readonly={!isEditing}
           required
         />
-        <MemberSelectField
+        <FormSelectField
           control={control}
           name="activityStatus"
           label="활동 상태"
@@ -122,7 +122,7 @@ export function BasicInfoFields({ isEditing, semesterId, team }: BasicInfoFields
           readonly={!isEditing}
           required
         />
-        <MemberSelectField
+        <FormSelectField
           control={control}
           name="region"
           label="거주 지역"
@@ -130,7 +130,7 @@ export function BasicInfoFields({ isEditing, semesterId, team }: BasicInfoFields
           options={REGION_OPTIONS}
           readonly={!isEditing}
         />
-        <MemberSelectField
+        <FormSelectField
           control={control}
           name="experiencePeriod"
           label="직무 관련 경험 기간"

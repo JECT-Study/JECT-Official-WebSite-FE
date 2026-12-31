@@ -2,8 +2,8 @@ import { useFormContext } from "react-hook-form";
 
 import { careerDetailsSchema, regionSchema } from "@/apis/apply/schemas";
 import { careerLevelSchema } from "@/apis/member/schemas";
+import { FormSelectField } from "@/components/common/form-select-field/FormSelectField";
 import { MemberMemoField } from "@/components/member/member-fields/MemberMemoField";
-import { MemberSelectField } from "@/components/member/member-fields/MemberSelectField";
 import { MemberTextField } from "@/components/member/member-fields/MemberTextField";
 import {
   MAX_ACTIVITY_CERT_NUMBER_LENGTH,
@@ -84,7 +84,7 @@ export function MakersMemberFields({ isEditing, isCreating = false }: MakersMemb
           readonly={!isEditing}
           required
         />
-        <MemberSelectField
+        <FormSelectField
           control={control}
           name="makersTeam"
           label="소속"
@@ -93,7 +93,7 @@ export function MakersMemberFields({ isEditing, isCreating = false }: MakersMemb
           readonly={!isEditing}
           required
         />
-        <MemberSelectField
+        <FormSelectField
           control={control}
           name="jobFamily"
           label="포지션"
@@ -103,7 +103,7 @@ export function MakersMemberFields({ isEditing, isCreating = false }: MakersMemb
           readonly={!isCreating}
           required
         />
-        <MemberSelectField
+        <FormSelectField
           control={control}
           name="recruitTypeDetail"
           label="모집 단위"
@@ -113,7 +113,7 @@ export function MakersMemberFields({ isEditing, isCreating = false }: MakersMemb
           readonly={!isCreating}
           required
         />
-        <MemberSelectField
+        <FormSelectField
           control={control}
           name="careerDetails"
           label="현재 신분"
@@ -122,7 +122,7 @@ export function MakersMemberFields({ isEditing, isCreating = false }: MakersMemb
           readonly={!isEditing}
           required
         />
-        <MemberSelectField
+        <FormSelectField
           control={control}
           name="careerLevel"
           label="경력"
@@ -131,7 +131,7 @@ export function MakersMemberFields({ isEditing, isCreating = false }: MakersMemb
           readonly={!isEditing}
           required
         />
-        <MemberSelectField
+        <FormSelectField
           control={control}
           name="activityStatus"
           label="활동 상태"
@@ -140,7 +140,7 @@ export function MakersMemberFields({ isEditing, isCreating = false }: MakersMemb
           readonly={!isEditing}
           required
         />
-        <MemberSelectField
+        <FormSelectField
           control={control}
           name="region"
           label="거주 지역"
@@ -148,7 +148,7 @@ export function MakersMemberFields({ isEditing, isCreating = false }: MakersMemb
           options={REGION_OPTIONS}
           readonly={!isEditing}
         />
-        <MemberSelectField
+        <FormSelectField
           control={control}
           name="mentoringAvailability"
           label="멘토링 가능 여부"
@@ -156,7 +156,7 @@ export function MakersMemberFields({ isEditing, isCreating = false }: MakersMemb
           options={AVAILABILITY_OPTIONS}
           readonly={!isEditing}
         />
-        <MemberSelectField
+        <FormSelectField
           control={control}
           name="projectSupplementAvailability"
           label="프로젝트 보충 가능 여부"
@@ -164,7 +164,7 @@ export function MakersMemberFields({ isEditing, isCreating = false }: MakersMemb
           options={AVAILABILITY_OPTIONS}
           readonly={!isEditing}
         />
-        <MemberSelectField
+        <FormSelectField
           control={control}
           name="speakerAvailability"
           label="연사 가능 여부"

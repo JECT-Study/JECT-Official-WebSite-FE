@@ -5,7 +5,7 @@ import { hasErrorCode } from "@ject/api-client";
 import { showDialog } from "@ject/ui/dialog";
 import { DropdownMenu, SelectField } from "@jects/jds";
 import { useQuery } from "@tanstack/react-query";
-import { Controller, FormProvider, useForm, useFormContext } from "react-hook-form";
+import { FormProvider, useController, useForm, useFormContext } from "react-hook-form";
 
 import { applyQueries } from "@/apis/apply/queries";
 import { selectionResultSchema } from "@/apis/apply/schemas";
@@ -37,19 +37,16 @@ const SELECTION_RESULT_OPTIONS = toOptions(selectionResultSchema.options, SELECT
 
 function SelectionResultInput() {
   const { control } = useFormContext<SubmittedApplyFormValues>();
+  const {
+    field: { value, onChange },
+  } = useController({ name: "selectionResult", control });
 
   return (
-    <Controller
-      control={control}
-      name="selectionResult"
-      render={({ field }) => (
-        <SelectField.Input
-          options={SELECTION_RESULT_OPTIONS}
-          placeholder="옵션을 선택해주세요"
-          value={field.value ?? null}
-          onChange={field.onChange}
-        />
-      )}
+    <SelectField.Input
+      options={SELECTION_RESULT_OPTIONS}
+      placeholder="옵션을 선택해주세요"
+      value={value ?? null}
+      onChange={onChange}
     />
   );
 }
