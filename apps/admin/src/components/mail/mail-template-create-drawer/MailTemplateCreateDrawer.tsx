@@ -51,7 +51,7 @@ export function MailTemplateCreateDrawer({
       maxWidth={840}
       headerAction={
         <CreatingActions
-          disabled={isSubmitting}
+          loading={isSubmitting}
           onCancel={drawer.closeDrawer}
           onCreate={drawer.submitCreating}
         />
