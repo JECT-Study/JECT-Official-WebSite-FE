@@ -6,6 +6,7 @@ import { BlockButton, ContentBadge, EmptyState, type ThemeVariant } from "@jects
 import { keepPreviousData, useInfiniteQuery, useIsMutating, useQuery } from "@tanstack/react-query";
 import type { RowSelectionState } from "@tanstack/react-table";
 
+import type { AccountListParams } from "@/apis/account/api";
 import { accountMutationKeys, accountQueries } from "@/apis/account/queries";
 import type { Account } from "@/apis/account/schemas";
 import { authQueries } from "@/apis/auth/queries";
@@ -54,7 +55,7 @@ const ACCOUNT_FILTER_FIELDS = [
     label: "상태",
     options: toOptions(ACCOUNT_STATUSES, ACCOUNT_STATUS_LABELS),
   },
-] as const satisfies readonly FilterField[];
+] as const satisfies readonly FilterField<keyof AccountListParams>[];
 
 type AccountFilterValues = FilterValues<typeof ACCOUNT_FILTER_FIELDS>;
 

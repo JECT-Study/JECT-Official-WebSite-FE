@@ -3,6 +3,7 @@ import { useMemo, useRef } from "react";
 import { EmptyState } from "@jects/jds";
 import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query";
 
+import type { MailTemplatesParams } from "@/apis/mail/api";
 import { mailQueries } from "@/apis/mail/queries";
 import { mailTemplateCategorySchema, mailTemplateTypeSchema } from "@/apis/mail/schemas";
 import { Filter } from "@/components/common/filter/Filter";
@@ -36,7 +37,7 @@ const FILTER_FIELDS = [
     label: "안내 유형",
     options: toOptions(mailTemplateTypeSchema.options, MAIL_TEMPLATE_TYPE_LABELS),
   },
-] as const satisfies readonly FilterField[];
+] as const satisfies readonly FilterField<keyof MailTemplatesParams>[];
 
 export default function MailTemplatesPage() {
   const listRef = useRef<HTMLDivElement>(null);

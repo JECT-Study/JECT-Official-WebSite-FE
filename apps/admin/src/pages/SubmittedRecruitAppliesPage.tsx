@@ -15,6 +15,7 @@ import {
 import type { OnChangeFn, RowSelectionState } from "@tanstack/react-table";
 import { useParams } from "react-router-dom";
 
+import type { SubmittedAppliesCondition } from "@/apis/apply/api";
 import { applyMutationKeys, applyQueries } from "@/apis/apply/queries";
 import {
   careerDetailsSchema,
@@ -78,7 +79,7 @@ const FILTER_FIELDS = [
     label: "합격 여부",
     options: toOptions(selectionResultSchema.options, SELECTION_RESULT_LABELS),
   },
-] as const satisfies readonly FilterField[];
+] as const satisfies readonly FilterField<keyof SubmittedAppliesCondition>[];
 
 interface ApplyListProps {
   applies: SubmittedApply[];

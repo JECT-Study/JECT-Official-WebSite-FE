@@ -8,6 +8,7 @@ import { hashKey, keepPreviousData, useInfiniteQuery, useIsMutating } from "@tan
 import type { OnChangeFn, RowSelectionState } from "@tanstack/react-table";
 import { useParams } from "react-router-dom";
 
+import type { DraftAppliesCondition } from "@/apis/apply/api";
 import { applyMutationKeys, applyQueries } from "@/apis/apply/queries";
 import { careerDetailsSchema, type DraftApply } from "@/apis/apply/schemas";
 import { DraftApplyDrawer } from "@/components/apply/apply-drawer/DraftApplyDrawer";
@@ -43,7 +44,7 @@ const FILTER_FIELDS = [
     label: "지원자 신분",
     options: toOptions(careerDetailsSchema.options, CAREER_DETAILS_LABELS),
   },
-] as const satisfies readonly FilterField[];
+] as const satisfies readonly FilterField<keyof DraftAppliesCondition>[];
 
 interface DraftApplyListProps {
   applies: DraftApply[];

@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import { BlockButton } from "@jects/jds";
 import { hashKey, keepPreviousData, useInfiniteQuery, useQuery } from "@tanstack/react-query";
 
-import { memberApi } from "@/apis/member/api";
+import { memberApi, type SemesterMembersCondition } from "@/apis/member/api";
 import { memberQueries } from "@/apis/member/queries";
 import type { Team } from "@/apis/member/schemas";
 import { semesterQueries } from "@/apis/semester/queries";
@@ -74,7 +74,7 @@ function createFilterFields(semesters?: Semester[], teams?: Team[]) {
     createSemesterField(semesters),
     createTeamField(teams),
     ...ENUM_FILTER_FIELDS,
-  ] as const satisfies readonly FilterField[];
+  ] as const satisfies readonly FilterField<keyof SemesterMembersCondition>[];
 }
 
 type MembersFilterValues = FilterValues<ReturnType<typeof createFilterFields>>;
