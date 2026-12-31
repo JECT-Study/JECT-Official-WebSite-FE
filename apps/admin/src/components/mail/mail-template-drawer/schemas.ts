@@ -14,7 +14,7 @@ export const MAX_TEMPLATE_NAME_LENGTH = 30;
 export const MAX_MAIL_SUBJECT_LENGTH = 50;
 
 const VARIABLE_PATTERN = /\{[A-Za-z0-9_]+\}/g;
-const AVAILABLE_VARIABLES: string[] = [MAIL_VARIABLES.name.key, MAIL_VARIABLES.recruitmentName.key];
+const AVAILABLE_VARIABLES: string[] = Object.values(MAIL_VARIABLES).map(({ key }) => key);
 
 function refineVariables(value: string, ctx: z.RefinementCtx) {
   if (/[{}]/.test(value.replace(VARIABLE_PATTERN, ""))) {
