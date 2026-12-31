@@ -1,4 +1,4 @@
-import { infiniteQueryOptions } from "@tanstack/react-query";
+import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
 
 import { mailApi, type MailTemplatesParams } from "./api";
 
@@ -12,5 +12,10 @@ export const mailQueries = {
       queryFn: ({ pageParam }) => mailApi.getTemplates({ ...condition, cursor: pageParam }),
       initialPageParam: undefined as number | undefined,
       getNextPageParam: (lastPage) => (lastPage.hasNext ? lastPage.nextCursor : undefined),
+    }),
+  templateDetail: (templateId: number) =>
+    queryOptions({
+      queryKey: [...mailQueries.templates(), "detail", templateId],
+      queryFn: () => mailApi.getTemplate(templateId),
     }),
 };

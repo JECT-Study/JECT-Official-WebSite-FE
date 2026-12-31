@@ -98,6 +98,14 @@ export const EMPTY_STATE_CONTENT = {
     header: "메일 템플릿 목록을 불러오지 못했어요",
     body: LOAD_ERROR_BODY,
   },
+  mailTemplateDeleted: {
+    header: "이미 삭제된 메일 템플릿입니다",
+    body: "목록에서 다른 메일 템플릿을 선택해주세요.",
+  },
+  mailTemplateLoadFailed: {
+    header: "메일 템플릿을 불러오지 못했어요",
+    body: LOAD_ERROR_BODY,
+  },
   accountsEmpty: {
     body: "조건에 맞는 계정이 없습니다.",
   },
