@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 
-import { EmptyState } from "@jects/jds";
+import { BlockButton, EmptyState } from "@jects/jds";
+import { useMediaQueryFlags } from "@jects/jds/hooks";
 import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query";
 
 import type { MailTemplatesParams } from "@/apis/mail/api";
@@ -18,6 +19,7 @@ import { ListToolbar } from "@/components/common/list-toolbar/ListToolbar";
 import { LoadErrorState } from "@/components/common/load-error-state/LoadErrorState";
 import { LoadMoreButton } from "@/components/common/load-more-button/LoadMoreButton";
 import { PageSection } from "@/components/layout/PageSection";
+import { MailTemplateCreateDrawer } from "@/components/mail/mail-template-create-drawer/MailTemplateCreateDrawer";
 import { MailTemplateDrawer } from "@/components/mail/mail-template-drawer/MailTemplateDrawer";
 import { MailTemplatesTable } from "@/components/mail/mail-templates-table/MailTemplatesTable";
 import { EMPTY_STATE_CONTENT } from "@/constants/emptyState";
@@ -45,6 +47,7 @@ const FILTER_FIELDS = [
 ] as const satisfies readonly FilterField<keyof MailTemplatesParams>[];
 
 export default function MailTemplatesPage() {
+  const { isDesktop } = useMediaQueryFlags();
   const listRef = useRef<HTMLDivElement>(null);
   const [filterValues, setFilterValues] = useFilterSearchParams(FILTER_FIELDS);
   const filterCondition = toFilterCondition(filterValues);
@@ -69,6 +72,7 @@ export default function MailTemplatesPage() {
   const totalCount = data?.pages.at(-1)?.totalCount;
   const isEmpty = data?.pages[0].content.length === 0;
 
+  const [isCreateDrawerOpen, setIsCreateDrawerOpen] = useState(false);
   const [openedTemplateId, setOpenedTemplateId] = useState<number | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
@@ -95,7 +99,19 @@ export default function MailTemplatesPage() {
           filter={
             <Filter fields={FILTER_FIELDS} values={filterValues} onValuesChange={setFilterValues} />
           }
-        />
+        >
+          {isDesktop && (
+            <BlockButton
+              hierarchy="primary"
+              variant="solid"
+              size="sm"
+              prefixIcon="plus"
+              onClick={() => setIsCreateDrawerOpen(true)}
+            >
+              템플릿 추가
+            </BlockButton>
+          )}
+        </ListToolbar>
         <div ref={listRef} tabIndex={-1} className="flex flex-col items-center gap-10 outline-none">
           {!listLoading.isLoading && !data ? (
             isError && (
@@ -138,6 +154,11 @@ export default function MailTemplatesPage() {
           fallbackFocusRef={listRef}
         />
       )}
+      <MailTemplateCreateDrawer
+        open={isCreateDrawerOpen}
+        onClose={() => setIsCreateDrawerOpen(false)}
+        fallbackFocusRef={listRef}
+      />
     </>
   );
 }

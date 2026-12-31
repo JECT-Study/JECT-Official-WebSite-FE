@@ -3,7 +3,7 @@ import type { FieldValues, UseFormReturn } from "react-hook-form";
 
 interface UseCreatingDrawerOptions<TValues extends FieldValues, TOutput> {
   form: UseFormReturn<TValues, unknown, TOutput>;
-  createDialogContent: DialogContent;
+  createDialogContent?: DialogContent;
   discardDialogContent: DialogContent;
   isSubmitting: boolean;
   onCreate: (values: TOutput) => Promise<unknown>;
@@ -20,13 +20,17 @@ export function useCreatingDrawer<TValues extends FieldValues, TOutput>({
 }: UseCreatingDrawerOptions<TValues, TOutput>) {
   const { isDirty } = form.formState;
 
-  const openCreateDialog = (values: TOutput) => {
-    void showDialog(createDialogContent, {
-      onPrimaryClick: async () => {
-        await onCreate(values);
-        onClose();
-      },
-    });
+  const create = async (values: TOutput) => {
+    await onCreate(values);
+    onClose();
+  };
+
+  const handleValidSubmit = async (values: TOutput) => {
+    if (createDialogContent) {
+      void showDialog(createDialogContent, { onPrimaryClick: () => create(values) });
+      return;
+    }
+    await create(values).catch(() => undefined);
   };
 
   const closeDrawer = () => {
@@ -38,6 +42,6 @@ export function useCreatingDrawer<TValues extends FieldValues, TOutput>({
   return {
     closeDrawer,
     resetForm: () => form.reset(),
-    submitCreating: () => void form.handleSubmit(openCreateDialog)(),
+    submitCreating: () => void form.handleSubmit(handleValidSubmit)(),
   };
 }

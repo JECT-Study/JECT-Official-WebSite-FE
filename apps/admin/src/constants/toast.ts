@@ -198,6 +198,15 @@ export const TOAST_CONTENT = {
     title: "메일 템플릿 목록을 불러오지 못했어요",
     description: RETRY_DESCRIPTION,
   },
+  mailTemplateCreated: {
+    variant: "positive",
+    title: "메일 템플릿을 추가했어요",
+  },
+  createMailTemplateFailed: {
+    variant: "destructive",
+    title: "메일 템플릿을 추가하지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
   mailTemplateEdited: {
     variant: "positive",
     title: "변경사항을 저장했어요",
