@@ -6,6 +6,8 @@ import { Navigate, useSearchParams } from "react-router-dom";
 import { authQueries } from "@/apis/auth/queries";
 import { ROUTES, routeTo } from "@/constants/routes";
 
+import { isUnauthenticatedError } from "./isUnauthenticatedError";
+
 interface GuestRouteProps {
   children: ReactNode;
 }
@@ -23,11 +25,13 @@ function getRedirectPath(redirect: string | null) {
 }
 
 export function GuestRoute({ children }: GuestRouteProps) {
-  const { data, isPending } = useQuery(authQueries.info());
+  const { data, error, isPending } = useQuery(authQueries.info());
   const [searchParams] = useSearchParams();
 
   if (isPending) return null;
-  if (data) return <Navigate to={getRedirectPath(searchParams.get("redirect"))} replace />;
+  if (data && !isUnauthenticatedError(error)) {
+    return <Navigate to={getRedirectPath(searchParams.get("redirect"))} replace />;
+  }
 
   return children;
 }
