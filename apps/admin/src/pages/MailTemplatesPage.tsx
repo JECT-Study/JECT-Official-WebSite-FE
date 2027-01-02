@@ -4,7 +4,6 @@ import { showDialog } from "@ject/ui/dialog";
 import { BlockButton, EmptyState } from "@jects/jds";
 import { useMediaQueryFlags } from "@jects/jds/hooks";
 import { hashKey, keepPreviousData, useInfiniteQuery, useIsMutating } from "@tanstack/react-query";
-import type { RowSelectionState } from "@tanstack/react-table";
 
 import type { MailTemplatesParams } from "@/apis/mail/api";
 import { mailMutationKeys, mailQueries } from "@/apis/mail/queries";
@@ -13,10 +12,10 @@ import {
   mailTemplateCategorySchema,
   mailTemplateTypeSchema,
 } from "@/apis/mail/schemas";
-import { deselectRows } from "@/components/common/data-table";
+import { deselectRows, useRowSelection } from "@/components/common/data-table";
 import { Filter } from "@/components/common/filter/Filter";
 import { toFilterCondition } from "@/components/common/filter/toFilterCondition";
-import type { FilterField, FilterValues } from "@/components/common/filter/types";
+import type { FilterField } from "@/components/common/filter/types";
 import { useFilterSearchParams } from "@/components/common/filter/useFilterSearchParams";
 import { ListToolbar } from "@/components/common/list-toolbar/ListToolbar";
 import { SelectionCount } from "@/components/common/list-toolbar/SelectionCount";
@@ -55,9 +54,9 @@ const FILTER_FIELDS = [
 export default function MailTemplatesPage() {
   const { isDesktop } = useMediaQueryFlags();
   const listRef = useRef<HTMLDivElement>(null);
-  const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
   const [filterValues, setFilterValues] = useFilterSearchParams(FILTER_FIELDS);
   const filterCondition = toFilterCondition(filterValues);
+  const [rowSelection, setRowSelection] = useRowSelection(hashKey([filterCondition]));
   const isFiltered = Object.keys(filterCondition).length > 0;
   const {
     data,
@@ -88,14 +87,6 @@ export default function MailTemplatesPage() {
   const [isCreateDrawerOpen, setIsCreateDrawerOpen] = useState(false);
   const [openedTemplateId, setOpenedTemplateId] = useState<number | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-
-  const handleFilterChange = (nextValues: FilterValues<typeof FILTER_FIELDS>) => {
-    const isConditionChanged =
-      hashKey([toFilterCondition(nextValues)]) !== hashKey([filterCondition]);
-    if (isConditionChanged) setRowSelection({});
-
-    setFilterValues(nextValues);
-  };
 
   const openDeleteDialog = () => {
     const ids = selectedIds;
@@ -129,11 +120,7 @@ export default function MailTemplatesPage() {
         <ListToolbar
           totalCount={totalCount}
           filter={
-            <Filter
-              fields={FILTER_FIELDS}
-              values={filterValues}
-              onValuesChange={handleFilterChange}
-            />
+            <Filter fields={FILTER_FIELDS} values={filterValues} onValuesChange={setFilterValues} />
           }
           actions={
             showsSelectionActions && (

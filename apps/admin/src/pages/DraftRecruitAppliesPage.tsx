@@ -13,10 +13,10 @@ import { applyMutationKeys, applyQueries } from "@/apis/apply/queries";
 import { careerDetailsSchema, type DraftApply } from "@/apis/apply/schemas";
 import { DraftApplyDrawer } from "@/components/apply/apply-drawer/DraftApplyDrawer";
 import { DraftAppliesTable } from "@/components/apply/draft-applies-table/DraftAppliesTable";
-import { deselectRows } from "@/components/common/data-table";
+import { deselectRows, useRowSelection } from "@/components/common/data-table";
 import { Filter } from "@/components/common/filter/Filter";
 import { toFilterCondition } from "@/components/common/filter/toFilterCondition";
-import type { FilterField, FilterValues } from "@/components/common/filter/types";
+import type { FilterField } from "@/components/common/filter/types";
 import { useFilterSearchParams } from "@/components/common/filter/useFilterSearchParams";
 import { ListToolbar } from "@/components/common/list-toolbar/ListToolbar";
 import { SelectionCount } from "@/components/common/list-toolbar/SelectionCount";
@@ -116,10 +116,10 @@ interface DraftRecruitAppliesProps {
 
 function DraftRecruitApplies({ recruitId }: DraftRecruitAppliesProps) {
   const { isDesktop } = useMediaQueryFlags();
-  const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
 
   const [filterValues, setFilterValues] = useFilterSearchParams(FILTER_FIELDS);
   const filterCondition = toFilterCondition(filterValues);
+  const [rowSelection, setRowSelection] = useRowSelection(hashKey([filterCondition]));
   const isFiltered = Object.keys(filterCondition).length > 0;
 
   const {
@@ -144,15 +144,6 @@ function DraftRecruitApplies({ recruitId }: DraftRecruitAppliesProps) {
   const applies = useMemo(() => data?.pages.flatMap((page) => page.content) ?? [], [data]);
   const totalCount = data?.pages.at(-1)?.totalCount;
   const recruitTitle = data?.pages[0].recruitTitle;
-
-  // 결과에서 빠진 행이 선택된 채 작업 대상이 되지 않도록 조회 조건이 바뀌면 선택을 비운다.
-  const handleFilterChange = (nextValues: FilterValues<typeof FILTER_FIELDS>) => {
-    const isConditionChanged =
-      hashKey([toFilterCondition(nextValues)]) !== hashKey([toFilterCondition(filterValues)]);
-    if (isConditionChanged) setRowSelection({});
-
-    setFilterValues(nextValues);
-  };
 
   const selectedApplies = applies.filter((apply) => rowSelection[apply.applyId]);
   const selectedApplyIds = selectedApplies.map((apply) => apply.applyId);
@@ -210,11 +201,7 @@ function DraftRecruitApplies({ recruitId }: DraftRecruitAppliesProps) {
         <ListToolbar
           totalCount={totalCount}
           filter={
-            <Filter
-              fields={FILTER_FIELDS}
-              values={filterValues}
-              onValuesChange={handleFilterChange}
-            />
+            <Filter fields={FILTER_FIELDS} values={filterValues} onValuesChange={setFilterValues} />
           }
           actions={
             showsSelectionActions && (

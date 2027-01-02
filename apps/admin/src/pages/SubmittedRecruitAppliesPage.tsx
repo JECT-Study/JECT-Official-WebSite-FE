@@ -28,10 +28,10 @@ import { recruitQueries } from "@/apis/recruit/queries";
 import { SubmittedApplyDrawer } from "@/components/apply/apply-drawer/SubmittedApplyDrawer";
 import { SubmittedAppliesTable } from "@/components/apply/submitted-applies-table/SubmittedAppliesTable";
 import { WaitlistOrderModal } from "@/components/apply/waitlist-order-modal/WaitlistOrderModal";
-import { deselectRows } from "@/components/common/data-table";
+import { deselectRows, useRowSelection } from "@/components/common/data-table";
 import { Filter } from "@/components/common/filter/Filter";
 import { toFilterCondition } from "@/components/common/filter/toFilterCondition";
-import type { FilterField, FilterValues } from "@/components/common/filter/types";
+import type { FilterField } from "@/components/common/filter/types";
 import { useFilterSearchParams } from "@/components/common/filter/useFilterSearchParams";
 import { ListToolbar } from "@/components/common/list-toolbar/ListToolbar";
 import { SelectionCount } from "@/components/common/list-toolbar/SelectionCount";
@@ -152,11 +152,11 @@ interface SubmittedRecruitAppliesProps {
 function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
   const headerActionSlot = useHeaderActionSlot();
   const { isDesktop } = useMediaQueryFlags();
-  const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
   const [isWaitlistOrderModalOpen, setIsWaitlistOrderModalOpen] = useState(false);
 
   const [filterValues, setFilterValues] = useFilterSearchParams(FILTER_FIELDS);
   const filterCondition = toFilterCondition(filterValues);
+  const [rowSelection, setRowSelection] = useRowSelection(hashKey([filterCondition]));
   const isFiltered = Object.keys(filterCondition).length > 0;
   const condition = { recruitId, size: PAGE_SIZE, ...filterCondition };
 
@@ -181,15 +181,6 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
   const listLoading = useDelayedLoading(isPending || isPlaceholderData);
   const applies = useMemo(() => data?.pages.flatMap((page) => page.content) ?? [], [data]);
   const totalCount = data?.pages.at(-1)?.totalCount;
-
-  // 결과에서 빠진 행이 선택된 채 작업 대상이 되지 않도록 조회 조건이 바뀌면 선택을 비운다.
-  const handleFilterChange = (nextValues: FilterValues<typeof FILTER_FIELDS>) => {
-    const isConditionChanged =
-      hashKey([toFilterCondition(nextValues)]) !== hashKey([toFilterCondition(filterValues)]);
-    if (isConditionChanged) setRowSelection({});
-
-    setFilterValues(nextValues);
-  };
 
   const selectedApplies = applies.filter((apply) => rowSelection[apply.applyId]);
   const selectedApplyIds = selectedApplies.map((apply) => apply.applyId);
@@ -314,11 +305,7 @@ function SubmittedRecruitApplies({ recruitId }: SubmittedRecruitAppliesProps) {
         <ListToolbar
           totalCount={totalCount}
           filter={
-            <Filter
-              fields={FILTER_FIELDS}
-              values={filterValues}
-              onValuesChange={handleFilterChange}
-            />
+            <Filter fields={FILTER_FIELDS} values={filterValues} onValuesChange={setFilterValues} />
           }
           actions={
             showsSelectionActions && (
