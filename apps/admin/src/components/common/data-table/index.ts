@@ -20,6 +20,7 @@ export { deselectRows } from "./deselectRows";
 export { EmptyValue } from "./EmptyValue";
 export { NoteCell } from "./NoteCell";
 export { useDataTable } from "./useDataTable";
+export { useRowSelection } from "./useRowSelection";
 
 export const DataTable = Object.assign(DataTableBase, {
   Root: DataTableRoot,
