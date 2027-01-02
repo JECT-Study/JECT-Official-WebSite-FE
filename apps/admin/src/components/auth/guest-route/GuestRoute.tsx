@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 
+import { ApiError } from "@ject/api-client";
 import { useQuery } from "@tanstack/react-query";
 import { Navigate, useSearchParams } from "react-router-dom";
 
@@ -22,12 +23,17 @@ function getRedirectPath(redirect: string | null) {
   return url.pathname + url.search + url.hash;
 }
 
+// ProtectedRoute와 기준이 다르면 두 라우트가 서로 리다이렉트를 반복한다.
+function isUnauthenticatedError(error: Error) {
+  return error instanceof ApiError && error.httpStatus < 500;
+}
+
 export function GuestRoute({ children }: GuestRouteProps) {
   const { data, error, isPending } = useQuery(authQueries.info());
   const [searchParams] = useSearchParams();
 
   if (isPending) return null;
-  if (data && !error) {
+  if (data && !(error && isUnauthenticatedError(error))) {
     return <Navigate to={getRedirectPath(searchParams.get("redirect"))} replace />;
   }
 
