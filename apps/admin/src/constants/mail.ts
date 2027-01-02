@@ -1,10 +1,17 @@
 import type { MailTemplateCategory, MailTemplateType } from "@/apis/mail/schemas";
+import type { RecruitType } from "@/apis/schemas";
 
 export const MAIL_TEMPLATE_PAGE_SIZE = 10;
 
 export const MAIL_TEMPLATE_CATEGORY_LABELS: Record<MailTemplateCategory, string> = {
   GENERAL: "공통",
   CLUB_MEMBER: "일반 구성원",
+  MAKERS: "메이커스",
+  SUPPORTERS: "운영 서포터즈",
+};
+
+export const MAIL_RECRUIT_TYPE_LABELS: Record<RecruitType, string> = {
+  SEMESTER: "일반 구성원",
   MAKERS: "메이커스",
   SUPPORTERS: "운영 서포터즈",
 };

@@ -18,6 +18,11 @@ export const mailQueries = {
       queryKey: [...mailQueries.templates(), "detail", templateId],
       queryFn: () => mailApi.getTemplate(templateId),
     }),
+  recruits: () =>
+    queryOptions({
+      queryKey: [...mailQueries.all(), "recruit"],
+      queryFn: () => mailApi.getRecruits(),
+    }),
 };
 
 export const mailMutationKeys = {

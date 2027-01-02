@@ -4,6 +4,7 @@ import { httpClient } from "@/apis/httpClient";
 
 import {
   deletedMailTemplatesCountSchema,
+  mailRecruitsSchema,
   mailTemplatePageSchema,
   mailTemplateSchema,
 } from "./schemas";
@@ -48,5 +49,11 @@ export const mailApi = {
     const { data } = await httpClient.DELETE("/admin/mails/scenarios", { body: { scenarioIds } });
 
     return deletedMailTemplatesCountSchema.parse(data);
+  },
+
+  getRecruits: async () => {
+    const { data } = await httpClient.GET("/admin/mails/recruits");
+
+    return mailRecruitsSchema.parse(data);
   },
 } as const;
