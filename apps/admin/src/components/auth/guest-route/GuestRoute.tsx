@@ -23,11 +23,13 @@ function getRedirectPath(redirect: string | null) {
 }
 
 export function GuestRoute({ children }: GuestRouteProps) {
-  const { data, isPending } = useQuery(authQueries.info());
+  const { data, error, isPending } = useQuery(authQueries.info());
   const [searchParams] = useSearchParams();
 
   if (isPending) return null;
-  if (data) return <Navigate to={getRedirectPath(searchParams.get("redirect"))} replace />;
+  if (data && !error) {
+    return <Navigate to={getRedirectPath(searchParams.get("redirect"))} replace />;
+  }
 
   return children;
 }
