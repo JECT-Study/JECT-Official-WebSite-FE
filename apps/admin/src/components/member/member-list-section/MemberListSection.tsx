@@ -1,4 +1,4 @@
-import { type ReactNode, type RefObject, useMemo, useState } from "react";
+import { type ReactNode, type RefObject, useMemo } from "react";
 
 import { showDialog } from "@ject/ui/dialog";
 import { BlockButton, EmptyState } from "@jects/jds";
@@ -11,7 +11,7 @@ import {
 import type { OnChangeFn, RowSelectionState } from "@tanstack/react-table";
 
 import { memberMutationKeys } from "@/apis/member/queries";
-import { deselectRows } from "@/components/common/data-table";
+import { deselectRows, useRowSelection } from "@/components/common/data-table";
 import { ListToolbar } from "@/components/common/list-toolbar/ListToolbar";
 import { SelectionCount } from "@/components/common/list-toolbar/SelectionCount";
 import { LoadErrorState } from "@/components/common/load-error-state/LoadErrorState";
@@ -72,8 +72,7 @@ export function MemberListSection<TMember>({
   } = query;
   const { isDesktop } = useMediaQueryFlags();
   const listLoading = useDelayedLoading(isPending || isPlaceholderData);
-  const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
-  const [prevSelectionResetKey, setPrevSelectionResetKey] = useState(selectionResetKey);
+  const [rowSelection, setRowSelection] = useRowSelection(selectionResetKey);
   const { mutateAsync: deleteSelectedMembers } = useDeleteMembersMutation(deleteMembers);
   const isDeleting = useIsMutating({ mutationKey: memberMutationKeys.deleteMembers() }) > 0;
   const members = useMemo(() => data?.pages.flatMap((page) => page.content) ?? [], [data]);
@@ -81,11 +80,6 @@ export function MemberListSection<TMember>({
   const isEmpty = data?.pages[0].content.length === 0;
   const selectedIds = Object.keys(rowSelection).map(Number);
   const showsSelectionActions = isDesktop && selectedIds.length > 0;
-
-  if (selectionResetKey !== prevSelectionResetKey) {
-    setPrevSelectionResetKey(selectionResetKey);
-    setRowSelection({});
-  }
 
   const openDeleteDialog = () => {
     const ids = selectedIds;
