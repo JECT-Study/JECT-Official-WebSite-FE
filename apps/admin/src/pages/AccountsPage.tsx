@@ -3,8 +3,13 @@ import { useMemo, useRef, useState } from "react";
 import { hasErrorCode } from "@ject/api-client";
 import { showDialog } from "@ject/ui/dialog";
 import { BlockButton, ContentBadge, EmptyState, type ThemeVariant } from "@jects/jds";
-import { keepPreviousData, useInfiniteQuery, useIsMutating, useQuery } from "@tanstack/react-query";
-import type { RowSelectionState } from "@tanstack/react-table";
+import {
+  hashKey,
+  keepPreviousData,
+  useInfiniteQuery,
+  useIsMutating,
+  useQuery,
+} from "@tanstack/react-query";
 
 import type { AccountListParams } from "@/apis/account/api";
 import { accountMutationKeys, accountQueries } from "@/apis/account/queries";
@@ -18,10 +23,11 @@ import {
   deselectRows,
   EmptyValue,
   useDataTable,
+  useRowSelection,
 } from "@/components/common/data-table";
 import { Filter } from "@/components/common/filter/Filter";
 import { toFilterCondition } from "@/components/common/filter/toFilterCondition";
-import type { FilterField, FilterValues } from "@/components/common/filter/types";
+import type { FilterField } from "@/components/common/filter/types";
 import { useFilterSearchParams } from "@/components/common/filter/useFilterSearchParams";
 import { ListToolbar } from "@/components/common/list-toolbar/ListToolbar";
 import { SelectionCount } from "@/components/common/list-toolbar/SelectionCount";
@@ -56,8 +62,6 @@ const ACCOUNT_FILTER_FIELDS = [
     options: toOptions(ACCOUNT_STATUSES, ACCOUNT_STATUS_LABELS),
   },
 ] as const satisfies readonly FilterField<keyof AccountListParams>[];
-
-type AccountFilterValues = FilterValues<typeof ACCOUNT_FILTER_FIELDS>;
 
 const ROLE_VARIANTS: Record<AccountRole, ThemeVariant> = {
   ADMIN: "teal",
@@ -105,7 +109,8 @@ export default function AccountsPage() {
   const { data: authInfo } = useQuery(authQueries.info());
   const isAdmin = authInfo?.isAdmin ?? false;
   const [filterValues, setFilterValues] = useFilterSearchParams(ACCOUNT_FILTER_FIELDS);
-  const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
+  const filterCondition = toFilterCondition(filterValues);
+  const [rowSelection, setRowSelection] = useRowSelection(hashKey([filterCondition]));
   const [isCreateDrawerOpen, setIsCreateDrawerOpen] = useState(false);
   const [openedAccountId, setOpenedAccountId] = useState<number | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
@@ -121,7 +126,7 @@ export default function AccountsPage() {
     fetchNextPage,
     refetch,
   } = useInfiniteQuery({
-    ...accountQueries.list(toFilterCondition(filterValues)),
+    ...accountQueries.list(filterCondition),
     placeholderData: keepPreviousData,
     meta: { refetchErrorToast: TOAST_CONTENT.loadAccountsFailed },
   });
@@ -138,11 +143,6 @@ export default function AccountsPage() {
   // 이전 조건의 행이 보이는 동안 선택하면 화면에 없는 계정이 비활성화 대상이 되므로 막는다.
   const canSelectAccount = (account: Account) =>
     !isPlaceholderData && account.status === "ACTIVE" && account.id !== authInfo?.memberId;
-
-  const handleFilterChange = (values: AccountFilterValues) => {
-    setFilterValues(values);
-    setRowSelection({});
-  };
 
   const handleOpenDeactivateDialog = () => {
     const ids = selectedIds;
@@ -195,7 +195,7 @@ export default function AccountsPage() {
             <Filter
               fields={ACCOUNT_FILTER_FIELDS}
               values={filterValues}
-              onValuesChange={handleFilterChange}
+              onValuesChange={setFilterValues}
             />
           }
           actions={
