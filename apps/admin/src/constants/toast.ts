@@ -211,6 +211,19 @@ export const TOAST_CONTENT = {
     variant: "positive",
     title: "변경사항을 저장했어요",
   },
+  mailTemplateDeleted: {
+    variant: "positive",
+    title: "메일 템플릿을 삭제했어요",
+  },
+  mailTemplatesDeleted: (count: number) => ({
+    variant: "positive",
+    title: `메일 템플릿 ${count}건을 삭제했어요`,
+  }),
+  deleteMailTemplatesFailed: {
+    variant: "destructive",
+    title: "메일 템플릿을 삭제하지 못했어요",
+    description: RETRY_DESCRIPTION,
+  },
   mailTemplateAlreadyDeleted: {
     variant: "basic",
     title: "이미 삭제된 메일 템플릿이에요",
