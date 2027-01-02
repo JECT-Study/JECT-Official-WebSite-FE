@@ -1,6 +1,6 @@
 import { useRef } from "react";
 
-import { EmptyState } from "@jects/jds";
+import { BlockButton, EmptyState } from "@jects/jds";
 import { useQuery } from "@tanstack/react-query";
 
 import { mailQueries } from "@/apis/mail/queries";
@@ -30,7 +30,20 @@ export default function MailSendPage() {
   return (
     <>
       <title>{PAGE_TITLE.mailSend}</title>
-      <PageSection title="공고 목록">
+      <PageSection
+        title="공고 목록"
+        actions={
+          <BlockButton
+            hierarchy="primary"
+            variant="outlined"
+            size="sm"
+            prefixIcon="clock-3"
+            disabled
+          >
+            변경 이력
+          </BlockButton>
+        }
+      >
         <ListToolbar totalCount={data?.length} />
         <div ref={listRef} tabIndex={-1} className="flex flex-col items-center gap-10 outline-none">
           {!listLoading.isLoading && isLoadingError ? (
